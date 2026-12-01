@@ -3151,7 +3151,11 @@
             <p id="comp-excel-modal-sub" class="text-xs text-slate-500 font-medium">Tournament registrations and athlete entries</p>
           </div>
         </div>
-        <div class="flex items-center gap-2">
+        <div class="flex items-center gap-2 flex-wrap justify-end">
+          <button type="button" onclick="openCompetitionPrintableSheet()" class="px-3 py-1.5 bg-orange-50 hover:bg-orange-100 text-orange-900 border border-orange-300 rounded-xl text-xs font-black shadow-xs flex items-center gap-1.5 transition active:scale-95 cursor-pointer" title="Open Printable Spreadsheet Table directly in Browser">
+            <i data-lucide="printer" class="w-4 h-4 text-orange-600"></i>
+            <span>View / Print Sheet</span>
+          </button>
           <button type="button" onclick="exportCompetitionAthletesCsv()" class="px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-black shadow-sm flex items-center gap-1.5 transition active:scale-95 cursor-pointer">
             <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
             <span>Export Excel (.xlsx)</span>
@@ -14750,6 +14754,18 @@ const iconBox = document.getElementById('exam-banner-icon-box');
       document.body.removeChild(link);
     }
 
+    function getCompetitionAthletes(comp) {
+      if (!comp) return [];
+      let athletes = comp.athletes || [];
+      if (athletes.length === 0 && Array.isArray(adminState.tournamentEntries)) {
+        athletes = adminState.tournamentEntries.filter(te =>
+          (te.compId && te.compId.toUpperCase() === comp.id.toUpperCase()) ||
+          (te.tournamentTitle && comp.title && te.tournamentTitle.toLowerCase() === comp.title.toLowerCase())
+        );
+      }
+      return athletes;
+    }
+
     function openCompetitionExcelModal(compId) {
       const comp = adminState.competitions.find(c => c.id === compId);
       if (!comp) return;
@@ -14758,13 +14774,7 @@ const iconBox = document.getElementById('exam-banner-icon-box');
       const subEl = document.getElementById('comp-excel-modal-sub');
       if (subEl) subEl.innerText = `${comp.title} • ID: ${comp.id}`;
 
-      let athletes = comp.athletes || [];
-      if (athletes.length === 0 && Array.isArray(adminState.tournamentEntries)) {
-        athletes = adminState.tournamentEntries.filter(te => 
-          (te.compId && te.compId.toUpperCase() === comp.id.toUpperCase()) ||
-          (te.tournamentTitle && comp.title && te.tournamentTitle.toLowerCase() === comp.title.toLowerCase())
-        );
-      }
+      const athletes = getCompetitionAthletes(comp);
       const totalFee = athletes.reduce((sum, a) => sum + (Number(a.feeAmount) || 0), 0);
 
       document.getElementById('comp-excel-stat-count').innerText = athletes.length;
@@ -14834,10 +14844,71 @@ const iconBox = document.getElementById('exam-banner-icon-box');
       lucide.createIcons();
     }
 
+    function openCompetitionPrintableSheet() {
+      const comp = adminState.competitions.find(c => c.id === activeExcelCompId);
+      if (!comp) return;
+      const athletes = getCompetitionAthletes(comp);
+      const totalFee = athletes.reduce((sum, a) => sum + (Number(a.feeAmount) || 0), 0);
+      const paidCount = athletes.filter(a => (a.feeStatus || '').toLowerCase() === 'paid').length;
+
+      const rowsHtml = athletes.length === 0
+        ? '<tr><td colspan="10" style="text-align:center;padding:24px;color:#64748b;">No athletes registered yet.</td></tr>'
+        : athletes.map((a, i) => `
+          <tr>
+            <td>${i + 1}</td>
+            <td style="font-family:monospace;font-weight:700;color:#c2410c;">${escapeXml(a.studentId || '')}</td>
+            <td style="font-weight:700;">${escapeXml(a.studentName || '')}</td>
+            <td>${escapeXml(a.branch || a.district || '')}</td>
+            <td>${escapeXml(a.discipline || 'Single Event')}</td>
+            <td>${escapeXml(a.division || 'Open')}</td>
+            <td>${escapeXml(a.trainerName || '')}</td>
+            <td>Rs. ${escapeXml(a.feeAmount || 0)}</td>
+            <td>${escapeXml(a.utrNumber || 'N/A')}</td>
+            <td style="font-weight:700;color:${(a.feeStatus || '').toLowerCase() === 'paid' ? '#15803d' : '#b91c1c'};">${escapeXml(a.feeStatus || 'Unpaid')}</td>
+          </tr>
+        `).join('');
+
+      const win = window.open('', '_blank');
+      if (!win) {
+        alert("Please allow popups for this site to view the printable sheet.");
+        return;
+      }
+      win.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>${escapeXml(comp.title || 'Competition')} - Athletes Sheet</title>
+        <style>
+          body{font-family:Arial,sans-serif;margin:24px;color:#0f172a;}
+          .hdr{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #ea580c;padding-bottom:12px;margin-bottom:16px;}
+          .btn{background:#ea580c;color:#fff;border:none;padding:8px 16px;border-radius:8px;font-weight:700;cursor:pointer;}
+          .stats{display:flex;gap:16px;margin-bottom:16px;font-size:13px;}
+          .stat{background:#fff7ed;border:1px solid #fed7aa;padding:8px 14px;border-radius:8px;}
+          table{width:100%;border-collapse:collapse;font-size:12px;}
+          th{background:#ea580c;color:#fff;padding:8px;text-align:left;border:1px solid #c2410c;}
+          td{padding:7px 8px;border:1px solid #cbd5e1;}
+          tr:nth-child(even){background:#f8fafc;}
+          @media print{.no-print{display:none;}}
+        </style></head><body>
+        <div class="hdr">
+          <div>
+            <h2 style="margin:0;color:#9a3412;">Yoddha Academy India - ${escapeXml(comp.title || 'Tournament')}</h2>
+            <div style="font-size:12px;color:#475569;margin-top:4px;">Competition ID: ${escapeXml(comp.id)} | Level: ${escapeXml(comp.level || 'State Level')}</div>
+          </div>
+          <button class="btn no-print" onclick="window.print()">Print / Save PDF</button>
+        </div>
+        <div class="stats">
+          <div class="stat"><strong>Total Athletes:</strong> ${athletes.length}</div>
+          <div class="stat"><strong>Paid:</strong> ${paidCount} | <strong>Unpaid:</strong> ${athletes.length - paidCount}</div>
+          <div class="stat"><strong>Total Fees:</strong> Rs. ${totalFee}</div>
+        </div>
+        <table>
+          <thead><tr><th>#</th><th>Student ID</th><th>Student Name</th><th>Branch / District</th><th>Event</th><th>Division</th><th>Trainer</th><th>Fee</th><th>UTR No.</th><th>Status</th></tr></thead>
+          <tbody>${rowsHtml}</tbody>
+        </table></body></html>`);
+      win.document.close();
+    }
+
     function exportCompetitionAthletesCsv() {
       const comp = adminState.competitions.find(c => c.id === activeExcelCompId);
       if (!comp) return;
-      const athletes = comp.athletes || [];
+      const athletes = getCompetitionAthletes(comp);
       const headers = ["S.No", "Student ID", "Student Name", "Event Discipline", "Division", "District / Branch", "Trainer Name", "Fee Amount (₹)", "Payment Status", "UPI UTR Number", "Payment Mode", "Registered Date"];
       const rows = athletes.map((a, i) => [
         i + 1,
