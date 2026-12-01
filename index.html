@@ -7309,9 +7309,16 @@ lucide.createIcons();
       }
     }
 
+    function isStudentAssignedToTrainer(student, user) {
+      if (!student || !user) return false;
+      const myId = (user.trainerId || user.id || '').trim().toUpperCase();
+      const stuTrainerId = (student.trainerId || '').trim().toUpperCase();
+      return Boolean(myId && stuTrainerId && stuTrainerId === myId);
+    }
+
     function updateTopMetrics() {
       const user = adminState.currentUser || { role: 'Admin', id: 'ADMIN-YODDHA-01' };
-      const isTrainer = (user.role === 'Trainer');
+      const isTrainer = (String(user.role || '').trim().toLowerCase() === 'trainer');
       const metricsGrid = document.getElementById('top-metrics-grid');
       const trainersCard = document.getElementById('top-metric-trainers-card');
       const profileCard = document.getElementById('top-metric-profile-card');
@@ -7351,18 +7358,8 @@ lucide.createIcons();
         }
         if (metricsGrid) metricsGrid.className = "grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-6";
 
-        // STRICT FILTER: Show ONLY this trainer's own assigned students (0 for newly registered trainer)
-        const myTId = (user.id || user.trainerId || '').trim().toUpperCase();
-        const myTName = (user.name || user.fullName || '').trim().toLowerCase();
-        const myStudents = adminState.students.filter(s => {
-          const sTId = (s.trainerId || '').trim().toUpperCase();
-          const sTName = (s.trainerName || '').trim().toLowerCase();
-          return Boolean(
-            (sTId && myTId && sTId === myTId) ||
-            (sTName && myTName && (sTName === myTName || sTName.includes(myTName) || myTName.includes(sTName))) ||
-            (s.trainerId && user.trainerId && s.trainerId.toUpperCase() === user.trainerId.toUpperCase())
-          );
-        });
+        // STRICT TRAINER ID FILTER: Show ONLY students whose Trainer ID matches this Trainer's ID (0 for newly registered trainer)
+        const myStudents = adminState.students.filter(s => isStudentAssignedToTrainer(s, user));
         document.getElementById('stat-top-students').innerText = myStudents.length;
         if (studentsLabel) studentsLabel.innerText = "My Students";
         if (studentsSub) studentsSub.innerText = "My Training Center";
@@ -8663,22 +8660,12 @@ lucide.createIcons();
 
       const search = (document.getElementById('admin-search-student')?.value || '').toLowerCase().trim();
       const user = adminState.currentUser || { role: 'Admin' };
-      const isTrainer = (user.role === 'Trainer');
+      const isTrainer = (String(user.role || '').trim().toLowerCase() === 'trainer');
 
       const filtered = adminState.students.filter(s => {
         if (isTrainer) {
-          // STRICT TRAINER MATCHING (Strictly assigned students ONLY - 0 for newly registered trainer)
-          const myId = (user.id || user.trainerId || '').trim().toUpperCase();
-          const myName = (user.name || user.fullName || '').trim().toLowerCase();
-          const stuTrainerId = (s.trainerId || '').trim().toUpperCase();
-          const stuTrainerName = (s.trainerName || '').trim().toLowerCase();
-
-          const isMyStudent = Boolean(
-            (stuTrainerId && myId && stuTrainerId === myId) ||
-            (stuTrainerName && myName && (stuTrainerName === myName || stuTrainerName.includes(myName) || myName.includes(stuTrainerName))) ||
-            (s.trainerId && user.trainerId && s.trainerId.toUpperCase() === user.trainerId.toUpperCase())
-          );
-          if (!isMyStudent) return false;
+          // STRICT TRAINER ID MATCHING ONLY (Show strictly students assigned to this Trainer ID)
+          if (!isStudentAssignedToTrainer(s, user)) return false;
         } else {
           // For Admin: Show ALL students (Active, Pending, Paid, Unpaid) so newly registered students are immediately visible!
           // (No restriction)
@@ -13909,9 +13896,9 @@ const iconBox = document.getElementById('exam-banner-icon-box');
       if (!grid) return;
 
       const user = adminState.currentUser || { role: 'Admin' };
-      const isTrainer = (user.role === 'Trainer');
-      const isAdmin = (user.role === 'Admin');
-      const currentTrainerId = (user.id || '').toUpperCase();
+      const isTrainer = (String(user.role || '').trim().toLowerCase() === 'trainer');
+      const isAdmin = !isTrainer;
+      const currentTrainerId = (user.trainerId || user.id || '').trim().toUpperCase();
 
       // Trainer only sees courses assigned to them or assigned to ALL
       const visibleCourses = adminState.courses.filter(crs => {
@@ -13920,6 +13907,25 @@ const iconBox = document.getElementById('exam-banner-icon-box');
         if (!crs.assignedTrainers || crs.assignedTrainers.length === 0 || crs.assignedTrainers.includes('ALL')) return true;
         return crs.assignedTrainers.some(tid => tid.toUpperCase() === currentTrainerId);
       });
+
+      // Prevent 3-second cloud sync from wiping and restarting currently playing course videos
+      const renderSignature = JSON.stringify({
+        isAdmin,
+        isTrainer,
+        trainerId: currentTrainerId,
+        courses: visibleCourses.map(c => ({
+          id: c.id || '',
+          title: c.title || c.name || '',
+          desc: c.description || c.desc || '',
+          embedUrl: getYouTubeEmbedUrl(c.youtubeUrl || c.videoUrl) || '',
+          thumb: c.thumbnail || '',
+          assigned: Array.isArray(c.assignedTrainers) ? c.assignedTrainers : []
+        }))
+      });
+      if (grid.dataset.renderSignature === renderSignature && grid.children.length > 0) {
+        return;
+      }
+      grid.dataset.renderSignature = renderSignature;
 
       grid.innerHTML = '';
       if (visibleCourses.length === 0) {
@@ -14051,7 +14057,7 @@ const iconBox = document.getElementById('exam-banner-icon-box');
       if (!stateContainer || !compContainer) return;
 
       const user = adminState.currentUser || { role: 'Admin' };
-      const isTrainer = (user.role === 'Trainer');
+      const isTrainer = (String(user.role || '').trim().toLowerCase() === 'trainer');
 
       const titleEl = document.getElementById('growth-header-title');
       const subEl = document.getElementById('growth-header-sub');
@@ -14061,20 +14067,10 @@ const iconBox = document.getElementById('exam-banner-icon-box');
       const compSecTitle = document.getElementById('growth-section2-title');
       const compSecDesc = document.getElementById('growth-section2-desc');
 
-      // 1. Determine student list based on role (Strict jurisdiction)
+      // 1. Determine student list based on role (Strict Trainer ID jurisdiction)
       let studentsList = [];
       if (isTrainer) {
-        const myTId = (user.id || user.trainerId || '').trim().toUpperCase();
-        const myTName = (user.name || user.fullName || '').trim().toLowerCase();
-        studentsList = adminState.students.filter(s => {
-          const sTId = (s.trainerId || '').trim().toUpperCase();
-          const sTName = (s.trainerName || '').trim().toLowerCase();
-          return Boolean(
-            (sTId && myTId && sTId === myTId) ||
-            (sTName && myTName && (sTName === myTName || sTName.includes(myTName) || myTName.includes(sTName))) ||
-            (s.trainerId && user.trainerId && s.trainerId.toUpperCase() === user.trainerId.toUpperCase())
-          );
-        });
+        studentsList = adminState.students.filter(s => isStudentAssignedToTrainer(s, user));
 
         if (titleEl) titleEl.innerText = `${user.name || 'Trainer'} - Branch Growth Analytics`;
         if (subEl) subEl.innerText = `${user.branch || 'Training Center Branch'} • Visual 2-Year Comparison & Level-Wise Student Graph`;
@@ -15128,14 +15124,11 @@ const iconBox = document.getElementById('exam-banner-icon-box');
       if (select) {
         select.innerHTML = '<option value="">-- Choose Warrior Athlete --</option>';
         const user = adminState.currentUser || { role: 'Admin' };
-        const isTrainer = (user.role === 'Trainer');
+        const isTrainer = (String(user.role || '').trim().toLowerCase() === 'trainer');
 
         let activeStudents = adminState.students.filter(s => s.status === 'Active');
         if (isTrainer) {
-          activeStudents = activeStudents.filter(s => 
-            (s.trainerId && s.trainerId === user.id) || 
-            (s.trainerName && s.trainerName === user.name)
-          );
+          activeStudents = activeStudents.filter(s => isStudentAssignedToTrainer(s, user));
         }
 
         // STRICT JURISDICTION FILTER (District or State)
