@@ -420,7 +420,8 @@ function doGet(e) {
           studentId: String(tRow[4] || "").trim(),
           studentName: String(tRow[5] || "").trim(),
           discipline: String(tRow[6] || "Single Event").trim(),
-          division: String(tRow[7] || "Open").trim(),
+          gender: String(tRow[7] || "").trim(),
+          division: String(tRow[7] || "").trim(),
           feeStatus: String(tRow[8] || "Unpaid").trim(),
           feeAmount: Number(tRow[9]) || 300,
           utrNumber: String(tRow[10] || "").trim(),
@@ -1068,7 +1069,7 @@ function doPost(e) {
     if (type.indexOf("TOURNAMENT") !== -1) {
       var sheet = getOrCreateSheet(ss, "TournamentEntries", [
         "Timestamp", "Competition ID", "Tournament Title", "Championship Level",
-        "Student ID", "Student Name", "Event Discipline", "Age / Weight Division",
+        "Student ID", "Student Name", "Event Discipline", "Gender",
         "Fee Status", "Fee Amount (Rs)", "UTR Number", "Payment Mode", "Trainer Name"
       ]);
 
@@ -1121,7 +1122,7 @@ function doPost(e) {
           data.studentId || "",
           data.studentName || "",
           data.discipline || "",
-          data.division || "",
+          data.gender || data.division || "",
           data.feeStatus || "Unpaid",
           data.feeAmount || 300,
           data.utrNumber || "",
@@ -1505,7 +1506,7 @@ function setupAllAcademySheets() {
   // 7. TournamentEntries
   getOrCreateSheet(ss, "TournamentEntries", [
     "Timestamp", "Competition ID", "Tournament Title", "Championship Level",
-    "Student ID", "Student Name", "Event Discipline", "Age / Weight Division",
+    "Student ID", "Student Name", "Event Discipline", "Gender",
     "Fee Status", "Fee Amount (Rs)", "UTR Number", "Payment Mode", "Trainer Name"
   ]);
 

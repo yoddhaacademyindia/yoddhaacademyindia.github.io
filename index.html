@@ -2994,6 +2994,7 @@
             <span id="tourn-pop-level" class="bg-amber-200 text-amber-950 text-[10px] font-black px-2 py-0.5 rounded-full uppercase">Level 1</span>
           </div>
           <div class="grid grid-cols-2 gap-2 text-[11px] text-slate-700">
+            <div><span class="text-slate-400 font-medium">Standard:</span> <strong id="tourn-pop-standard" class="text-slate-900">--</strong></div>
             <div><span class="text-slate-400 font-medium">Age / DOB:</span> <strong id="tourn-pop-age" class="text-slate-900">--</strong></div>
             <div><span class="text-slate-400 font-medium">Branch:</span> <strong id="tourn-pop-branch" class="text-slate-900">--</strong></div>
             <div><span class="text-slate-400 font-medium">Trainer:</span> <strong id="tourn-pop-trainer" class="text-slate-900">--</strong></div>
@@ -3013,12 +3014,12 @@
             </select>
           </div>
           <div>
-            <label class="block font-bold text-slate-700 mb-1">Weight / Age Division *</label>
-            <select id="tourn-division" required class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-900 focus:outline-none focus:border-orange-500 focus:bg-white font-semibold">
-              <option value="Sub-Junior (Under 14 / &lt;40kg)">Sub-Junior (Under 14 / &lt;40kg)</option>
-              <option value="Junior (14-17 / 40-55kg)">Junior (14-17 / 40-55kg)</option>
-              <option value="Senior (18+ / 55-70kg)">Senior (18+ / 55-70kg)</option>
-              <option value="Open Heavyweight (70kg+)">Open Heavyweight (70kg+)</option>
+            <label class="block font-bold text-slate-700 mb-1">Gender *</label>
+            <select id="tourn-gender" required class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-900 focus:outline-none focus:border-orange-500 focus:bg-white font-semibold">
+              <option value="">-- Select Gender --</option>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+              <option value="Other">Other</option>
             </select>
           </div>
         </div>
@@ -3194,13 +3195,14 @@
               <tr>
                 <th class="p-3">#</th>
                 <th class="p-3">Student ID</th>
-                <th class="p-3">Athlete Details</th>
-                <th class="p-3">Event / Discipline</th>
-                <th class="p-3">Division</th>
+                <th class="p-3">Standard</th>
+                <th class="p-3">Student Name</th>
+                <th class="p-3">Event</th>
+                <th class="p-3">Gender</th>
                 <th class="p-3">Trainer</th>
                 <th class="p-3">UTR / Fee (₹)</th>
-                <th class="p-3">Payment Verification (Paid/Unpaid Switch)</th>
-                <th class="p-3">Registered At</th>
+                <th class="p-3">Fee Verification Switch</th>
+                <th class="p-3">Registration Date</th>
               </tr>
             </thead>
             <tbody id="comp-athletes-excel-tbody" class="divide-y divide-slate-100 font-medium text-slate-800">
@@ -4507,7 +4509,7 @@ function doPost(e) {
     if (type.indexOf(&quot;TOURNAMENT&quot;) !== -1) {
       var sheet = getOrCreateSheet(ss, &quot;TournamentEntries&quot;, [
         &quot;Timestamp&quot;, &quot;Competition ID&quot;, &quot;Tournament Title&quot;, &quot;Championship Level&quot;,
-        &quot;Student ID&quot;, &quot;Student Name&quot;, &quot;Event Discipline&quot;, &quot;Age / Weight Division&quot;,
+        &quot;Student ID&quot;, &quot;Student Name&quot;, &quot;Event Discipline&quot;, &quot;Gender&quot;,
         &quot;Fee Status&quot;, &quot;Fee Amount (Rs)&quot;, &quot;UTR Number&quot;, &quot;Payment Mode&quot;, &quot;Trainer Name&quot;
       ]);
 
@@ -4944,7 +4946,7 @@ function setupAllAcademySheets() {
   // 7. TournamentEntries
   getOrCreateSheet(ss, &quot;TournamentEntries&quot;, [
     &quot;Timestamp&quot;, &quot;Competition ID&quot;, &quot;Tournament Title&quot;, &quot;Championship Level&quot;,
-    &quot;Student ID&quot;, &quot;Student Name&quot;, &quot;Event Discipline&quot;, &quot;Age / Weight Division&quot;,
+    &quot;Student ID&quot;, &quot;Student Name&quot;, &quot;Event Discipline&quot;, &quot;Gender&quot;,
     &quot;Fee Status&quot;, &quot;Fee Amount (Rs)&quot;, &quot;UTR Number&quot;, &quot;Payment Mode&quot;, &quot;Trainer Name&quot;
   ]);
 
@@ -14766,6 +14768,18 @@ const iconBox = document.getElementById('exam-banner-icon-box');
       return athletes;
     }
 
+    function getCompetitionAthleteDisplayFields(a) {
+      const stuMatch = (adminState.students || []).find(
+        s => (s.studentId || s.id || '').trim().toUpperCase() === (a.studentId || '').trim().toUpperCase()
+      );
+      const standard = (a.standard || (stuMatch && stuMatch.standard) || 'N/A').trim();
+      const rawGender = (a.gender || '').trim();
+      const rawDiv = (a.division || '').trim();
+      const isValidGender = /^(male|female|other|boy|girl)$/i.test(rawDiv);
+      const gender = rawGender || (isValidGender ? rawDiv : 'N/A');
+      return { standard, gender };
+    }
+
     function openCompetitionExcelModal(compId) {
       const comp = adminState.competitions.find(c => c.id === compId);
       if (!comp) return;
@@ -14787,7 +14801,7 @@ const iconBox = document.getElementById('exam-banner-icon-box');
         if (athletes.length === 0) {
           tbody.innerHTML = `
             <tr>
-              <td colspan="9" class="p-8 text-center text-slate-400">
+              <td colspan="10" class="p-8 text-center text-slate-400">
                 <i data-lucide="users" class="w-8 h-8 text-slate-300 mx-auto mb-2"></i>
                 <p class="font-bold">No athletes registered yet for this competition.</p>
                 <p class="text-[11px] text-slate-400">Students registering via Trainer / Admin panels will appear here automatically.</p>
@@ -14801,18 +14815,19 @@ const iconBox = document.getElementById('exam-banner-icon-box');
 
           tbody.innerHTML = athletes.map((a, i) => {
             const isPaid = (a.feeStatus || '').toLowerCase() === 'paid';
+            const { standard, gender } = getCompetitionAthleteDisplayFields(a);
             return `
             <tr class="hover:bg-slate-50 transition border-b border-slate-100">
               <td class="p-3 font-bold text-slate-400">${i + 1}</td>
               <td class="p-3 font-mono font-bold text-orange-700">${a.studentId}</td>
+              <td class="p-3 text-xs font-bold text-slate-800">${standard}</td>
               <td class="p-3">
                 <strong class="font-black text-slate-900 block text-xs">${a.studentName}</strong>
-                <span class="text-[10px] text-slate-500 font-medium">${a.branch || a.district || 'Branch'}</span>
               </td>
               <td class="p-3">
                 <span class="font-bold text-xs ${a.discipline?.toLowerCase().includes('general') ? 'text-blue-700' : 'text-orange-700'}">${a.discipline || 'Single Event'}</span>
               </td>
-              <td class="p-3 text-xs text-slate-700 font-medium">${a.division || 'Open'}</td>
+              <td class="p-3 text-xs text-slate-700 font-bold">${gender}</td>
               <td class="p-3 text-xs text-slate-600">${a.trainerName || 'Trainer'}</td>
               <td class="p-3">
                 <span class="font-mono text-xs font-bold text-slate-800 bg-slate-100 px-2 py-0.5 rounded border border-slate-200 block w-fit">
@@ -14853,20 +14868,23 @@ const iconBox = document.getElementById('exam-banner-icon-box');
 
       const rowsHtml = athletes.length === 0
         ? '<tr><td colspan="10" style="text-align:center;padding:24px;color:#64748b;">No athletes registered yet.</td></tr>'
-        : athletes.map((a, i) => `
+        : athletes.map((a, i) => {
+          const { standard, gender } = getCompetitionAthleteDisplayFields(a);
+          const regDate = a.registeredAt ? new Date(a.registeredAt).toLocaleDateString('en-IN') : 'Today';
+          return `
           <tr>
             <td>${i + 1}</td>
             <td style="font-family:monospace;font-weight:700;color:#c2410c;">${escapeXml(a.studentId || '')}</td>
+            <td>${escapeXml(standard)}</td>
             <td style="font-weight:700;">${escapeXml(a.studentName || '')}</td>
-            <td>${escapeXml(a.branch || a.district || '')}</td>
             <td>${escapeXml(a.discipline || 'Single Event')}</td>
-            <td>${escapeXml(a.division || 'Open')}</td>
+            <td>${escapeXml(gender)}</td>
             <td>${escapeXml(a.trainerName || '')}</td>
-            <td>Rs. ${escapeXml(a.feeAmount || 0)}</td>
-            <td>${escapeXml(a.utrNumber || 'N/A')}</td>
+            <td>${escapeXml(a.utrNumber || 'N/A')} / Rs. ${escapeXml(a.feeAmount || 0)}</td>
             <td style="font-weight:700;color:${(a.feeStatus || '').toLowerCase() === 'paid' ? '#15803d' : '#b91c1c'};">${escapeXml(a.feeStatus || 'Unpaid')}</td>
+            <td>${escapeXml(regDate)}</td>
           </tr>
-        `).join('');
+        `;}).join('');
 
       const win = window.open('', '_blank');
       if (!win) {
@@ -14899,7 +14917,7 @@ const iconBox = document.getElementById('exam-banner-icon-box');
           <div class="stat"><strong>Total Fees:</strong> Rs. ${totalFee}</div>
         </div>
         <table>
-          <thead><tr><th>#</th><th>Student ID</th><th>Student Name</th><th>Branch / District</th><th>Event</th><th>Division</th><th>Trainer</th><th>Fee</th><th>UTR No.</th><th>Status</th></tr></thead>
+          <thead><tr><th>#</th><th>Student ID</th><th>Standard</th><th>Student Name</th><th>Event</th><th>Gender</th><th>Trainer</th><th>UTR / Fee</th><th>Fee Verification</th><th>Registration Date</th></tr></thead>
           <tbody>${rowsHtml}</tbody>
         </table></body></html>`);
       win.document.close();
@@ -14909,21 +14927,23 @@ const iconBox = document.getElementById('exam-banner-icon-box');
       const comp = adminState.competitions.find(c => c.id === activeExcelCompId);
       if (!comp) return;
       const athletes = getCompetitionAthletes(comp);
-      const headers = ["S.No", "Student ID", "Student Name", "Event Discipline", "Division", "District / Branch", "Trainer Name", "Fee Amount (₹)", "Payment Status", "UPI UTR Number", "Payment Mode", "Registered Date"];
-      const rows = athletes.map((a, i) => [
-        i + 1,
-        a.studentId || '',
-        a.studentName || '',
-        a.discipline || 'Single Event',
-        a.division || 'General',
-        a.branch || a.district || '',
-        a.trainerName || '',
-        a.feeAmount || 0,
-        a.feeStatus || 'Unpaid',
-        a.utrNumber || 'N/A',
-        "Online UPI",
-        a.registeredAt || ''
-      ]);
+      const headers = ["S.No", "Student ID", "Standard", "Student Name", "Event", "Gender", "Trainer", "UTR Number", "Fee Amount (₹)", "Fee Verification", "Registration Date"];
+      const rows = athletes.map((a, i) => {
+        const { standard, gender } = getCompetitionAthleteDisplayFields(a);
+        return [
+          i + 1,
+          a.studentId || '',
+          standard,
+          a.studentName || '',
+          a.discipline || 'Single Event',
+          gender,
+          a.trainerName || '',
+          a.utrNumber || 'N/A',
+          a.feeAmount || 0,
+          a.feeStatus || 'Unpaid',
+          a.registeredAt ? new Date(a.registeredAt).toLocaleDateString('en-IN') : ''
+        ];
+      });
 
       const safeTitle = comp.title ? comp.title.replace(/[^a-zA-Z0-9]/g, '_') : 'Tournament';
       exportSingleSectionExcel(`${comp.id}_${safeTitle}_Athletes`, "Athletes", headers, rows);
@@ -14996,6 +15016,8 @@ const iconBox = document.getElementById('exam-banner-icon-box');
         card.classList.remove('hidden');
         document.getElementById('tourn-pop-name').innerText = s.studentName || s.name || 'Candidate';
         document.getElementById('tourn-pop-level').innerText = s.requestedLevel || s.level || 'Level 1';
+        const stdEl = document.getElementById('tourn-pop-standard');
+        if (stdEl) stdEl.innerText = s.standard || 'N/A';
         document.getElementById('tourn-pop-age').innerText = (s.age ? s.age + ' Years' : '') + (cleanDob ? ' (' + cleanDob + ')' : '');
         document.getElementById('tourn-pop-branch').innerText = (s.city ? s.city + ' Branch' : (s.state || 'Maharashtra'));
         document.getElementById('tourn-pop-trainer').innerText = s.trainerName || 'Certified Trainer';
@@ -15182,6 +15204,8 @@ const iconBox = document.getElementById('exam-banner-icon-box');
           <option value="General Event">General Event</option>
         `;
       }
+      const genderSelect = document.getElementById('tourn-gender');
+      if (genderSelect) genderSelect.value = '';
 
       const submitBtn = document.querySelector('#modal-tournament-entry button[type="submit"]');
       if (submitBtn) {
@@ -15254,10 +15278,15 @@ const iconBox = document.getElementById('exam-banner-icon-box');
       const compId = document.getElementById('tourn-comp-id').value;
       const studentId = document.getElementById('tourn-student-select').value;
       const rawDiscipline = document.getElementById('tourn-discipline').value;
-      const division = document.getElementById('tourn-division').value;
+      const gender = (document.getElementById('tourn-gender')?.value || '').trim();
       const utrNumber = (document.getElementById('tourn-utr-number')?.value || '').trim();
       const feeAmount = parseInt(document.getElementById('tourn-fee-amount').value) || 300;
       const feeStatus = "Unpaid"; // Initial status is ALWAYS Unpaid until Central Admin verifies receipt!
+
+      if (!gender) {
+        alert("Please select Gender (Male / Female / Other) from the dropdown!");
+        return;
+      }
 
       if (!utrNumber || utrNumber.length < 4) {
         alert("Please complete online UPI payment and enter valid UPI UTR / Reference Number from your payment receipt!");
@@ -15298,9 +15327,11 @@ const iconBox = document.getElementById('exam-banner-icon-box');
       comp.entries = (comp.entries || 0) + 1;
       comp.athletes.push({
         studentId,
+        standard: student.standard || '',
         studentName: student.studentName,
         discipline,
-        division,
+        gender,
+        division: gender,
         feeStatus: "Unpaid",
         feeAmount,
         utrNumber,
@@ -15321,9 +15352,11 @@ const iconBox = document.getElementById('exam-banner-icon-box');
         compTitle: comp.title,
         compLevel: comp.level || 'State Level',
         studentId: student.studentId,
+        standard: student.standard || '',
         studentName: student.studentName,
         discipline,
-        division,
+        gender,
+        division: gender,
         feeStatus: "Unpaid",
         feeAmount,
         utrNumber,
@@ -15335,7 +15368,7 @@ const iconBox = document.getElementById('exam-banner-icon-box');
       closeModal('modal-tournament-entry');
       renderAdminCompetitions();
 
-      alert(`🎉 🥋 ATHLETE REGISTERED FOR CHAMPIONSHIP! 🥋 🎉\n----------------------------------------------------\nStudent Athlete: ${student.studentName} (${student.studentId})\nChampionship: ${comp.title}\nLevel: ${comp.level || 'State Level'}\nEvent: ${discipline}\nDivision: ${division}\nPayment Status: ${feeStatus} (₹${feeAmount})\n\nOfficial Tournament Entry Pass Confirmed & Synced to Central Server!`);
+      alert(`🎉 🥋 ATHLETE REGISTERED FOR CHAMPIONSHIP! 🥋 🎉\n----------------------------------------------------\nStudent Athlete: ${student.studentName} (${student.studentId})\nStandard: ${student.standard || 'N/A'}\nChampionship: ${comp.title}\nLevel: ${comp.level || 'State Level'}\nEvent: ${discipline}\nGender: ${gender}\nPayment Status: ${feeStatus} (₹${feeAmount})\n\nOfficial Tournament Entry Pass Confirmed & Synced to Central Server!`);
     }
 
     // FORM 2: Trainer Submit (Complete 13 Points)
