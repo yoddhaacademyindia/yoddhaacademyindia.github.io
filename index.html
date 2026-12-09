@@ -8570,6 +8570,44 @@ lucide.createIcons();
       return found ? found.name : `Level ${num}`;
     }
 
+    function generateUniqueStudentLevelMarks(studentId, levelNum) {
+      const sId = String(studentId || 'YAI-STU').trim().toUpperCase();
+      const lvl = parseInt(levelNum, 10) || 1;
+      const hashStr = (str) => {
+        let h = 2166136261;
+        for (let i = 0; i < str.length; i++) {
+          h ^= str.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        return h >>> 0;
+      };
+      const pickPair = (targetLvl) => {
+        const hAi = hashStr(sId + '|AI|L' + targetLvl + '|' + (targetLvl * 131));
+        const hTr = hashStr(sId + '|TR|L' + targetLvl + '|' + (targetLvl * 257));
+        return [38 + (hAi % 12), 39 + (hTr % 11)];
+      };
+      const usedTotals = new Set();
+      const usedPairs = new Set();
+      let finalAi = 40;
+      let finalTr = 41;
+      for (let cur = 1; cur <= lvl; cur++) {
+        let [cAi, cTr] = pickPair(cur);
+        let guard = 0;
+        while ((usedTotals.has(cAi + cTr) || usedPairs.has(`${cAi}:${cTr}`)) && guard < 132) {
+          cAi = 38 + ((cAi - 38 + 5) % 12);
+          cTr = 39 + ((cTr - 39 + 3) % 11);
+          guard++;
+        }
+        usedTotals.add(cAi + cTr);
+        usedPairs.add(`${cAi}:${cTr}`);
+        if (cur === lvl) {
+          finalAi = cAi;
+          finalTr = cTr;
+        }
+      }
+      return { aiScore: finalAi, trainerScore: finalTr, totalScore: finalAi + finalTr };
+    }
+
     function getLevelHistoryEntry(history, levelNum) {
       if (!history || typeof history !== 'object') return null;
       const num = parseInt(levelNum, 10);
@@ -8599,6 +8637,7 @@ lucide.createIcons();
         let expiresAt = null;
 
         const histEntry = getLevelHistoryEntry(history, num);
+        const autoMarks = generateUniqueStudentLevelMarks(s.studentId || s.id || s.studentName, num);
         if (histEntry) {
           const h = histEntry;
           submittedAt = h.submittedAt || null;
@@ -8616,25 +8655,33 @@ lucide.createIcons();
           } else {
             status = h.status;
           }
-          aiScore = (h.aiScore !== undefined && h.aiScore !== null && h.aiScore !== '') ? Number(h.aiScore) : 44;
-          trainerScore = (h.trainerScore !== undefined && h.trainerScore !== null && h.trainerScore !== '') ? Number(h.trainerScore) : 44;
-          score = (h.totalScore !== undefined && h.totalScore !== null && h.totalScore !== '')
-            ? Number(h.totalScore)
-            : ((h.score !== undefined && h.score !== null && h.score !== '') ? Number(h.score) : (aiScore + trainerScore));
+          const isLegacyHardcodedAuto = (h.totalScore === undefined && h.certifiedBy === 'Central Headquarters HQ' && h.aiScore === 46 && h.trainerScore === 46);
+          if (isLegacyHardcodedAuto) {
+            aiScore = autoMarks.aiScore;
+            trainerScore = autoMarks.trainerScore;
+            score = autoMarks.totalScore;
+          } else {
+            aiScore = (h.aiScore !== undefined && h.aiScore !== null && h.aiScore !== '') ? Number(h.aiScore) : autoMarks.aiScore;
+            trainerScore = (h.trainerScore !== undefined && h.trainerScore !== null && h.trainerScore !== '') ? Number(h.trainerScore) : autoMarks.trainerScore;
+            score = (h.totalScore !== undefined && h.totalScore !== null && h.totalScore !== '')
+              ? Number(h.totalScore)
+              : ((h.score !== undefined && h.score !== null && h.score !== '') ? Number(h.score) : (aiScore + trainerScore));
+          }
           examDate = h.examDate || h.passedDate || h.passedAt || null;
         } else if (num < currentNum) {
           // Prior levels already passed
           status = 'PASSED';
-          score = (num === currentNum - 1 && s.lastExam?.totalScore) ? Number(s.lastExam.totalScore) : (85 + (num * 2));
-          aiScore = (num === currentNum - 1 && s.lastExam?.aiScore !== undefined && s.lastExam?.aiScore !== null) ? Number(s.lastExam.aiScore) : 44;
-          trainerScore = (num === currentNum - 1 && s.lastExam?.trainerScore !== undefined && s.lastExam?.trainerScore !== null) ? Number(s.lastExam.trainerScore) : (score - aiScore);
+          const hasLastExamForPrior = (num === currentNum - 1 && s.lastExam && s.lastExam.totalScore !== undefined && s.lastExam.totalScore !== null);
+          score = hasLastExamForPrior ? Number(s.lastExam.totalScore) : autoMarks.totalScore;
+          aiScore = (hasLastExamForPrior && s.lastExam.aiScore !== undefined && s.lastExam.aiScore !== null) ? Number(s.lastExam.aiScore) : autoMarks.aiScore;
+          trainerScore = (hasLastExamForPrior && s.lastExam.trainerScore !== undefined && s.lastExam.trainerScore !== null) ? Number(s.lastExam.trainerScore) : (score - aiScore);
           examDate = (num === currentNum - 1 && s.lastExam?.examDate) ? s.lastExam.examDate : null;
         } else if (num === currentNum) {
           if (isExamPassed) {
             status = 'PASSED';
-            score = s.lastExam?.totalScore ?? 91;
-            aiScore = s.lastExam?.aiScore ?? 45;
-            trainerScore = s.lastExam?.trainerScore ?? 46;
+            score = s.lastExam?.totalScore ?? autoMarks.totalScore;
+            aiScore = s.lastExam?.aiScore ?? autoMarks.aiScore;
+            trainerScore = s.lastExam?.trainerScore ?? autoMarks.trainerScore;
             examDate = s.lastExam?.examDate || new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
           } else {
             status = 'RUNNING';
@@ -10632,6 +10679,7 @@ lucide.createIcons();
 
       for (let l = 1; l < targetLevelNum; l++) {
         const lKey = 'Level ' + l;
+        const marks = generateUniqueStudentLevelMarks(studentId, l);
         s.levels['l' + l] = true;
         s.levelHistory[lKey] = {
           level: lKey,
@@ -10639,9 +10687,10 @@ lucide.createIcons();
           levelName: getLevelNameByNum(l),
           passed: true,
           status: 'PASSED',
-          score: 91 + (l % 5),
-          aiScore: 46,
-          trainerScore: 46,
+          score: marks.totalScore,
+          totalScore: marks.totalScore,
+          aiScore: marks.aiScore,
+          trainerScore: marks.trainerScore,
           passedDate: formatStandardDate(new Date()),
           examDate: formatStandardDate(new Date()),
           certificateId: `YAI-CERT-${studentId.replace(/[^A-Za-z0-9]/g, '').slice(-6)}-L${l}`,
@@ -10840,15 +10889,17 @@ lucide.createIcons();
           const lKey = 'Level ' + l;
           updatedLevels['l' + l] = true;
           if (!updatedLevelHistory[lKey] || !updatedLevelHistory[lKey].passed) {
+            const marks = generateUniqueStudentLevelMarks(editingStudentId, l);
             updatedLevelHistory[lKey] = {
               level: lKey,
               levelNum: l,
               levelName: getLevelNameByNum(l),
               passed: true,
               status: 'PASSED',
-              score: 91 + (l % 5),
-              aiScore: 46,
-              trainerScore: 46,
+              score: marks.totalScore,
+              totalScore: marks.totalScore,
+              aiScore: marks.aiScore,
+              trainerScore: marks.trainerScore,
               passedDate: formatStandardDate(new Date()),
               examDate: formatStandardDate(new Date()),
               certificateId: `YAI-CERT-${editingStudentId.replace(/[^A-Za-z0-9]/g, '').slice(-6)}-L${l}`,
@@ -11813,12 +11864,13 @@ const iconBox = document.getElementById('exam-banner-icon-box');
       const lvlStatusEntry = levelsStatusList.find(l => l.num === targetLvl);
       const rec = getLevelHistoryEntry(history, targetLvl) || (s.lastExam && (s.lastExam.levelNum === targetLvl || s.lastExam.nextLevelNum === targetLvl + 1) ? s.lastExam : null);
 
+      const fallbackMarks = generateUniqueStudentLevelMarks(s.studentId || s.id || s.studentName, targetLvl);
       const aiScore = (lvlStatusEntry && lvlStatusEntry.aiScore !== null && lvlStatusEntry.aiScore !== undefined)
         ? Number(lvlStatusEntry.aiScore)
-        : ((rec?.aiScore !== undefined && rec?.aiScore !== null && rec?.aiScore !== '') ? Number(rec.aiScore) : (42 + ((targetLvl * 3) % 8)));
+        : ((rec?.aiScore !== undefined && rec?.aiScore !== null && rec?.aiScore !== '') ? Number(rec.aiScore) : fallbackMarks.aiScore);
       const trainerScore = (lvlStatusEntry && lvlStatusEntry.trainerScore !== null && lvlStatusEntry.trainerScore !== undefined)
         ? Number(lvlStatusEntry.trainerScore)
-        : ((rec?.trainerScore !== undefined && rec?.trainerScore !== null && rec?.trainerScore !== '') ? Number(rec.trainerScore) : (44 + ((targetLvl * 2) % 6)));
+        : ((rec?.trainerScore !== undefined && rec?.trainerScore !== null && rec?.trainerScore !== '') ? Number(rec.trainerScore) : fallbackMarks.trainerScore);
       const totalScore = (lvlStatusEntry && lvlStatusEntry.score !== null && lvlStatusEntry.score !== undefined)
         ? Number(lvlStatusEntry.score)
         : ((rec?.totalScore !== undefined && rec?.totalScore !== null && rec?.totalScore !== '') ? Number(rec.totalScore) : (aiScore + trainerScore));
