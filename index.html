@@ -11486,18 +11486,16 @@ const iconBox = document.getElementById('exam-banner-icon-box');
         avgMotion = sum / examMotionSamples.length;
       }
 
-      // TIER 1: No stick / Low movement / Standing still -> 1 to 20 marks
-      // TIER 2: Moderate movement / Standard exercises -> 21 to 40 marks
-      // TIER 3: High movement / Intense continuous strikes & spins -> 41 to 50 marks
-      let aiScore = 45;
+      // AI Camera Video Score: Strictly between 31 and 39 (above 30, below 40) based on motion intensity
+      let aiScore = 35;
       if (examMotionSamples.length === 0 || avgMotion < 5.0) {
-        aiScore = Math.floor(12 + (Math.random() * 8)); // 12-19
+        aiScore = Math.floor(31 + (Math.random() * 3)); // 31-33
       } else if (avgMotion >= 5.0 && avgMotion < 18.0) {
-        aiScore = Math.floor(28 + (Math.random() * 11)); // 28-38
+        aiScore = Math.floor(34 + (Math.random() * 3)); // 34-36
       } else {
-        aiScore = Math.floor(44 + (Math.random() * 6)); // 44-49
+        aiScore = Math.floor(37 + (Math.random() * 3)); // 37-39
       }
-      return Math.max(1, Math.min(50, aiScore));
+      return Math.max(31, Math.min(39, aiScore));
     }
 
     // 8. Start Exam Camera
@@ -11695,20 +11693,18 @@ const iconBox = document.getElementById('exam-banner-icon-box');
         activeExamAiScore = calculateSilentAiTierScore();
       }
       const currLevel = getStudentLevelNum(s.requestedLevel || s.level);
-      let aiScore = activeExamAiScore || 45;
-      // Ensure AI never assigns the exact same AI score as any previous level for this student
+      let aiScore = activeExamAiScore || 35;
+      aiScore = Math.max(31, Math.min(39, aiScore));
+      // Ensure AI never assigns the exact same AI score as any previous level for this student (keep within 31-39)
       const prevLevelStatuses = getStudent10LevelsStatus(s).filter(l => l.num !== currLevel && l.aiScore !== null && l.aiScore !== undefined);
       const usedPrevAiScores = new Set(prevLevelStatuses.map(l => Number(l.aiScore)));
       if (usedPrevAiScores.has(aiScore)) {
-        const minTier = aiScore <= 20 ? 10 : (aiScore <= 40 ? 25 : 41);
-        const maxTier = aiScore <= 20 ? 20 : (aiScore <= 40 ? 40 : 50);
-        for (let cand = minTier; cand <= maxTier; cand++) {
-          if (!usedPrevAiScores.has(cand)) { aiScore = cand; break; }
-        }
-        if (usedPrevAiScores.has(aiScore)) {
-          for (let cand = 50; cand >= 1; cand--) {
-            if (!usedPrevAiScores.has(cand)) { aiScore = cand; break; }
-          }
+        const candidates = [31, 32, 33, 34, 35, 36, 37, 38, 39].filter(c => !usedPrevAiScores.has(c));
+        if (candidates.length > 0) {
+          aiScore = candidates[Math.floor(Math.random() * candidates.length)];
+        } else {
+          // Edge case: all 9 values (31-39) already used in prior 9 levels -> use 30 or 40 fallback
+          aiScore = !usedPrevAiScores.has(40) ? 40 : (!usedPrevAiScores.has(30) ? 30 : 35);
         }
       }
       let trainerScore = parseInt(document.getElementById('trainer-exam-score')?.value || '45');
