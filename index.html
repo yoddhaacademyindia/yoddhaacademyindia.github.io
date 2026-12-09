@@ -8570,6 +8570,17 @@ lucide.createIcons();
       return found ? found.name : `Level ${num}`;
     }
 
+    function getLevelHistoryEntry(history, levelNum) {
+      if (!history || typeof history !== 'object') return null;
+      const num = parseInt(levelNum, 10);
+      if (history[num]) return history[num];
+      if (history[String(num)]) return history[String(num)];
+      if (history['Level ' + num]) return history['Level ' + num];
+      if (history['level ' + num]) return history['level ' + num];
+      if (num > 6 && history['Senior ' + (num - 6)]) return history['Senior ' + (num - 6)];
+      return null;
+    }
+
     function getStudent10LevelsStatus(s) {
       if (!s) return [];
       const currentNum = getStudentLevelNum(s.requestedLevel || s.level || 'Level 1');
@@ -8587,8 +8598,9 @@ lucide.createIcons();
         let submittedAt = null;
         let expiresAt = null;
 
-        if (history[num]) {
-          const h = history[num];
+        const histEntry = getLevelHistoryEntry(history, num);
+        if (histEntry) {
+          const h = histEntry;
           submittedAt = h.submittedAt || null;
           expiresAt = h.expiresAt || (submittedAt ? submittedAt + 86400000 : null);
 
@@ -8599,42 +8611,30 @@ lucide.createIcons();
             } else {
               status = 'UNDER_HQ_REVIEW';
             }
-          } else if (h.status === 'Passed' || h.status === 'Completed') {
+          } else if (h.status === 'Passed' || h.status === 'PASSED' || h.status === 'Completed' || h.passed === true) {
             status = 'PASSED';
           } else {
             status = h.status;
           }
-          score = h.totalScore || h.score || 88;
-          aiScore = h.aiScore || 44;
-          trainerScore = h.trainerScore || 44;
-          examDate = h.examDate || h.passedAt || null;
+          aiScore = (h.aiScore !== undefined && h.aiScore !== null && h.aiScore !== '') ? Number(h.aiScore) : 44;
+          trainerScore = (h.trainerScore !== undefined && h.trainerScore !== null && h.trainerScore !== '') ? Number(h.trainerScore) : 44;
+          score = (h.totalScore !== undefined && h.totalScore !== null && h.totalScore !== '')
+            ? Number(h.totalScore)
+            : ((h.score !== undefined && h.score !== null && h.score !== '') ? Number(h.score) : (aiScore + trainerScore));
+          examDate = h.examDate || h.passedDate || h.passedAt || null;
         } else if (num < currentNum) {
           // Prior levels already passed
           status = 'PASSED';
-          score = (num === currentNum - 1 && s.lastExam?.totalScore) ? s.lastExam.totalScore : (85 + (num * 2));
-          aiScore = (num === currentNum - 1 && s.lastExam?.aiScore) ? s.lastExam.aiScore : 44;
-          trainerScore = (num === currentNum - 1 && s.lastExam?.trainerScore) ? s.lastExam.trainerScore : (score - aiScore);
+          score = (num === currentNum - 1 && s.lastExam?.totalScore) ? Number(s.lastExam.totalScore) : (85 + (num * 2));
+          aiScore = (num === currentNum - 1 && s.lastExam?.aiScore !== undefined && s.lastExam?.aiScore !== null) ? Number(s.lastExam.aiScore) : 44;
+          trainerScore = (num === currentNum - 1 && s.lastExam?.trainerScore !== undefined && s.lastExam?.trainerScore !== null) ? Number(s.lastExam.trainerScore) : (score - aiScore);
           examDate = (num === currentNum - 1 && s.lastExam?.examDate) ? s.lastExam.examDate : null;
         } else if (num === currentNum) {
-          if (history[num] && history[num].status === 'UNDER_HQ_REVIEW') {
-            const h = history[num];
-            submittedAt = h.submittedAt || null;
-            expiresAt = h.expiresAt || (submittedAt ? submittedAt + 86400000 : null);
-            if (expiresAt && Date.now() >= expiresAt) {
-              h.status = 'Passed';
-              status = 'PASSED';
-            } else {
-              status = 'UNDER_HQ_REVIEW';
-            }
-            score = h.totalScore || s.lastExam?.totalScore || 91;
-            aiScore = h.aiScore || s.lastExam?.aiScore || 45;
-            trainerScore = h.trainerScore || s.lastExam?.trainerScore || 46;
-            examDate = h.examDate || s.lastExam?.examDate || null;
-          } else if (isExamPassed) {
+          if (isExamPassed) {
             status = 'PASSED';
-            score = s.lastExam?.totalScore || 91;
-            aiScore = s.lastExam?.aiScore || 45;
-            trainerScore = s.lastExam?.trainerScore || 46;
+            score = s.lastExam?.totalScore ?? 91;
+            aiScore = s.lastExam?.aiScore ?? 45;
+            trainerScore = s.lastExam?.trainerScore ?? 46;
             examDate = s.lastExam?.examDate || new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
           } else {
             status = 'RUNNING';
@@ -9949,13 +9949,13 @@ lucide.createIcons();
             marksHtml = `
               <div id="marks-display-${s.studentId}-${lvl.num}" class="flex flex-wrap items-center gap-2 sm:gap-2.5 text-xs">
                 <span class="px-2.5 py-0.5 bg-white border border-emerald-300 rounded-lg font-mono font-bold text-emerald-900 shadow-2xs">
-                  🤖 Live AI Camera: <strong id="val-ai-${s.studentId}-${lvl.num}" class="text-emerald-700">${lvl.aiScore || 45}/50</strong>
+                  🤖 Live AI Camera: <strong id="val-ai-${s.studentId}-${lvl.num}" class="text-emerald-700">${lvl.aiScore ?? 45}/50</strong>
                 </span>
                 <span class="px-2.5 py-0.5 bg-white border border-emerald-300 rounded-lg font-mono font-bold text-emerald-900 shadow-2xs">
-                  🥋 Trainer Mark: <strong id="val-tr-${s.studentId}-${lvl.num}" class="text-emerald-700">${lvl.trainerScore || 46}/50</strong>
+                  🥋 Trainer Mark: <strong id="val-tr-${s.studentId}-${lvl.num}" class="text-emerald-700">${lvl.trainerScore ?? 46}/50</strong>
                 </span>
                 <span class="px-3 py-0.5 bg-emerald-600 text-white rounded-lg font-mono font-black shadow-2xs">
-                  🏆 Total: <strong id="val-tot-${s.studentId}-${lvl.num}">${lvl.score || 91}/100</strong> Marks
+                  🏆 Total: <strong id="val-tot-${s.studentId}-${lvl.num}">${lvl.score ?? 91}/100</strong> Marks
                 </span>
                 ${isAdmin ? `
                   <button type="button" onclick="startAdminEditMarks('${s.studentId}', ${lvl.num})" class="px-2 py-0.5 bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-300 rounded-lg font-bold text-[10px] shadow-2xs transition active:scale-95 flex items-center gap-1 cursor-pointer" title="Admin Only: Edit Official Level Marks">
@@ -11760,6 +11760,15 @@ const iconBox = document.getElementById('exam-banner-icon-box');
       s.levelHistory[levelNum].totalScore = newTotal;
       s.levelHistory[levelNum].score = newTotal;
 
+      // Keep alternate 'Level N' key in sync if it exists (e.g. from fast-track or edit modal)
+      const altKey = 'Level ' + levelNum;
+      if (s.levelHistory[altKey]) {
+        s.levelHistory[altKey].aiScore = newAi;
+        s.levelHistory[altKey].trainerScore = newTr;
+        s.levelHistory[altKey].totalScore = newTotal;
+        s.levelHistory[altKey].score = newTotal;
+      }
+
       const currNum = getStudentLevelNum(s.requestedLevel || s.level);
       if (levelNum === currNum && s.lastExam) {
         s.lastExam.aiScore = newAi;
@@ -11800,12 +11809,20 @@ const iconBox = document.getElementById('exam-banner-icon-box');
       const targetLvl = parseInt(levelNum, 10) || 1;
       const targetLvlName = getLevelNameByNum(targetLvl);
       const history = s.levelHistory || {};
-      const rec = history[targetLvl] || (s.lastExam && (s.lastExam.levelNum === targetLvl || s.lastExam.nextLevelNum === targetLvl + 1) ? s.lastExam : null);
+      const levelsStatusList = getStudent10LevelsStatus(s);
+      const lvlStatusEntry = levelsStatusList.find(l => l.num === targetLvl);
+      const rec = getLevelHistoryEntry(history, targetLvl) || (s.lastExam && (s.lastExam.levelNum === targetLvl || s.lastExam.nextLevelNum === targetLvl + 1) ? s.lastExam : null);
 
-      const aiScore = rec?.aiScore || (42 + ((targetLvl * 3) % 8));
-      const trainerScore = rec?.trainerScore || (44 + ((targetLvl * 2) % 6));
-      const totalScore = rec?.totalScore || (aiScore + trainerScore);
-      const examDate = rec?.examDate || rec?.passedAt || (s.verifiedAt ? s.verifiedAt.slice(0, 10) : new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }));
+      const aiScore = (lvlStatusEntry && lvlStatusEntry.aiScore !== null && lvlStatusEntry.aiScore !== undefined)
+        ? Number(lvlStatusEntry.aiScore)
+        : ((rec?.aiScore !== undefined && rec?.aiScore !== null && rec?.aiScore !== '') ? Number(rec.aiScore) : (42 + ((targetLvl * 3) % 8)));
+      const trainerScore = (lvlStatusEntry && lvlStatusEntry.trainerScore !== null && lvlStatusEntry.trainerScore !== undefined)
+        ? Number(lvlStatusEntry.trainerScore)
+        : ((rec?.trainerScore !== undefined && rec?.trainerScore !== null && rec?.trainerScore !== '') ? Number(rec.trainerScore) : (44 + ((targetLvl * 2) % 6)));
+      const totalScore = (lvlStatusEntry && lvlStatusEntry.score !== null && lvlStatusEntry.score !== undefined)
+        ? Number(lvlStatusEntry.score)
+        : ((rec?.totalScore !== undefined && rec?.totalScore !== null && rec?.totalScore !== '') ? Number(rec.totalScore) : (aiScore + trainerScore));
+      const examDate = lvlStatusEntry?.examDate || rec?.examDate || rec?.passedDate || rec?.passedAt || (s.verifiedAt ? s.verifiedAt.slice(0, 10) : new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }));
       const trainerName = s.trainerName || rec?.trainerName || 'Certified Academy Ustad';
 
       const nameEl = document.getElementById('cert-student-name');
@@ -11820,7 +11837,7 @@ const iconBox = document.getElementById('exam-banner-icon-box');
 
       if (nameEl) nameEl.innerText = s.studentName;
       if (idEl) idEl.innerText = s.studentId;
-      if (branchEl) branchEl.innerText = s.city ? `$s.city Training Center` : (s.state ? `${s.state} Branch` : 'Central Training Center');
+      if (branchEl) branchEl.innerText = s.city ? `${s.city} Training Center` : (s.state ? `${s.state} Branch` : 'Central Training Center');
       if (aiEl) aiEl.innerText = `${aiScore} / 50`;
       if (trEl) trEl.innerText = `${trainerScore} / 50`;
       if (totEl) totEl.innerText = `${totalScore} / 100`;
@@ -12460,7 +12477,7 @@ const iconBox = document.getElementById('exam-banner-icon-box');
                   <span class="inline-flex items-center gap-1 px-2.5 py-0.5 bg-emerald-100 text-emerald-900 border border-emerald-300 font-black text-[11px] rounded-full">
                     <span>✅ Passed</span> • <span>${lvl.score}/100</span>
                   </span>
-                  <span class="block text-[10px] font-mono text-emerald-700 font-bold mt-0.5">AI: ${lvl.aiScore || 45}/50 • Trainer: ${lvl.trainerScore || 46}/50</span>
+                  <span class="block text-[10px] font-mono text-emerald-700 font-bold mt-0.5">AI: ${lvl.aiScore ?? 45}/50 • Trainer: ${lvl.trainerScore ?? 46}/50</span>
                 </div>
                 <button type="button" onclick="closeModal('modal-student-level-progress'); openBeltCertificateModalByLevel('${s.studentId}', ${lvl.num})" class="px-2.5 py-1.5 bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 text-white font-bold text-xs rounded-xl shadow-xs transition active:scale-95 flex items-center gap-1 whitespace-nowrap cursor-pointer" title="Download Official Level Certificate">
                   <i data-lucide="award" class="w-3.5 h-3.5 text-yellow-200"></i>
