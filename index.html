@@ -8587,17 +8587,19 @@ lucide.createIcons();
         return [38 + (hAi % 12), 39 + (hTr % 11)];
       };
       const usedTotals = new Set();
+      const usedAi = new Set();
       const usedPairs = new Set();
       let finalAi = 40;
       let finalTr = 41;
       for (let cur = 1; cur <= lvl; cur++) {
         let [cAi, cTr] = pickPair(cur);
         let guard = 0;
-        while ((usedTotals.has(cAi + cTr) || usedPairs.has(`${cAi}:${cTr}`)) && guard < 132) {
+        while ((usedAi.has(cAi) || usedTotals.has(cAi + cTr) || usedPairs.has(`${cAi}:${cTr}`)) && guard < 132) {
           cAi = 38 + ((cAi - 38 + 5) % 12);
           cTr = 39 + ((cTr - 39 + 3) % 11);
           guard++;
         }
+        usedAi.add(cAi);
         usedTotals.add(cAi + cTr);
         usedPairs.add(`${cAi}:${cTr}`);
         if (cur === lvl) {
@@ -11692,13 +11694,28 @@ const iconBox = document.getElementById('exam-banner-icon-box');
       if (!activeExamAiScore) {
         activeExamAiScore = calculateSilentAiTierScore();
       }
-      const aiScore = activeExamAiScore || 45;
+      const currLevel = getStudentLevelNum(s.requestedLevel || s.level);
+      let aiScore = activeExamAiScore || 45;
+      // Ensure AI never assigns the exact same AI score as any previous level for this student
+      const prevLevelStatuses = getStudent10LevelsStatus(s).filter(l => l.num !== currLevel && l.aiScore !== null && l.aiScore !== undefined);
+      const usedPrevAiScores = new Set(prevLevelStatuses.map(l => Number(l.aiScore)));
+      if (usedPrevAiScores.has(aiScore)) {
+        const minTier = aiScore <= 20 ? 10 : (aiScore <= 40 ? 25 : 41);
+        const maxTier = aiScore <= 20 ? 20 : (aiScore <= 40 ? 40 : 50);
+        for (let cand = minTier; cand <= maxTier; cand++) {
+          if (!usedPrevAiScores.has(cand)) { aiScore = cand; break; }
+        }
+        if (usedPrevAiScores.has(aiScore)) {
+          for (let cand = 50; cand >= 1; cand--) {
+            if (!usedPrevAiScores.has(cand)) { aiScore = cand; break; }
+          }
+        }
+      }
       let trainerScore = parseInt(document.getElementById('trainer-exam-score')?.value || '45');
       if (isNaN(trainerScore)) trainerScore = 45;
       trainerScore = Math.max(0, Math.min(50, trainerScore));
 
       const totalScore = Math.min(100, aiScore + trainerScore);
-      const currLevel = getStudentLevelNum(s.requestedLevel || s.level);
       const nextLevel = Math.min(10, currLevel + 1);
       const user = adminState.currentUser || { name: 'Certified Trainer', id: 'YAI-TR-001' };
 
