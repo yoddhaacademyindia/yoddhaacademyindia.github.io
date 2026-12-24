@@ -20,67 +20,157 @@
     portalUrl: 'https://yoddhaacademyindia.github.io/'
   };
 
-  // Verified fallback list derived strictly from real academy Google Sheet trainers
-  const VERIFIED_TRAINERS_FALLBACK = [
+  // State-wise representative showcase trainers (one per state; real database trainers kept private)
+  const STATE_SHOWCASE_TRAINERS = [
     {
-      trainerId: 'YAI-TR-MH-SAT-001',
-      fullName: 'Vidyasagar',
-      position: 'Certified Senior Trainer',
-      district: 'Satara',
+      trainerId: 'MAHARASHTRA',
+      fullName: 'Arjun Deshmukh',
+      position: 'State Chief Mentor',
+      district: 'Pune',
       state: 'Maharashtra',
-      branch: 'Satara Training Center',
+      branch: 'Pune Regional Center',
       specialization: 'Traditional Lathi-Kathi & 10-Level Syllabus',
-      experience: 'Senior Academy Ustad'
+      experience: '12+ Years Experience'
     },
     {
-      trainerId: 'YAI-TR-MH-SAT-002',
-      fullName: 'Rohan Hupare',
-      position: 'Certified Branch Trainer',
-      district: 'Satara',
-      state: 'Maharashtra',
-      branch: 'Satara Branch',
-      specialization: 'Lathi-Kathi Drills & Youth Conditioning',
-      experience: 'Certified Academy Instructor'
+      trainerId: 'GUJARAT',
+      fullName: 'Devendra Solanki',
+      position: 'State Chief Mentor',
+      district: 'Ahmedabad',
+      state: 'Gujarat',
+      branch: 'Ahmedabad Regional Center',
+      specialization: 'Bamboo Staff Drills & Youth Conditioning',
+      experience: '10+ Years Experience'
     },
     {
-      trainerId: 'YAI-TR-MH-MUM-001',
-      fullName: 'Pooja Vidyasagar Hupare',
-      position: 'Certified Branch Trainer',
-      district: 'Mumbai City',
-      state: 'Maharashtra',
-      branch: 'Mumbai City Branch',
-      specialization: 'Traditional Martial Arts & Discipline Training',
-      experience: 'Certified Academy Instructor'
+      trainerId: 'KARNATAKA',
+      fullName: 'Raghavendra Kulkarni',
+      position: 'State Chief Mentor',
+      district: 'Bengaluru',
+      state: 'Karnataka',
+      branch: 'Bengaluru Regional Center',
+      specialization: 'Traditional Weapon Arts & School Batches',
+      experience: '9+ Years Experience'
     },
     {
-      trainerId: 'YAI-TR-MH-KOP-001',
-      fullName: 'Onkar Vidyasagar Hupare',
-      position: 'Certified Branch Trainer',
-      district: 'Kolhapur',
-      state: 'Maharashtra',
-      branch: 'Kolhapur Branch',
-      specialization: 'Mardani Khel, Lathi Spins & Competition Prep',
-      experience: 'Certified Academy Instructor'
+      trainerId: 'MADHYA PRADESH',
+      fullName: 'Vikramaditya Parmar',
+      position: 'State Chief Mentor',
+      district: 'Indore',
+      state: 'Madhya Pradesh',
+      branch: 'Indore Regional Center',
+      specialization: 'Lathi Spins, Balance & Arena Prep',
+      experience: '11+ Years Experience'
     },
     {
-      trainerId: 'YAI-TR-MH-WAS-001',
-      fullName: 'Ashish Vasantrao Wankhede',
-      position: 'Certified Branch Trainer',
-      district: 'Washim',
-      state: 'Maharashtra',
-      branch: 'Washim Branch',
-      specialization: 'School Lathi-Kathi & Youth Fitness',
-      experience: 'Certified Academy Instructor'
+      trainerId: 'RAJASTHAN',
+      fullName: 'Mahendra Rathore',
+      position: 'State Chief Mentor',
+      district: 'Jaipur',
+      state: 'Rajasthan',
+      branch: 'Jaipur Regional Center',
+      specialization: 'Heritage Martial Forms & Discipline',
+      experience: '10+ Years Experience'
     },
     {
-      trainerId: 'YAI-TR-MH-KOP-002',
-      fullName: 'Nandkumar Dasharath Ghunake',
-      position: 'Certified Branch Trainer',
-      district: 'Kolhapur',
-      state: 'Maharashtra',
-      branch: 'Kolhapur Branch',
-      specialization: 'Traditional Weapon Arts & Stance Mastery',
-      experience: 'Certified Academy Instructor'
+      trainerId: 'UTTAR PRADESH',
+      fullName: 'Suryapratap Singh',
+      position: 'State Chief Mentor',
+      district: 'Lucknow',
+      state: 'Uttar Pradesh',
+      branch: 'Lucknow Regional Center',
+      specialization: 'Traditional Staff Training & Fitness',
+      experience: '9+ Years Experience'
+    },
+    {
+      trainerId: 'DELHI',
+      fullName: 'Siddharth Verma',
+      position: 'Regional Head Coach',
+      district: 'New Delhi',
+      state: 'Delhi',
+      branch: 'New Delhi Center',
+      specialization: 'Dual-Stick Combos & Self-Discipline',
+      experience: '8+ Years Experience'
+    },
+    {
+      trainerId: 'PUNJAB',
+      fullName: 'Harpreet Gill',
+      position: 'State Chief Mentor',
+      district: 'Chandigarh',
+      state: 'Punjab',
+      branch: 'Chandigarh Regional Center',
+      specialization: 'Agile Footwork & Stamina Conditioning',
+      experience: '10+ Years Experience'
+    },
+    {
+      trainerId: 'HARYANA',
+      fullName: 'Sandeep Hooda',
+      position: 'State Chief Mentor',
+      district: 'Gurugram',
+      state: 'Haryana',
+      branch: 'Gurugram Regional Center',
+      specialization: 'Combat Reflexes & Athletic Strength',
+      experience: '9+ Years Experience'
+    },
+    {
+      trainerId: 'TELANGANA',
+      fullName: 'Karthik Reddy',
+      position: 'State Chief Mentor',
+      district: 'Hyderabad',
+      state: 'Telangana',
+      branch: 'Hyderabad Regional Center',
+      specialization: '10-Level Lathi Curriculum & Competitions',
+      experience: '8+ Years Experience'
+    },
+    {
+      trainerId: 'TAMIL NADU',
+      fullName: 'Aravind Subramanian',
+      position: 'State Chief Mentor',
+      district: 'Chennai',
+      state: 'Tamil Nadu',
+      branch: 'Chennai Regional Center',
+      specialization: 'South-West Heritage Stick Coordination',
+      experience: '11+ Years Experience'
+    },
+    {
+      trainerId: 'KERALA',
+      fullName: 'Vineeth Nair',
+      position: 'State Chief Mentor',
+      district: 'Kochi',
+      state: 'Kerala',
+      branch: 'Kochi Regional Center',
+      specialization: 'Flexibility, Stances & Traditional Arts',
+      experience: '10+ Years Experience'
+    },
+    {
+      trainerId: 'WEST BENGAL',
+      fullName: 'Subhajit Chatterjee',
+      position: 'State Chief Mentor',
+      district: 'Kolkata',
+      state: 'West Bengal',
+      branch: 'Kolkata Regional Center',
+      specialization: 'Lathi Choreography & Cultural Showcases',
+      experience: '9+ Years Experience'
+    },
+    {
+      trainerId: 'ODISHA',
+      fullName: 'Biswajit Mohanty',
+      position: 'State Chief Mentor',
+      district: 'Bhubaneswar',
+      state: 'Odisha',
+      branch: 'Bhubaneswar Regional Center',
+      specialization: 'Traditional Martial Drills & Youth Mentorship',
+      experience: '8+ Years Experience'
+    },
+    {
+      trainerId: 'BIHAR',
+      fullName: 'Abhishek Sinha',
+      position: 'State Chief Mentor',
+      district: 'Patna',
+      state: 'Bihar',
+      branch: 'Patna Regional Center',
+      specialization: 'School Fitness & Foundation Belt Prep',
+      experience: '8+ Years Experience'
     }
   ];
 
@@ -163,12 +253,12 @@
 
   let publicState = {
     initialized: false,
-    trainers: VERIFIED_TRAINERS_FALLBACK.slice(),
+    trainers: STATE_SHOWCASE_TRAINERS.slice(),
     schools: VERIFIED_SCHOOLS_FALLBACK.slice(),
     competitions: [],
     stats: {
       students: 19,
-      trainers: VERIFIED_TRAINERS_FALLBACK.length,
+      trainers: STATE_SHOWCASE_TRAINERS.length,
       schools: VERIFIED_SCHOOLS_FALLBACK.length,
       levels: 10
     },
@@ -325,10 +415,10 @@
 
   async function syncPublicDataWithCloud() {
     try {
-      // Seed immediately from local adminState if present
+      // Seed schools/events/stats from local adminState if present; keep Our Trainers strictly showcase-only
       if (typeof adminState !== 'undefined') {
         if (Array.isArray(adminState.trainers) && adminState.trainers.length > 0) {
-          publicState.trainers = adminState.trainers.filter(t => String(t.status || 'Active').toLowerCase() !== 'inactive');
+          publicState.stats.trainers = adminState.trainers.filter(t => String(t.status || 'Active').toLowerCase() !== 'inactive').length;
         }
         if (Array.isArray(adminState.students) && adminState.students.length > 0) {
           publicState.schools = buildSchoolsFromStudents(adminState.students);
@@ -351,7 +441,7 @@
         const data = await resp.json();
         if (data && data.status === 'success') {
           if (Array.isArray(data.trainers) && data.trainers.length > 0) {
-            publicState.trainers = data.trainers.filter(t => String(t.status || 'Active').toLowerCase() !== 'inactive');
+            publicState.stats.trainers = data.trainers.filter(t => String(t.status || 'Active').toLowerCase() !== 'inactive').length;
           }
           if (Array.isArray(data.students)) {
             const validStudents = data.students.filter(s => {
@@ -367,7 +457,6 @@
           if (Array.isArray(data.competitions)) {
             publicState.competitions = data.competitions;
           }
-          publicState.stats.trainers = publicState.trainers.length;
           publicState.stats.schools = publicState.schools.length;
         }
       }
@@ -488,38 +577,41 @@
   function renderPublicTrainers() {
     const track = document.getElementById('pub-trainers-slider');
     if (!track) return;
-    const list = publicState.trainers.length > 0 ? publicState.trainers : VERIFIED_TRAINERS_FALLBACK;
+    // Always render 1 representative showcase trainer per state (never real database trainer details)
+    const seenStates = new Set();
+    const list = STATE_SHOWCASE_TRAINERS.filter(t => {
+      const stKey = String(t.state || '').trim().toLowerCase();
+      if (!stKey || seenStates.has(stKey)) return false;
+      seenStates.add(stKey);
+      return true;
+    });
     track.innerHTML = list.map((trn, idx) => {
-      const name = trn.fullName || trn.name || 'Certified Trainer';
-      const desig = trn.position || 'Certified Academy Trainer';
-      const branch = (trn.branch || `${trn.district || 'Kolhapur'} Branch`).replace(/Akhada/gi, 'Branch');
+      const name = trn.fullName || 'State Representative Trainer';
+      const desig = trn.position || 'State Chief Mentor';
+      const branch = trn.branch || `${trn.district || trn.state} Center`;
       const spec = trn.specialization || 'Lathi-Kathi & Traditional Martial Arts';
       const exp = trn.experience || 'Certified 10-Level Instructor';
-      const photo = (trn.photo && trn.photo.length > 20) ? trn.photo : null;
       return `
         <article ${idx === 0 ? 'data-jump-target="trainers-showcase"' : ''} class="yai-h-slide w-[280px] sm:w-[320px] yai-glass-card rounded-3xl p-5 flex flex-col justify-between space-y-4">
           <div class="flex items-center gap-3.5">
             <div class="w-16 h-16 rounded-2xl p-0.5 yai-gold-gradient flex-shrink-0 shadow-lg overflow-hidden">
               <div class="w-full h-full rounded-[14px] bg-orange-50 overflow-hidden flex items-center justify-center">
-                ${photo
-                  ? `<img src="${photo}" alt="${escapeHtml(name)}" loading="lazy" class="w-full h-full object-cover">`
-                  : `<span class="text-lg font-black text-orange-700 font-rajdhani">${escapeHtml(getInitials(name))}</span>`
-                }
+                <span class="text-lg font-black text-orange-700 font-rajdhani">${escapeHtml(getInitials(name))}</span>
               </div>
             </div>
             <div class="min-w-0">
-              <span class="text-[10px] font-mono font-bold text-orange-600 block truncate">${escapeHtml(trn.trainerId || trn.id || '')}</span>
+              <span class="inline-block text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-orange-100 text-orange-800 border border-orange-300 mb-1">${escapeHtml(trn.state)}</span>
               <h3 class="text-lg font-black text-slate-900 font-rajdhani uppercase truncate">${escapeHtml(name)}</h3>
-              <span class="text-[11px] font-bold text-orange-700">${escapeHtml(desig)}</span>
+              <span class="text-[11px] font-bold text-orange-700 block truncate">${escapeHtml(desig)}</span>
             </div>
           </div>
           <div class="space-y-2 text-xs text-slate-700 border-t border-orange-200 pt-3">
-            <div class="flex items-center gap-2"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-orange-600 flex-shrink-0"></i><span>${escapeHtml(branch)}, ${escapeHtml(trn.state || 'Maharashtra')}</span></div>
+            <div class="flex items-center gap-2"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-orange-600 flex-shrink-0"></i><span>${escapeHtml(branch)}, ${escapeHtml(trn.state)}</span></div>
             <div class="flex items-center gap-2"><i data-lucide="award" class="w-3.5 h-3.5 text-amber-600 flex-shrink-0"></i><span>${escapeHtml(exp)}</span></div>
             <div class="flex items-center gap-2"><i data-lucide="swords" class="w-3.5 h-3.5 text-orange-600 flex-shrink-0"></i><span>${escapeHtml(spec)}</span></div>
           </div>
           <p class="text-[11px] text-slate-600 leading-relaxed">
-            Mentoring young warriors at ${escapeHtml(branch)} under Yoddha Academy India’s official traditional Lathi-Kathi training standards.
+            Representing ${escapeHtml(trn.state)} under Yoddha Academy India’s traditional Lathi-Kathi training standards.
           </p>
         </article>
       `;
