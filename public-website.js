@@ -932,16 +932,17 @@
 
     const getPlatformScreenTarget = (el) => {
       const rect = el.getBoundingClientRect();
-      const stageW = stage.offsetWidth || 180;
+      const stageW = stage.offsetWidth || 132;
+      const stageH = stage.offsetHeight || 224;
       const safeMargin = stageW * 0.52;
-      // Place feet cleanly on top edge of the card (clamped safely inside viewport)
+      // Place feet cleanly on top edge of the card (clamped safely inside viewport below header)
       let x = rect.left + rect.width * 0.5;
       if (el.dataset.jumpTarget === 'hero-pad') {
         x = window.innerWidth < 768 ? rect.left + rect.width * 0.5 : rect.left + rect.width * 0.52;
       }
       x = Math.max(safeMargin, Math.min(window.innerWidth - safeMargin, x));
       let y = rect.top + 8;
-      y = Math.max(175, Math.min(window.innerHeight - 22, y));
+      y = Math.max(stageH + 78, Math.min(window.innerHeight - 22, y));
       return { x, y, el };
     };
 
@@ -1089,7 +1090,7 @@
         const stageW = stage.offsetWidth || 132;
         const stageH = stage.offsetHeight || 224;
         const tx = Math.round(pos.x - stageW / 2);
-        const ty = Math.round(pos.y - stageH + pos.arcOffset - 4);
+        const ty = Math.max(72, Math.round(pos.y - stageH + pos.arcOffset - 4));
         const tiltDeg = Math.round((pos.leanZ || 0) * 57.3 * 10) / 10;
         stage.style.transform = `translate3d(${tx}px, ${ty}px, 0) scale(${pos.scaleX}, ${pos.scaleY}) rotate(${tiltDeg}deg)`;
 
