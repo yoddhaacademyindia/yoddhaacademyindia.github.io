@@ -390,18 +390,18 @@
     if (!grid) return;
     grid.innerHTML = TRAINING_PROGRAMS.map((p, idx) => `
       <article data-jump-target="program-${idx}" class="pub-reveal yai-glass-card rounded-3xl overflow-hidden flex flex-col justify-between group">
-        <div class="relative aspect-[16/10] overflow-hidden bg-slate-950">
+        <div class="relative aspect-[16/10] overflow-hidden bg-orange-50">
           <img src="${p.img}" alt="${escapeHtml(p.title)}" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
-          <span class="absolute top-3 left-3 bg-black/75 backdrop-blur-md text-amber-300 border border-amber-400/40 text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-full">
+          <span class="absolute top-3 left-3 bg-white/95 backdrop-blur-md text-orange-700 border border-orange-300 shadow-sm text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-full">
             ${escapeHtml(p.badge)}
           </span>
         </div>
         <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-4">
           <div>
-            <h3 class="text-xl font-black text-white font-rajdhani uppercase tracking-wide group-hover:text-amber-300 transition">${escapeHtml(p.title)}</h3>
-            <p class="text-xs sm:text-sm text-slate-300 mt-2 leading-relaxed">${escapeHtml(p.shortDesc)}</p>
+            <h3 class="text-xl font-black text-slate-900 font-rajdhani uppercase tracking-wide group-hover:text-orange-700 transition">${escapeHtml(p.title)}</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">${escapeHtml(p.shortDesc)}</p>
           </div>
-          <button type="button" onclick="openPublicProgramModal('${p.id}')" class="w-fit inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-orange-400 hover:text-amber-300 transition cursor-pointer group/btn">
+          <button type="button" onclick="openPublicProgramModal('${p.id}')" class="w-fit inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-orange-600 hover:text-orange-800 transition cursor-pointer group/btn">
             <span>Explore More</span>
             <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover/btn:translate-x-1"></i>
           </button>
@@ -418,17 +418,17 @@
     if (!p || !modal || !body) return;
 
     body.innerHTML = `
-      <div class="rounded-2xl overflow-hidden aspect-[16/9] border border-orange-500/30 mb-4">
+      <div class="rounded-2xl overflow-hidden aspect-[16/9] border border-orange-300 mb-4">
         <img src="${p.img}" alt="${escapeHtml(p.title)}" class="w-full h-full object-cover">
       </div>
-      <span class="inline-block text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full bg-orange-500/20 text-amber-300 border border-amber-400/40">${escapeHtml(p.badge)}</span>
-      <h3 class="text-2xl font-black text-white font-rajdhani uppercase mt-2">${escapeHtml(p.title)}</h3>
-      <p class="text-sm text-slate-300 mt-2 leading-relaxed">${escapeHtml(p.fullDesc)}</p>
-      <div class="mt-4 space-y-2 bg-slate-900/90 border border-orange-500/20 rounded-2xl p-4">
-        <h4 class="text-xs font-black uppercase text-amber-400 tracking-wider">Key Curriculum Highlights</h4>
+      <span class="inline-block text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full bg-orange-100 text-orange-800 border border-orange-300">${escapeHtml(p.badge)}</span>
+      <h3 class="text-2xl font-black text-slate-900 font-rajdhani uppercase mt-2">${escapeHtml(p.title)}</h3>
+      <p class="text-sm text-slate-700 mt-2 leading-relaxed">${escapeHtml(p.fullDesc)}</p>
+      <div class="mt-4 space-y-2 bg-orange-50 border border-orange-200 rounded-2xl p-4">
+        <h4 class="text-xs font-black uppercase text-orange-700 tracking-wider">Key Curriculum Highlights</h4>
         ${p.highlights.map(h => `
-          <div class="flex items-center gap-2 text-xs text-slate-200 font-semibold">
-            <i data-lucide="check-circle-2" class="w-4 h-4 text-orange-400 flex-shrink-0"></i>
+          <div class="flex items-center gap-2 text-xs text-slate-800 font-semibold">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-orange-600 flex-shrink-0"></i>
             <span>${escapeHtml(h)}</span>
           </div>
         `).join('')}
@@ -438,7 +438,7 @@
           <i data-lucide="message-circle" class="w-4 h-4"></i>
           <span>Inquire on WhatsApp</span>
         </a>
-        <button type="button" onclick="closePublicDetailModal()" class="px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold rounded-xl">Close</button>
+        <button type="button" onclick="closePublicDetailModal()" class="px-4 py-2.5 bg-orange-100 hover:bg-orange-200 text-orange-900 text-xs font-bold rounded-xl">Close</button>
       </div>
     `;
     modal.classList.remove('hidden');
@@ -452,28 +452,28 @@
     if (!sch || !modal || !body) return;
 
     body.innerHTML = `
-      <div class="rounded-2xl overflow-hidden aspect-[16/9] border border-orange-500/30 mb-4">
+      <div class="rounded-2xl overflow-hidden aspect-[16/9] border border-orange-300 mb-4">
         <img src="assets/school-campus.svg" alt="${escapeHtml(sch.name)}" class="w-full h-full object-cover">
       </div>
-      <span class="inline-block text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full bg-orange-500/20 text-amber-300 border border-amber-400/40">Official Affiliated Campus</span>
-      <h3 class="text-2xl font-black text-white font-rajdhani uppercase mt-2">${escapeHtml(sch.name)}</h3>
+      <span class="inline-block text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full bg-orange-100 text-orange-800 border border-orange-300">Official Affiliated Campus</span>
+      <h3 class="text-2xl font-black text-slate-900 font-rajdhani uppercase mt-2">${escapeHtml(sch.name)}</h3>
       <div class="grid grid-cols-2 gap-3 mt-4 text-xs">
-        <div class="bg-slate-900/90 border border-slate-700 p-3 rounded-xl">
-          <span class="text-slate-400 block">Location</span>
-          <strong class="text-white">${escapeHtml(sch.city || sch.district)}, ${escapeHtml(sch.state || 'Maharashtra')}</strong>
+        <div class="bg-orange-50 border border-orange-200 p-3 rounded-xl">
+          <span class="text-slate-600 block">Location</span>
+          <strong class="text-slate-900">${escapeHtml(sch.city || sch.district)}, ${escapeHtml(sch.state || 'Maharashtra')}</strong>
         </div>
-        <div class="bg-slate-900/90 border border-slate-700 p-3 rounded-xl">
-          <span class="text-slate-400 block">Training System</span>
-          <strong class="text-amber-300">10-Level Lathi-Kathi Syllabus</strong>
+        <div class="bg-orange-50 border border-orange-200 p-3 rounded-xl">
+          <span class="text-slate-600 block">Training System</span>
+          <strong class="text-orange-700">10-Level Lathi-Kathi Syllabus</strong>
         </div>
       </div>
-      <p class="text-xs text-slate-300 mt-4 leading-relaxed">Authorized campus training program conducted by Yoddha Academy India certified trainers with regular fitness, traditional stick drills, and 4-month AI practical belt evaluations.</p>
+      <p class="text-xs text-slate-700 mt-4 leading-relaxed">Authorized campus training program conducted by Yoddha Academy India certified trainers with regular fitness, traditional stick drills, and 4-month AI practical belt evaluations.</p>
       <div class="mt-5 flex flex-wrap gap-3 justify-end">
         <a href="https://wa.me/${VERIFIED_CONTACT.phoneRaw}?text=${encodeURIComponent('Hello Yoddha Academy India! Inquiry regarding school training at: ' + sch.name)}" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 yai-gold-gradient text-white text-xs font-black rounded-xl shadow-lg flex items-center gap-2">
           <i data-lucide="message-circle" class="w-4 h-4"></i>
           <span>Contact School Coordinator</span>
         </a>
-        <button type="button" onclick="closePublicDetailModal()" class="px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold rounded-xl">Close</button>
+        <button type="button" onclick="closePublicDetailModal()" class="px-4 py-2.5 bg-orange-100 hover:bg-orange-200 text-orange-900 text-xs font-bold rounded-xl">Close</button>
       </div>
     `;
     modal.classList.remove('hidden');
@@ -500,25 +500,25 @@
         <article ${idx === 0 ? 'data-jump-target="trainers-showcase"' : ''} class="yai-h-slide w-[280px] sm:w-[320px] yai-glass-card rounded-3xl p-5 flex flex-col justify-between space-y-4">
           <div class="flex items-center gap-3.5">
             <div class="w-16 h-16 rounded-2xl p-0.5 yai-gold-gradient flex-shrink-0 shadow-lg overflow-hidden">
-              <div class="w-full h-full rounded-[14px] bg-slate-900 overflow-hidden flex items-center justify-center">
+              <div class="w-full h-full rounded-[14px] bg-orange-50 overflow-hidden flex items-center justify-center">
                 ${photo
                   ? `<img src="${photo}" alt="${escapeHtml(name)}" loading="lazy" class="w-full h-full object-cover">`
-                  : `<span class="text-lg font-black text-amber-300 font-rajdhani">${escapeHtml(getInitials(name))}</span>`
+                  : `<span class="text-lg font-black text-orange-700 font-rajdhani">${escapeHtml(getInitials(name))}</span>`
                 }
               </div>
             </div>
             <div class="min-w-0">
-              <span class="text-[10px] font-mono font-bold text-orange-400 block truncate">${escapeHtml(trn.trainerId || trn.id || '')}</span>
-              <h3 class="text-lg font-black text-white font-rajdhani uppercase truncate">${escapeHtml(name)}</h3>
-              <span class="text-[11px] font-bold text-amber-300">${escapeHtml(desig)}</span>
+              <span class="text-[10px] font-mono font-bold text-orange-600 block truncate">${escapeHtml(trn.trainerId || trn.id || '')}</span>
+              <h3 class="text-lg font-black text-slate-900 font-rajdhani uppercase truncate">${escapeHtml(name)}</h3>
+              <span class="text-[11px] font-bold text-orange-700">${escapeHtml(desig)}</span>
             </div>
           </div>
-          <div class="space-y-2 text-xs text-slate-300 border-t border-slate-800 pt-3">
-            <div class="flex items-center gap-2"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-orange-400 flex-shrink-0"></i><span>${escapeHtml(branch)}, ${escapeHtml(trn.state || 'Maharashtra')}</span></div>
-            <div class="flex items-center gap-2"><i data-lucide="award" class="w-3.5 h-3.5 text-amber-400 flex-shrink-0"></i><span>${escapeHtml(exp)}</span></div>
-            <div class="flex items-center gap-2"><i data-lucide="swords" class="w-3.5 h-3.5 text-orange-400 flex-shrink-0"></i><span>${escapeHtml(spec)}</span></div>
+          <div class="space-y-2 text-xs text-slate-700 border-t border-orange-200 pt-3">
+            <div class="flex items-center gap-2"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-orange-600 flex-shrink-0"></i><span>${escapeHtml(branch)}, ${escapeHtml(trn.state || 'Maharashtra')}</span></div>
+            <div class="flex items-center gap-2"><i data-lucide="award" class="w-3.5 h-3.5 text-amber-600 flex-shrink-0"></i><span>${escapeHtml(exp)}</span></div>
+            <div class="flex items-center gap-2"><i data-lucide="swords" class="w-3.5 h-3.5 text-orange-600 flex-shrink-0"></i><span>${escapeHtml(spec)}</span></div>
           </div>
-          <p class="text-[11px] text-slate-400 leading-relaxed">
+          <p class="text-[11px] text-slate-600 leading-relaxed">
             Mentoring young warriors at ${escapeHtml(branch)} under Yoddha Academy India’s official traditional Lathi-Kathi training standards.
           </p>
         </article>
@@ -533,22 +533,22 @@
     const list = publicState.schools.slice(0, 6);
     grid.innerHTML = list.map((sch, idx) => `
       <article data-jump-target="school-${idx}" class="pub-reveal yai-glass-card rounded-3xl overflow-hidden flex flex-col justify-between group">
-        <div class="relative aspect-[16/9] overflow-hidden bg-slate-950">
+        <div class="relative aspect-[16/9] overflow-hidden bg-orange-50">
           <img src="assets/school-campus.svg" alt="${escapeHtml(sch.name)}" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
-          <span class="absolute top-3 right-3 bg-black/80 text-amber-300 border border-amber-400/40 text-[10px] font-black px-2.5 py-1 rounded-full">
+          <span class="absolute top-3 right-3 bg-white/95 text-orange-700 border border-orange-300 shadow-sm text-[10px] font-black px-2.5 py-1 rounded-full">
             ${escapeHtml(sch.city || sch.district)}
           </span>
         </div>
         <div class="p-5 flex-1 flex flex-col justify-between space-y-3">
           <div>
-            <h3 class="text-lg font-black text-white font-rajdhani uppercase leading-snug">${escapeHtml(sch.name)}</h3>
-            <p class="text-xs text-amber-300/90 font-semibold mt-1 flex items-center gap-1.5">
-              <i data-lucide="map-pin" class="w-3.5 h-3.5 text-orange-400"></i>
+            <h3 class="text-lg font-black text-slate-900 font-rajdhani uppercase leading-snug">${escapeHtml(sch.name)}</h3>
+            <p class="text-xs text-orange-700 font-semibold mt-1 flex items-center gap-1.5">
+              <i data-lucide="map-pin" class="w-3.5 h-3.5 text-orange-600"></i>
               <span>${escapeHtml(sch.district || sch.city)}, ${escapeHtml(sch.state || 'Maharashtra')}</span>
             </p>
-            <p class="text-xs text-slate-300 mt-2">Official Lathi-Kathi Martial Arts Batch • 10-Level Belt Syllabus & Physical Conditioning.</p>
+            <p class="text-xs text-slate-600 mt-2">Official Lathi-Kathi Martial Arts Batch • 10-Level Belt Syllabus & Physical Conditioning.</p>
           </div>
-          <button type="button" onclick="openPublicSchoolModal(${idx})" class="w-full py-2 px-3 bg-orange-500/15 hover:bg-orange-500/30 border border-orange-500/40 text-amber-300 rounded-xl text-xs font-black uppercase tracking-wider transition cursor-pointer flex items-center justify-center gap-1.5">
+          <button type="button" onclick="openPublicSchoolModal(${idx})" class="w-full py-2 px-3 bg-orange-50 hover:bg-orange-100 border border-orange-300 text-orange-800 rounded-xl text-xs font-black uppercase tracking-wider transition cursor-pointer flex items-center justify-center gap-1.5">
             <span>Explore School</span>
             <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
           </button>
@@ -563,9 +563,9 @@
     if (!slider) return;
     slider.innerHTML = GALLERY_ITEMS.map((g, idx) => `
       <figure onclick="openGalleryLightbox(${idx})" class="yai-h-slide w-[270px] sm:w-[340px] yai-glass-card rounded-3xl overflow-hidden cursor-pointer group">
-        <div class="relative aspect-[16/10] overflow-hidden bg-slate-950">
+        <div class="relative aspect-[16/10] overflow-hidden bg-orange-50">
           <img src="${g.img}" alt="${escapeHtml(g.title)}" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-108">
-          <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent flex items-end p-4">
+          <div class="absolute inset-0 bg-gradient-to-t from-orange-950/85 via-transparent to-transparent flex items-end p-4">
             <div>
               <span class="text-[10px] font-black uppercase tracking-widest text-amber-400">${escapeHtml(g.category)}</span>
               <h4 class="text-base font-black text-white font-rajdhani uppercase">${escapeHtml(g.title)}</h4>
@@ -653,14 +653,14 @@
       <article ${idx === 0 ? 'data-jump-target="events-card"' : ''} class="pub-reveal yai-glass-card rounded-3xl p-6 flex flex-col justify-between space-y-4">
         <div>
           <div class="flex items-center justify-between gap-2 mb-3">
-            <span class="text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-full bg-orange-500/20 text-amber-300 border border-amber-400/40">${escapeHtml(ev.badge)}</span>
-            <i data-lucide="${ev.icon}" class="w-5 h-5 text-orange-400"></i>
+            <span class="text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-full bg-orange-100 text-orange-800 border border-orange-300">${escapeHtml(ev.badge)}</span>
+            <i data-lucide="${ev.icon}" class="w-5 h-5 text-orange-600"></i>
           </div>
-          <h3 class="text-xl font-black text-white font-rajdhani uppercase">${escapeHtml(ev.title)}</h3>
-          <p class="text-xs text-amber-300 font-bold mt-1">${escapeHtml(ev.date)}</p>
-          <p class="text-xs sm:text-sm text-slate-300 mt-3 leading-relaxed">${escapeHtml(ev.desc)}</p>
+          <h3 class="text-xl font-black text-slate-900 font-rajdhani uppercase">${escapeHtml(ev.title)}</h3>
+          <p class="text-xs text-orange-700 font-bold mt-1">${escapeHtml(ev.date)}</p>
+          <p class="text-xs sm:text-sm text-slate-600 mt-3 leading-relaxed">${escapeHtml(ev.desc)}</p>
         </div>
-        <button type="button" onclick="openPublicLoginScreen()" class="w-fit text-xs font-black uppercase tracking-wider text-orange-400 hover:text-amber-300 flex items-center gap-1.5 cursor-pointer">
+        <button type="button" onclick="openPublicLoginScreen()" class="w-fit text-xs font-black uppercase tracking-wider text-orange-600 hover:text-orange-800 flex items-center gap-1.5 cursor-pointer">
           <span>Trainer / Admin Portal</span>
           <i data-lucide="arrow-right" class="w-4 h-4"></i>
         </button>
@@ -758,7 +758,7 @@
           if (p.x > canvas.width + 10) p.x = -10;
           ctx.beginPath();
           ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          ctx.fillStyle = p.gold ? `rgba(251, 191, 36, ${p.alpha})` : `rgba(249, 115, 22, ${p.alpha})`;
+          ctx.fillStyle = p.gold ? `rgba(217, 119, 6, ${Math.min(0.85, p.alpha)})` : `rgba(234, 88, 12, ${Math.min(0.85, p.alpha)})`;
           ctx.fill();
         }
       }

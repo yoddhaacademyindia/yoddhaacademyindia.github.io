@@ -9,8 +9,8 @@ html {
 }
 
 #yoddha-public-website {
-  background-color: #05070d;
-  color: #f8fafc;
+  background: linear-gradient(180deg, #fff7ed 0%, #ffffff 35%, #ffedd5 70%, #ffffff 100%);
+  color: #1e293b;
   position: relative;
   overflow-x: hidden;
   min-height: 100vh;
@@ -18,34 +18,35 @@ html {
 
 /* Custom Cinematic Typography & Gradients */
 .yai-title-gradient {
-  background: linear-gradient(135deg, #ffffff 10%, #fde68a 52%, #fb923c 90%);
+  background: linear-gradient(135deg, #7c2d12 8%, #ea580c 52%, #d97706 95%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
 .yai-gold-gradient {
-  background: linear-gradient(135deg, #f97316 0%, #f59e0b 50%, #ea580c 100%);
+  background: linear-gradient(135deg, #f97316 0%, #ea580c 52%, #d97706 100%);
 }
 
 .yai-section-dark {
-  background: radial-gradient(circle at top right, rgba(234, 88, 12, 0.12), transparent 45%),
-              radial-gradient(circle at bottom left, rgba(245, 158, 11, 0.08), transparent 45%),
-              #05070d;
+  background: radial-gradient(circle at top right, rgba(249, 115, 22, 0.18), transparent 48%),
+              radial-gradient(circle at bottom left, rgba(251, 146, 60, 0.14), transparent 48%),
+              linear-gradient(180deg, #fff7ed 0%, #ffffff 55%, #fff7ed 100%);
 }
 
 .yai-section-navy {
-  background: radial-gradient(circle at top left, rgba(249, 115, 22, 0.1), transparent 42%),
-              linear-gradient(180deg, #070b15 0%, #0b1120 50%, #070b15 100%);
+  background: radial-gradient(circle at top left, rgba(234, 88, 12, 0.15), transparent 45%),
+              radial-gradient(circle at bottom right, rgba(245, 158, 11, 0.12), transparent 45%),
+              linear-gradient(180deg, #ffffff 0%, #ffedd5 52%, #ffffff 100%);
 }
 
 /* Glassmorphism Cards & Platform Ledges */
 .yai-glass-card {
-  background: rgba(15, 23, 42, 0.68);
+  background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(249, 115, 22, 0.24);
-  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  border: 1.5px solid rgba(234, 88, 12, 0.25);
+  box-shadow: 0 16px 38px rgba(234, 88, 12, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.95);
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
               border-color 0.35s ease,
               box-shadow 0.35s ease;
@@ -53,8 +54,8 @@ html {
 
 .yai-glass-card:hover {
   transform: translateY(-6px);
-  border-color: rgba(251, 191, 36, 0.65);
-  box-shadow: 0 24px 55px rgba(234, 88, 12, 0.18), inset 0 1px 0 rgba(254, 243, 199, 0.15);
+  border-color: rgba(234, 88, 12, 0.68);
+  box-shadow: 0 22px 50px rgba(234, 88, 12, 0.2), inset 0 1px 0 rgba(255, 247, 237, 1);
 }
 
 /* Designated Mascot Landing Platforms */
@@ -142,9 +143,9 @@ html {
   bottom: 4px;
   left: 50%;
   transform: translateX(-50%);
-  background: rgba(5, 7, 13, 0.84);
-  border: 1px solid rgba(251, 191, 36, 0.55);
-  color: #fde68a;
+  background: linear-gradient(135deg, #ea580c, #f97316);
+  border: 1px solid #ffffff;
+  color: #ffffff;
   font-size: 9px;
   font-weight: 800;
   letter-spacing: 0.08em;
@@ -152,7 +153,7 @@ html {
   padding: 2px 9px;
   border-radius: 999px;
   white-space: nowrap;
-  box-shadow: 0 4px 14px rgba(234, 88, 12, 0.35);
+  box-shadow: 0 4px 14px rgba(234, 88, 12, 0.38);
 }
 
 @media (max-width: 768px) {
@@ -197,8 +198,8 @@ html {
 
 #pub-sidebar {
   transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
-  background: linear-gradient(180deg, #070b14 0%, #0f172a 100%);
-  border-left: 1px solid rgba(249, 115, 22, 0.35);
+  background: linear-gradient(180deg, #ffffff 0%, #fff7ed 60%, #ffedd5 100%);
+  border-left: 2px solid rgba(234, 88, 12, 0.28);
 }
 
 #pub-sidebar.is-open {
@@ -215,9 +216,9 @@ html {
 
 .pub-nav-link:hover {
   transform: translateX(-4px);
-  background: rgba(249, 115, 22, 0.14);
-  border-color: rgba(251, 191, 36, 0.5);
-  color: #fde68a;
+  background: rgba(249, 115, 22, 0.12);
+  border-color: rgba(234, 88, 12, 0.45);
+  color: #c2410c;
 }
 
 /* Horizontal Sliders (Trainers & Gallery) */
