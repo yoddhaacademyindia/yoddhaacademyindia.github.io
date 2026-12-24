@@ -877,235 +877,28 @@
       setTimeout(() => ring.remove(), 580);
     };
 
-    // Build Three.js 3D Cartoon Indian Martial Arts Boy (or crisp 2D fallback)
-    let useThree = (typeof THREE !== 'undefined');
-    let renderer = null, scene = null, camera = null;
-    let boyGroup = null, headGroup = null, torsoGroup = null;
-    let leftArm = null, rightArm = null, leftLeg = null, rightLeg = null;
-    let stickPivot = null, stickMesh = null, spinHalo = null, ribbonGroup = null;
-    let fallbackCanvas = null, fallbackCtx = null;
-
-    const initThreeScene = () => {
-      try {
-        renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'high-performance' });
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-        renderer.setSize(stage.clientWidth || 190, stage.clientHeight || 230);
-        stage.insertBefore(renderer.domElement, stage.firstChild);
-
-        scene = new THREE.Scene();
-        camera = new THREE.PerspectiveCamera(34, (stage.clientWidth || 190) / (stage.clientHeight || 230), 0.1, 100);
-        camera.position.set(0, 1.55, 5.4);
-        camera.lookAt(0, 1.15, 0);
-
-        // Cinematic Lighting (Warm Saffron Key + Golden Rim + Cool Fill)
-        scene.add(new THREE.AmbientLight(0xffffff, 0.85));
-        const keyLight = new THREE.DirectionalLight(0xfff4e0, 1.35);
-        keyLight.position.set(3, 6, 4);
-        scene.add(keyLight);
-        const rimLight = new THREE.PointLight(0xf97316, 2.2, 12);
-        rimLight.position.set(-2.6, 2.8, 1.5);
-        scene.add(rimLight);
-        const goldFill = new THREE.PointLight(0xfbbf24, 1.3, 10);
-        goldFill.position.set(2.4, 1.2, 2.2);
-        scene.add(goldFill);
-
-        // Materials
-        const skinMat = new THREE.MeshStandardMaterial({ color: 0xe3a87c, roughness: 0.55 });
-        const saffronMat = new THREE.MeshStandardMaterial({ color: 0xea580c, roughness: 0.42, metalness: 0.08 });
-        const whiteKitMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.45 });
-        const goldMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.3, metalness: 0.45 });
-        const navyPantsMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.6 });
-        const hairMat = new THREE.MeshStandardMaterial({ color: 0x171717, roughness: 0.7 });
-        const eyeWhiteMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
-        const eyePupilMat = new THREE.MeshBasicMaterial({ color: 0x0f172a });
-        const bambooMat = new THREE.MeshStandardMaterial({ color: 0xd99b43, roughness: 0.42, metalness: 0.12 });
-
-        boyGroup = new THREE.Group();
-        scene.add(boyGroup);
-
-        // Feet & Legs
-        const makeLeg = (xOffset) => {
-          const legPivot = new THREE.Group();
-          legPivot.position.set(xOffset, 0.76, 0);
-          const legMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.11, 0.66, 16), navyPantsMat);
-          legMesh.position.y = -0.33;
-          legPivot.add(legMesh);
-          // Saffron Stripe
-          const stripe = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.56, 0.18), saffronMat);
-          stripe.position.set(xOffset > 0 ? 0.12 : -0.12, -0.32, 0);
-          legPivot.add(stripe);
-          // Training Shoe
-          const shoe = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.14, 0.36), whiteKitMat);
-          shoe.position.set(0, -0.68, 0.06);
-          legPivot.add(shoe);
-          const sole = new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.05, 0.37), saffronMat);
-          sole.position.set(0, -0.74, 0.06);
-          legPivot.add(sole);
-          return legPivot;
-        };
-        leftLeg = makeLeg(-0.2);
-        rightLeg = makeLeg(0.2);
-        boyGroup.add(leftLeg, rightLeg);
-
-        // Torso (Yodha Academy Kids Training Tunic)
-        torsoGroup = new THREE.Group();
-        torsoGroup.position.set(0, 1.15, 0);
-        boyGroup.add(torsoGroup);
-
-        const tunic = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.36, 0.78, 20), saffronMat);
-        torsoGroup.add(tunic);
-
-        // Crisp White V-Collar & Chest Panel
-        const chestPanel = new THREE.Mesh(new THREE.CylinderGeometry(0.325, 0.34, 0.44, 18, 1, false, -0.75, 1.5), whiteKitMat);
-        chestPanel.position.y = 0.14;
-        torsoGroup.add(chestPanel);
-
-        // Official Yodha Academy Crest Logo on Uniform Chest!
-        const badgeGeom = new THREE.CircleGeometry(0.145, 24);
-        let badgeMat = new THREE.MeshBasicMaterial({ color: 0xfef3c7 });
-        try {
-          const texLoader = new THREE.TextureLoader();
-          const logoTex = texLoader.load('logo.png');
-          badgeMat = new THREE.MeshBasicMaterial({ map: logoTex, transparent: true });
-        } catch (e) {}
-        const chestBadge = new THREE.Mesh(badgeGeom, badgeMat);
-        chestBadge.position.set(0, 0.16, 0.335);
-        torsoGroup.add(chestBadge);
-        const badgeRing = new THREE.Mesh(new THREE.RingGeometry(0.145, 0.165, 24), goldMat);
-        badgeRing.position.set(0, 0.16, 0.338);
-        torsoGroup.add(badgeRing);
-
-        // Golden Belt Sash
-        const belt = new THREE.Mesh(new THREE.CylinderGeometry(0.355, 0.355, 0.11, 20), goldMat);
-        belt.position.y = -0.18;
-        torsoGroup.add(belt);
-        const sashTie = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.28, 0.04), saffronMat);
-        sashTie.position.set(0.12, -0.32, 0.33);
-        sashTie.rotation.z = -0.25;
-        torsoGroup.add(sashTie);
-
-        // Head (Friendly Indian Cartoon Boy + Saffron Headband)
-        headGroup = new THREE.Group();
-        headGroup.position.set(0, 0.68, 0);
-        torsoGroup.add(headGroup);
-
-        const headMesh = new THREE.Mesh(new THREE.SphereGeometry(0.36, 24, 24), skinMat);
-        headGroup.add(headMesh);
-
-        // Hair Dome + Front Spikes
-        const hairCap = new THREE.Mesh(new THREE.SphereGeometry(0.375, 22, 18, 0, Math.PI * 2, 0, Math.PI * 0.56), hairMat);
-        hairCap.rotation.x = -0.18;
-        headGroup.add(hairCap);
-        const topTuft = new THREE.Mesh(new THREE.ConeGeometry(0.14, 0.24, 8), hairMat);
-        topTuft.position.set(0, 0.42, 0.05);
-        topTuft.rotation.x = 0.25;
-        headGroup.add(topTuft);
-
-        // Saffron Martial Arts Headband + Trailing Ribbons
-        const headband = new THREE.Mesh(new THREE.TorusGeometry(0.358, 0.048, 10, 28), saffronMat);
-        headband.rotation.x = Math.PI / 2 - 0.15;
-        headband.position.y = 0.12;
-        headGroup.add(headband);
-        ribbonGroup = new THREE.Group();
-        ribbonGroup.position.set(-0.34, 0.1, -0.12);
-        const rib1 = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.34, 0.02), saffronMat);
-        rib1.position.set(-0.08, -0.14, 0);
-        rib1.rotation.z = -0.45;
-        const rib2 = new THREE.Mesh(new THREE.BoxGeometry(0.045, 0.26, 0.02), goldMat);
-        rib2.position.set(-0.14, -0.06, -0.03);
-        rib2.rotation.z = -0.7;
-        ribbonGroup.add(rib1, rib2);
-        headGroup.add(ribbonGroup);
-
-        // Cartoon Eyes + Brows + Smile
-        const makeEye = (x) => {
-          const eGroup = new THREE.Group();
-          eGroup.position.set(x, 0.02, 0.32);
-          const sclera = new THREE.Mesh(new THREE.SphereGeometry(0.068, 12, 12), eyeWhiteMat);
-          sclera.scale.set(1, 1.2, 0.5);
-          const pupil = new THREE.Mesh(new THREE.SphereGeometry(0.038, 12, 12), eyePupilMat);
-          pupil.position.z = 0.024;
-          const glint = new THREE.Mesh(new THREE.SphereGeometry(0.014, 8, 8), eyeWhiteMat);
-          glint.position.set(0.014, 0.016, 0.045);
-          const brow = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.022, 0.02), hairMat);
-          brow.position.set(0, 0.095, 0.01);
-          brow.rotation.z = x < 0 ? 0.14 : -0.14;
-          eGroup.add(sclera, pupil, glint, brow);
-          return eGroup;
-        };
-        headGroup.add(makeEye(-0.12), makeEye(0.12));
-
-        // Confident Smile
-        const smile = new THREE.Mesh(new THREE.TorusGeometry(0.08, 0.016, 8, 16, Math.PI), new THREE.MeshBasicMaterial({ color: 0x7c2d12 }));
-        smile.position.set(0, -0.12, 0.32);
-        smile.rotation.z = Math.PI;
-        headGroup.add(smile);
-
-        // Arms & Traditional Lathi-Kathi Stick
-        const makeArm = (xOffset) => {
-          const armPivot = new THREE.Group();
-          armPivot.position.set(xOffset, 0.25, 0);
-          const sleeve = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.1, 0.24, 14), saffronMat);
-          sleeve.position.y = -0.11;
-          const foreArm = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.075, 0.28, 14), skinMat);
-          foreArm.position.y = -0.34;
-          const hand = new THREE.Mesh(new THREE.SphereGeometry(0.085, 12, 12), skinMat);
-          hand.position.y = -0.49;
-          armPivot.add(sleeve, foreArm, hand);
-          return armPivot;
-        };
-        leftArm = makeArm(-0.41);
-        rightArm = makeArm(0.41);
-        torsoGroup.add(leftArm, rightArm);
-
-        // Lathi-Kathi Training Stick attached to Right Arm Pivot
-        stickPivot = new THREE.Group();
-        stickPivot.position.set(0, -0.49, 0.06);
-        rightArm.add(stickPivot);
-
-        stickMesh = new THREE.Group();
-        stickPivot.add(stickMesh);
-
-        const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.042, 2.35, 16), bambooMat);
-        pole.rotation.z = Math.PI / 2;
-        stickMesh.add(pole);
-
-        // Decorative Saffron Grip & Bamboo Nodes
-        [-0.75, -0.25, 0.25, 0.75].forEach(nx => {
-          const ring = new THREE.Mesh(new THREE.CylinderGeometry(0.049, 0.049, 0.045, 14), goldMat);
-          ring.rotation.z = Math.PI / 2;
-          ring.position.x = nx;
-          stickMesh.add(ring);
-        });
-        const centerGrip = new THREE.Mesh(new THREE.CylinderGeometry(0.048, 0.048, 0.36, 14), saffronMat);
-        centerGrip.rotation.z = Math.PI / 2;
-        stickMesh.add(centerGrip);
-
-        // Golden Spin Glow Halo (visible during STICK_SPIN!)
-        spinHalo = new THREE.Mesh(
-          new THREE.RingGeometry(0.95, 1.15, 36),
-          new THREE.MeshBasicMaterial({ color: 0xfbbf24, side: THREE.DoubleSide, transparent: true, opacity: 0.0 })
-        );
-        stickPivot.add(spinHalo);
-
-        return true;
-      } catch (err) {
-        console.warn('WebGL Three.js unavailable, activating smooth 2D Canvas mascot:', err);
-        return false;
+    // Bind User's Cartoon Martial Arts Boy Video inside Mascot Stage
+    let mascotVideo = document.getElementById('yodha-mascot-video');
+    if (!mascotVideo) {
+      mascotVideo = document.createElement('video');
+      mascotVideo.id = 'yodha-mascot-video';
+      mascotVideo.src = 'assets/yodha-mascot.mp4';
+      mascotVideo.autoplay = true;
+      mascotVideo.loop = true;
+      mascotVideo.muted = true;
+      mascotVideo.playsInline = true;
+      mascotVideo.setAttribute('playsinline', '');
+      mascotVideo.setAttribute('muted', '');
+      mascotVideo.preload = 'auto';
+      stage.insertBefore(mascotVideo, stage.firstChild);
+    }
+    const ensureVideoPlay = () => {
+      if (mascotVideo && !isPaused && typeof mascotVideo.play === 'function') {
+        const p = mascotVideo.play();
+        if (p && typeof p.catch === 'function') p.catch(() => {});
       }
     };
-
-    if (useThree) {
-      useThree = initThreeScene();
-    }
-
-    if (!useThree) {
-      fallbackCanvas = document.createElement('canvas');
-      fallbackCanvas.width = 240;
-      fallbackCanvas.height = 280;
-      stage.insertBefore(fallbackCanvas, stage.firstChild);
-      fallbackCtx = fallbackCanvas.getContext('2d');
-    }
+    ensureVideoPlay();
 
     // Collect designated jump landing cards in document order
     const refreshPlatforms = () => {
@@ -1260,13 +1053,6 @@
     window.addEventListener('scroll', onScrollHandler, { passive: true });
     window.addEventListener('resize', () => {
       refreshPlatforms();
-      if (renderer && stage) {
-        const w = stage.clientWidth || 190;
-        const h = stage.clientHeight || 230;
-        renderer.setSize(w, h);
-        camera.aspect = w / h;
-        camera.updateProjectionMatrix();
-      }
       if (!isPaused && platforms[currentTargetIdx]) {
         const t = getPlatformScreenTarget(platforms[currentTargetIdx]);
         pos.x = t.x;
@@ -1274,127 +1060,19 @@
       }
     });
 
-    // Main 60FPS Pose & Stick-Spin Animation Loop
-    let clockTime = 0;
-    let lastFrameTs = performance.now();
-    let spinAngle = 0;
-
-    function animateLoop(now) {
-      const dt = Math.min(0.05, (now - lastFrameTs) / 1000);
-      lastFrameTs = now;
-      clockTime += dt;
-
+    // Main 60FPS Scroll-Jump Positioning & Cartoon Video Sync Loop
+    function animateLoop() {
       if (!isPaused) {
-        // Apply viewport transform to fixed mascot stage (feet align cleanly at pos.y)
-        const stageW = stage.offsetWidth || 190;
-        const stageH = stage.offsetHeight || 230;
+        const stageW = stage.offsetWidth || 132;
+        const stageH = stage.offsetHeight || 224;
         const tx = Math.round(pos.x - stageW / 2);
-        const ty = Math.round(pos.y - stageH + pos.arcOffset + 12);
-        stage.style.transform = `translate3d(${tx}px, ${ty}px, 0) scale(${pos.scaleX}, ${pos.scaleY})`;
+        const ty = Math.round(pos.y - stageH + pos.arcOffset - 4);
+        const tiltDeg = Math.round((pos.leanZ || 0) * 57.3 * 10) / 10;
+        stage.style.transform = `translate3d(${tx}px, ${ty}px, 0) scale(${pos.scaleX}, ${pos.scaleY}) rotate(${tiltDeg}deg)`;
 
-        if (useThree && boyGroup) {
-          boyGroup.rotation.z = pos.leanZ;
-          ribbonGroup.rotation.z = Math.sin(clockTime * 7) * 0.12;
-
-          if (currentState === 'STICK_SPIN') {
-            // Smooth continuous multi-axis Lathi-Kathi spinning!
-            spinAngle += dt * 13.5;
-            boyGroup.position.y = Math.sin(clockTime * 5) * 0.03;
-            boyGroup.rotation.y = Math.sin(clockTime * 2.4) * 0.16;
-            leftLeg.rotation.x = 0.14;
-            rightLeg.rotation.x = -0.14;
-            leftArm.rotation.x = -0.45;
-            leftArm.rotation.z = -0.35;
-            rightArm.rotation.x = -1.25;
-            rightArm.rotation.z = 0.25 + Math.sin(clockTime * 4) * 0.15;
-            stickPivot.rotation.z = spinAngle;
-            stickPivot.rotation.y = Math.sin(spinAngle * 0.5) * 0.35;
-            if (spinHalo) {
-              spinHalo.material.opacity = 0.42 + Math.sin(clockTime * 8) * 0.15;
-              spinHalo.rotation.z = -spinAngle * 0.7;
-            }
-          } else if (currentState === 'JUMP' || currentState === 'FALL') {
-            // Mid-air martial arts leap!
-            const tuck = currentState === 'JUMP' ? 0.65 : 0.32;
-            boyGroup.position.y = 0;
-            boyGroup.rotation.y = Math.sin(clockTime * 6) * 0.22;
-            leftLeg.rotation.x = -tuck;
-            rightLeg.rotation.x = tuck * 0.7;
-            leftArm.rotation.x = -1.45;
-            leftArm.rotation.z = -0.55;
-            rightArm.rotation.x = -1.1;
-            rightArm.rotation.z = 0.65;
-            stickPivot.rotation.z = 0.45;
-            stickPivot.rotation.y = 0.2;
-            if (spinHalo) spinHalo.material.opacity = 0;
-          } else if (currentState === 'CELEBRATE') {
-            // Victory pose at Final Call to Action!
-            boyGroup.position.y = Math.abs(Math.sin(clockTime * 5)) * 0.09;
-            boyGroup.rotation.y = Math.sin(clockTime * 2) * 0.25;
-            leftLeg.rotation.x = 0.08;
-            rightLeg.rotation.x = -0.08;
-            leftArm.rotation.x = -2.35;
-            leftArm.rotation.z = -0.35;
-            rightArm.rotation.x = -2.45;
-            rightArm.rotation.z = 0.35;
-            spinAngle += dt * 7;
-            stickPivot.rotation.z = spinAngle;
-            if (spinHalo) spinHalo.material.opacity = 0.55;
-          } else {
-            // Natural IDLE / LAND stance
-            boyGroup.position.y = Math.sin(clockTime * 3.2) * 0.035;
-            boyGroup.rotation.y = Math.sin(clockTime * 1.4) * 0.12;
-            leftLeg.rotation.x = 0.06;
-            rightLeg.rotation.x = -0.06;
-            leftArm.rotation.x = -0.22;
-            leftArm.rotation.z = -0.18;
-            rightArm.rotation.x = -0.78;
-            rightArm.rotation.z = 0.15;
-            stickPivot.rotation.z = Math.sin(clockTime * 2) * 0.12 - 0.35;
-            stickPivot.rotation.y = 0.1;
-            if (spinHalo) spinHalo.material.opacity = 0;
-          }
-
-          renderer.render(scene, camera);
-        } else if (fallbackCtx) {
-          // Crisp 2D Canvas fallback mascot
-          const c = fallbackCtx;
-          c.clearRect(0, 0, 240, 280);
-          c.save();
-          c.translate(120, 155);
-          if (currentState === 'STICK_SPIN' || currentState === 'CELEBRATE') {
-            spinAngle += dt * 13;
-          }
-          // Body (Saffron/White uniform)
-          c.fillStyle = '#0f172a';
-          c.fillRect(-20, 28, 15, 42);
-          c.fillRect(5, 28, 15, 42);
-          c.fillStyle = '#ea580c';
-          c.fillRect(-24, -18, 48, 50);
-          c.fillStyle = '#f59e0b';
-          c.fillRect(-24, 18, 48, 8);
-          // Head + Headband
-          c.fillStyle = '#e3a87c';
-          c.beginPath(); c.arc(0, -44, 24, 0, Math.PI * 2); c.fill();
-          c.fillStyle = '#171717';
-          c.beginPath(); c.arc(0, -50, 25, Math.PI, 0); c.fill();
-          c.fillStyle = '#ea580c';
-          c.fillRect(-25, -52, 50, 9);
-          // Stick
-          c.save();
-          c.translate(28, -2);
-          c.rotate(currentState === 'STICK_SPIN' || currentState === 'CELEBRATE' ? spinAngle : -0.45);
-          if (currentState === 'STICK_SPIN' || currentState === 'CELEBRATE') {
-            c.strokeStyle = 'rgba(251, 191, 36, 0.55)';
-            c.lineWidth = 4;
-            c.beginPath(); c.arc(0, 0, 62, 0, Math.PI * 2); c.stroke();
-          }
-          c.strokeStyle = '#d99b43';
-          c.lineWidth = 7;
-          c.lineCap = 'round';
-          c.beginPath(); c.moveTo(-66, 0); c.lineTo(66, 0); c.stroke();
-          c.restore();
-          c.restore();
+        if (mascotVideo) {
+          mascotVideo.playbackRate = (currentState === 'STICK_SPIN' || currentState === 'CELEBRATE') ? 1.12 : 1.0;
+          if (mascotVideo.paused) ensureVideoPlay();
         }
       }
       requestAnimationFrame(animateLoop);
@@ -1412,6 +1090,10 @@
       setPaused: (val) => {
         isPaused = Boolean(val);
         stage.style.display = isPaused ? 'none' : 'block';
+        if (mascotVideo) {
+          if (isPaused && typeof mascotVideo.pause === 'function') mascotVideo.pause();
+          else ensureVideoPlay();
+        }
       },
       refreshPlatforms
     };
