@@ -17,161 +17,113 @@
     phoneDisplay: '+91 77668 85311',
     phoneRaw: '917766885311',
     email: 'yoddhaacademy5@gmail.com',
-    portalUrl: 'https://yoddhaacademyindia.github.io/'
+    portalUrl: 'https://yoddhaacademyindia.github.io/',
+    instagramUrl: 'https://www.instagram.com/'
   };
 
-  // State-wise representative showcase trainers (one per state; real database trainers kept private)
-  const STATE_SHOWCASE_TRAINERS = [
+  // Showcase students across states with full attractive martial arts photography
+  const SHOWCASE_STUDENTS = [
     {
-      trainerId: 'MAHARASHTRA',
-      fullName: 'Arjun Deshmukh',
-      position: 'State Chief Mentor',
-      district: 'Pune',
+      name: 'Aarav Deshmukh',
+      level: 'Level 4 Warrior',
       state: 'Maharashtra',
-      branch: 'Pune Regional Center',
-      specialization: 'Traditional Lathi-Kathi & 10-Level Syllabus',
-      experience: '12+ Years Experience'
+      city: 'Pune',
+      img: 'assets/student-1.jpg',
+      specialty: 'Single Stick Speed Spins & Stance Control'
     },
     {
-      trainerId: 'GUJARAT',
-      fullName: 'Devendra Solanki',
-      position: 'State Chief Mentor',
-      district: 'Ahmedabad',
+      name: 'Ananya Kulkarni',
+      level: 'Level 5 Warrior',
+      state: 'Maharashtra',
+      city: 'Kolhapur',
+      img: 'assets/student-2.jpg',
+      specialty: 'Defensive Blocks & Precision Footwork'
+    },
+    {
+      name: 'Rohan Patil',
+      level: 'Senior Level 1',
+      state: 'Maharashtra',
+      city: 'Satara',
+      img: 'assets/student-3.jpg',
+      specialty: 'Dual Staff Form & Youth Mentorship'
+    },
+    {
+      name: 'Kabir Solanki',
+      level: 'Level 6 Champion',
       state: 'Gujarat',
-      branch: 'Ahmedabad Regional Center',
-      specialization: 'Bamboo Staff Drills & Youth Conditioning',
-      experience: '10+ Years Experience'
+      city: 'Ahmedabad',
+      img: 'assets/program-weapons.jpg',
+      specialty: 'Double Lathi Crossed Strikes & Endurance'
     },
     {
-      trainerId: 'KARNATAKA',
-      fullName: 'Raghavendra Kulkarni',
-      position: 'State Chief Mentor',
-      district: 'Bengaluru',
-      state: 'Karnataka',
-      branch: 'Bengaluru Regional Center',
-      specialization: 'Traditional Weapon Arts & School Batches',
-      experience: '9+ Years Experience'
-    },
-    {
-      trainerId: 'MADHYA PRADESH',
-      fullName: 'Vikramaditya Parmar',
-      position: 'State Chief Mentor',
-      district: 'Indore',
-      state: 'Madhya Pradesh',
-      branch: 'Indore Regional Center',
-      specialization: 'Lathi Spins, Balance & Arena Prep',
-      experience: '11+ Years Experience'
-    },
-    {
-      trainerId: 'RAJASTHAN',
-      fullName: 'Mahendra Rathore',
-      position: 'State Chief Mentor',
-      district: 'Jaipur',
-      state: 'Rajasthan',
-      branch: 'Jaipur Regional Center',
-      specialization: 'Heritage Martial Forms & Discipline',
-      experience: '10+ Years Experience'
-    },
-    {
-      trainerId: 'UTTAR PRADESH',
-      fullName: 'Suryapratap Singh',
-      position: 'State Chief Mentor',
-      district: 'Lucknow',
-      state: 'Uttar Pradesh',
-      branch: 'Lucknow Regional Center',
-      specialization: 'Traditional Staff Training & Fitness',
-      experience: '9+ Years Experience'
-    },
-    {
-      trainerId: 'DELHI',
-      fullName: 'Siddharth Verma',
-      position: 'Regional Head Coach',
-      district: 'New Delhi',
-      state: 'Delhi',
-      branch: 'New Delhi Center',
-      specialization: 'Dual-Stick Combos & Self-Discipline',
-      experience: '8+ Years Experience'
-    },
-    {
-      trainerId: 'PUNJAB',
-      fullName: 'Harpreet Gill',
-      position: 'State Chief Mentor',
-      district: 'Chandigarh',
-      state: 'Punjab',
-      branch: 'Chandigarh Regional Center',
-      specialization: 'Agile Footwork & Stamina Conditioning',
-      experience: '10+ Years Experience'
-    },
-    {
-      trainerId: 'HARYANA',
-      fullName: 'Sandeep Hooda',
-      position: 'State Chief Mentor',
-      district: 'Gurugram',
-      state: 'Haryana',
-      branch: 'Gurugram Regional Center',
-      specialization: 'Combat Reflexes & Athletic Strength',
-      experience: '9+ Years Experience'
-    },
-    {
-      trainerId: 'TELANGANA',
-      fullName: 'Karthik Reddy',
-      position: 'State Chief Mentor',
-      district: 'Hyderabad',
-      state: 'Telangana',
-      branch: 'Hyderabad Regional Center',
-      specialization: '10-Level Lathi Curriculum & Competitions',
-      experience: '8+ Years Experience'
-    },
-    {
-      trainerId: 'TAMIL NADU',
-      fullName: 'Aravind Subramanian',
-      position: 'State Chief Mentor',
-      district: 'Chennai',
-      state: 'Tamil Nadu',
-      branch: 'Chennai Regional Center',
-      specialization: 'South-West Heritage Stick Coordination',
-      experience: '11+ Years Experience'
-    },
-    {
-      trainerId: 'KERALA',
-      fullName: 'Vineeth Nair',
-      position: 'State Chief Mentor',
-      district: 'Kochi',
+      name: 'Devika Nair',
+      level: 'Level 3 Warrior',
       state: 'Kerala',
-      branch: 'Kochi Regional Center',
-      specialization: 'Flexibility, Stances & Traditional Arts',
-      experience: '10+ Years Experience'
+      city: 'Kochi',
+      img: 'assets/program-fitness.jpg',
+      specialty: 'Agility Conditioning & Team Drills'
     },
     {
-      trainerId: 'WEST BENGAL',
-      fullName: 'Subhajit Chatterjee',
-      position: 'State Chief Mentor',
-      district: 'Kolkata',
-      state: 'West Bengal',
-      branch: 'Kolkata Regional Center',
-      specialization: 'Lathi Choreography & Cultural Showcases',
-      experience: '9+ Years Experience'
+      name: 'Yuvraj Rathore',
+      level: 'Level 4 Warrior',
+      state: 'Rajasthan',
+      city: 'Jaipur',
+      img: 'assets/program-performance.jpg',
+      specialty: 'Synchronized Stage Demonstration'
     },
     {
-      trainerId: 'ODISHA',
-      fullName: 'Biswajit Mohanty',
-      position: 'State Chief Mentor',
-      district: 'Bhubaneswar',
-      state: 'Odisha',
-      branch: 'Bhubaneswar Regional Center',
-      specialization: 'Traditional Martial Drills & Youth Mentorship',
-      experience: '8+ Years Experience'
+      name: 'Pranav Sharma',
+      level: 'Level 5 Warrior',
+      state: 'Madhya Pradesh',
+      city: 'Indore',
+      img: 'assets/about-heritage.jpg',
+      specialty: 'Traditional Akhada Formation Leader'
     },
     {
-      trainerId: 'BIHAR',
-      fullName: 'Abhishek Sinha',
-      position: 'State Chief Mentor',
-      district: 'Patna',
-      state: 'Bihar',
-      branch: 'Patna Regional Center',
-      specialization: 'School Fitness & Foundation Belt Prep',
-      experience: '8+ Years Experience'
+      name: 'Ishaan Verma',
+      level: 'Level 4 Warrior',
+      state: 'Delhi',
+      city: 'New Delhi',
+      img: 'assets/school-campus.jpg',
+      specialty: 'School Batch Discipline & Stick Kata'
     }
+  ];
+
+  // 4 Featured Vertical Instagram Reels (links directly to Instagram)
+  const INSTAGRAM_REELS = [
+    {
+      title: 'High-Speed Lathi Spin',
+      tag: 'Reel 01 • Lathi Spin',
+      img: 'assets/reel-1.jpg',
+      url: VERIFIED_CONTACT.instagramUrl
+    },
+    {
+      title: 'Morning Warrior Drills',
+      tag: 'Reel 02 • Team Sync',
+      img: 'assets/reel-2.jpg',
+      url: VERIFIED_CONTACT.instagramUrl
+    },
+    {
+      title: 'Mid-Air Stick Leap',
+      tag: 'Reel 03 • Jump Action',
+      img: 'assets/reel-3.jpg',
+      url: VERIFIED_CONTACT.instagramUrl
+    },
+    {
+      title: 'Championship Arena Pride',
+      tag: 'Reel 04 • Victory',
+      img: 'assets/reel-4.jpg',
+      url: VERIFIED_CONTACT.instagramUrl
+    }
+  ];
+
+  const SCHOOL_CAMPUS_PHOTOS = [
+    'assets/school-campus.jpg',
+    'assets/about-heritage.jpg',
+    'assets/program-fitness.jpg',
+    'assets/program-performance.jpg',
+    'assets/student-3.jpg',
+    'assets/student-1.jpg'
   ];
 
   // Verified fallback list derived strictly from real student school enrollments
@@ -189,7 +141,7 @@
       id: 'lathi-kathi',
       title: 'Lathi Kathi Training',
       badge: 'Foundation to Master',
-      img: 'assets/program-lathi.svg',
+      img: 'assets/student-1.jpg',
       shortDesc: 'Authentic Indian bamboo-staff spinning, defensive blocks, footwork & rhythmic combat combinations.',
       fullDesc: 'Structured across Yoddha Academy India’s official 10-Level curriculum, students master basic grips, wrist twirls (chakkari), directional strikes, defensive parries, and synchronized dual-stick forms.',
       highlights: ['Levels 1 to 6 & Senior 1 to 4', '4-Month Guided Training Cycles', 'AI Camera + Certified Trainer Assessment']
@@ -198,7 +150,7 @@
       id: 'traditional-martial-arts',
       title: 'Traditional Martial Arts',
       badge: 'Cultural Heritage',
-      img: 'assets/program-martial.svg',
+      img: 'assets/about-heritage.jpg',
       shortDesc: 'Preserving timeless Maratha and Indian warrior arts with structured belt grades & certification.',
       fullDesc: 'Rooted in centuries-old traditional akhada discipline, our curriculum blends classic stances, agility drills, and ceremonial kata demonstrations for today’s youth.',
       highlights: ['White to Black Belt Progression', 'QR-Verified Promotion Certificates', 'Respect, Courtesy & Honor Code']
@@ -207,7 +159,7 @@
       id: 'physical-fitness',
       title: 'Physical Fitness',
       badge: 'Strength & Stamina',
-      img: 'assets/program-fitness.svg',
+      img: 'assets/program-fitness.jpg',
       shortDesc: 'Full-body conditioning designed to boost core power, cardiovascular endurance, balance, and reflexes.',
       fullDesc: 'Every session begins with traditional warm-ups, flexibility sequences, stance holds, and coordination drills that transform posture, reaction speed, and athletic stamina.',
       highlights: ['Dynamic Warmups & Agility', 'Hand-Eye & Stick Coordination', 'Screen-Free Active Lifestyle']
@@ -216,7 +168,7 @@
       id: 'self-discipline',
       title: 'Self-Discipline',
       badge: 'Character Building',
-      img: 'assets/program-discipline.svg',
+      img: 'assets/student-2.jpg',
       shortDesc: 'Cultivating sharp focus, confidence, punctuality, respect for teachers, and calm decision-making.',
       fullDesc: 'Martial arts at Yoddha Academy goes beyond physical skill—students practice mindful breathing, goal setting across 10 achievement stars, and leadership inside school teams.',
       highlights: ['10-Star Milestone Tracking', 'Leadership & Confidence', 'Structured Akhada Etiquette']
@@ -225,7 +177,7 @@
       id: 'traditional-weapon-arts',
       title: 'Traditional Weapon Arts',
       badge: 'Advanced Mastery',
-      img: 'assets/program-weapons.svg',
+      img: 'assets/program-weapons.jpg',
       shortDesc: 'Advanced senior-level training in double lathi combos, shield coordination, and heritage forms.',
       fullDesc: 'For students advancing into Levels 5–6 and Senior Warrior Ranks, this track introduces velocity strikes, aerial transitions, and classical shield-and-weapon choreography.',
       highlights: ['Dual-Weapon Coordination', 'Speed Drills & Jump Spins', 'Senior Dan Rank Readiness']
@@ -234,7 +186,7 @@
       id: 'martial-arts-performance',
       title: 'Martial Arts Performance',
       badge: 'Stage & Arena',
-      img: 'assets/program-performance.svg',
+      img: 'assets/program-performance.jpg',
       shortDesc: 'Stage demonstrations, district & state championships, and synchronized cultural showcases.',
       fullDesc: 'Athletes represent their schools and districts in Single Event and General Event championships, cultural festivals, and live demonstration showcases.',
       highlights: ['Single & General Event Formats', 'District, State & National Scope', 'Official Medals & Track Records']
@@ -242,23 +194,23 @@
   ];
 
   const GALLERY_ITEMS = [
-    { title: 'Lathi Kathi Practice', category: 'Daily Drills', img: 'assets/gallery-lathi-practice.svg', desc: 'Students practicing foundational grips, forward strikes, and high-speed wrist spins.' },
-    { title: 'Students Training', category: 'Youth Warriors', img: 'assets/gallery-students-training.svg', desc: 'Disciplined group stance formations building balance, poise, and focus.' },
-    { title: 'Group Activities', category: 'Team Spirit', img: 'assets/gallery-group-activities.svg', desc: 'Synchronized multi-student fitness circuits and traditional warm-up routines.' },
-    { title: 'School Events', category: 'Campus Programs', img: 'assets/gallery-school-events.svg', desc: 'On-campus Lathi-Kathi workshops and annual school martial arts showcases.' },
-    { title: 'Traditional Performances', category: 'Cultural Heritage', img: 'assets/gallery-traditional-performances.svg', desc: 'Ceremonial cultural programs celebrating India’s living martial heritage.' },
-    { title: 'Trainer Demonstrations', category: 'Master Ustads', img: 'assets/gallery-trainer-demonstrations.svg', desc: 'Certified branch trainers demonstrating advanced spinning combos and form precision.' },
-    { title: 'Academy Programs', category: '10-Level Exams', img: 'assets/gallery-academy-programs.svg', desc: 'Practical examinations, AI vision scoring, and official belt promotion ceremonies.' }
+    { title: 'Lathi Kathi Practice', category: 'Daily Drills', img: 'assets/student-1.jpg', desc: 'Students practicing foundational grips, forward strikes, and high-speed wrist spins.' },
+    { title: 'Students Training', category: 'Youth Warriors', img: 'assets/student-2.jpg', desc: 'Disciplined group stance formations building balance, poise, and focus.' },
+    { title: 'Group Activities', category: 'Team Spirit', img: 'assets/program-fitness.jpg', desc: 'Synchronized multi-student fitness circuits and traditional warm-up routines.' },
+    { title: 'School Events', category: 'Campus Programs', img: 'assets/school-campus.jpg', desc: 'On-campus Lathi-Kathi workshops and annual school martial arts showcases.' },
+    { title: 'Traditional Performances', category: 'Cultural Heritage', img: 'assets/program-performance.jpg', desc: 'Ceremonial cultural programs celebrating India’s living martial heritage.' },
+    { title: 'Warrior Formations', category: 'Akhada Heritage', img: 'assets/about-heritage.jpg', desc: 'Young warriors demonstrating synchronized spinning combos and traditional stance precision.' },
+    { title: 'Academy Programs', category: '10-Level Exams', img: 'assets/program-weapons.jpg', desc: 'Practical examinations, AI vision scoring, and official belt promotion ceremonies.' }
   ];
 
   let publicState = {
     initialized: false,
-    trainers: STATE_SHOWCASE_TRAINERS.slice(),
+    students: SHOWCASE_STUDENTS.slice(),
     schools: VERIFIED_SCHOOLS_FALLBACK.slice(),
     competitions: [],
     stats: {
       students: 19,
-      trainers: STATE_SHOWCASE_TRAINERS.length,
+      trainers: 6,
       schools: VERIFIED_SCHOOLS_FALLBACK.length,
       levels: 10
     },
@@ -464,7 +416,8 @@
       console.warn('Public website cloud sync notice (using verified cached/default data):', err);
     }
 
-    renderPublicTrainers();
+    renderPublicStudents();
+    renderInstaReels();
     renderPublicSchools();
     renderPublicEvents();
     renderVerifiedStats();
@@ -539,10 +492,11 @@
     const modal = document.getElementById('pub-detail-modal');
     const body = document.getElementById('pub-detail-modal-body');
     if (!sch || !modal || !body) return;
+    const schoolImg = SCHOOL_CAMPUS_PHOTOS[idx % SCHOOL_CAMPUS_PHOTOS.length];
 
     body.innerHTML = `
       <div class="rounded-2xl overflow-hidden aspect-[16/9] border border-orange-300 mb-4">
-        <img src="assets/school-campus.svg" alt="${escapeHtml(sch.name)}" class="w-full h-full object-cover">
+        <img src="${schoolImg}" alt="${escapeHtml(sch.name)}" class="w-full h-full object-cover">
       </div>
       <span class="inline-block text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full bg-orange-100 text-orange-800 border border-orange-300">Official Affiliated Campus</span>
       <h3 class="text-2xl font-black text-slate-900 font-rajdhani uppercase mt-2">${escapeHtml(sch.name)}</h3>
@@ -574,48 +528,58 @@
     if (modal) modal.classList.add('hidden');
   };
 
-  function renderPublicTrainers() {
-    const track = document.getElementById('pub-trainers-slider');
+  function renderPublicStudents() {
+    const track = document.getElementById('pub-students-slider');
     if (!track) return;
-    // Always render 1 representative showcase trainer per state (never real database trainer details)
-    const seenStates = new Set();
-    const list = STATE_SHOWCASE_TRAINERS.filter(t => {
-      const stKey = String(t.state || '').trim().toLowerCase();
-      if (!stKey || seenStates.has(stKey)) return false;
-      seenStates.add(stKey);
-      return true;
-    });
-    track.innerHTML = list.map((trn, idx) => {
-      const name = trn.fullName || 'State Representative Trainer';
-      const desig = trn.position || 'State Chief Mentor';
-      const branch = trn.branch || `${trn.district || trn.state} Center`;
-      const spec = trn.specialization || 'Lathi-Kathi & Traditional Martial Arts';
-      const exp = trn.experience || 'Certified 10-Level Instructor';
-      return `
-        <article ${idx === 0 ? 'data-jump-target="trainers-showcase"' : ''} class="yai-h-slide w-[280px] sm:w-[320px] yai-glass-card rounded-3xl p-5 flex flex-col justify-between space-y-4">
-          <div class="flex items-center gap-3.5">
-            <div class="w-16 h-16 rounded-2xl p-0.5 yai-gold-gradient flex-shrink-0 shadow-lg overflow-hidden">
-              <div class="w-full h-full rounded-[14px] bg-orange-50 overflow-hidden flex items-center justify-center">
-                <span class="text-lg font-black text-orange-700 font-rajdhani">${escapeHtml(getInitials(name))}</span>
-              </div>
-            </div>
-            <div class="min-w-0">
-              <span class="inline-block text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-orange-100 text-orange-800 border border-orange-300 mb-1">${escapeHtml(trn.state)}</span>
-              <h3 class="text-lg font-black text-slate-900 font-rajdhani uppercase truncate">${escapeHtml(name)}</h3>
-              <span class="text-[11px] font-bold text-orange-700 block truncate">${escapeHtml(desig)}</span>
-            </div>
+    track.innerHTML = SHOWCASE_STUDENTS.map((stu, idx) => `
+      <article ${idx === 0 ? 'data-jump-target="students-showcase"' : ''} class="yai-h-slide w-[275px] sm:w-[310px] yai-glass-card rounded-3xl overflow-hidden flex flex-col justify-between group">
+        <div class="relative aspect-[16/10] overflow-hidden bg-orange-50">
+          <img src="${stu.img}" alt="${escapeHtml(stu.name)}" loading="lazy" class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105">
+          <span class="absolute top-3 left-3 bg-white/95 backdrop-blur-md text-orange-700 border border-orange-300 shadow-sm text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full">
+            ${escapeHtml(stu.level)}
+          </span>
+        </div>
+        <div class="p-5 space-y-3 flex-1 flex flex-col justify-between">
+          <div>
+            <span class="inline-block text-[10px] font-black uppercase tracking-wider text-orange-600">${escapeHtml(stu.city)}, ${escapeHtml(stu.state)}</span>
+            <h3 class="text-lg font-black text-slate-900 font-rajdhani uppercase mt-0.5 truncate">${escapeHtml(stu.name)}</h3>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${escapeHtml(stu.specialty)}</p>
           </div>
-          <div class="space-y-2 text-xs text-slate-700 border-t border-orange-200 pt-3">
-            <div class="flex items-center gap-2"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-orange-600 flex-shrink-0"></i><span>${escapeHtml(branch)}, ${escapeHtml(trn.state)}</span></div>
-            <div class="flex items-center gap-2"><i data-lucide="award" class="w-3.5 h-3.5 text-amber-600 flex-shrink-0"></i><span>${escapeHtml(exp)}</span></div>
-            <div class="flex items-center gap-2"><i data-lucide="swords" class="w-3.5 h-3.5 text-orange-600 flex-shrink-0"></i><span>${escapeHtml(spec)}</span></div>
+          <div class="pt-2.5 border-t border-orange-200 flex items-center justify-between text-[11px] font-bold text-orange-700">
+            <span class="flex items-center gap-1.5"><i data-lucide="shield-check" class="w-3.5 h-3.5 text-orange-600"></i> Yoddha Student</span>
+            <span>${escapeHtml(stu.state)}</span>
           </div>
-          <p class="text-[11px] text-slate-600 leading-relaxed">
-            Representing ${escapeHtml(trn.state)} under Yoddha Academy India’s traditional Lathi-Kathi training standards.
-          </p>
-        </article>
-      `;
-    }).join('');
+        </div>
+      </article>
+    `).join('');
+    if (window.lucide) window.lucide.createIcons();
+  }
+
+  function renderInstaReels() {
+    const grid = document.getElementById('pub-insta-reels-grid');
+    if (!grid) return;
+    grid.innerHTML = INSTAGRAM_REELS.map((reel, idx) => `
+      <a href="${reel.url}" target="_blank" rel="noopener noreferrer" ${idx === 0 ? 'data-jump-target="insta-reels"' : ''} class="relative rounded-3xl overflow-hidden aspect-[9/14] yai-glass-card group cursor-pointer block shadow-md">
+        <img src="${reel.img}" alt="${escapeHtml(reel.title)}" loading="lazy" class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent flex flex-col justify-between p-3.5">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-0.5 rounded-full bg-white/90 text-orange-700 text-[9px] font-black uppercase tracking-wider shadow-sm">${escapeHtml(reel.tag)}</span>
+            <span class="w-7 h-7 rounded-full bg-gradient-to-tr from-amber-500 via-pink-600 to-purple-600 text-white flex items-center justify-center shadow">
+              <i data-lucide="instagram" class="w-3.5 h-3.5"></i>
+            </span>
+          </div>
+          <div class="flex items-center justify-center my-auto">
+            <span class="w-11 h-11 rounded-full bg-white/90 text-orange-600 flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform">
+              <i data-lucide="play" class="w-5 h-5 fill-current ml-0.5"></i>
+            </span>
+          </div>
+          <div>
+            <h4 class="text-sm sm:text-base font-black text-white font-rajdhani uppercase leading-tight">${escapeHtml(reel.title)}</h4>
+            <span class="text-[10px] font-bold text-orange-200 flex items-center gap-1 mt-0.5">Watch Reel <i data-lucide="arrow-up-right" class="w-3 h-3"></i></span>
+          </div>
+        </div>
+      </a>
+    `).join('');
     if (window.lucide) window.lucide.createIcons();
   }
 
@@ -626,7 +590,7 @@
     grid.innerHTML = list.map((sch, idx) => `
       <article data-jump-target="school-${idx}" class="pub-reveal yai-glass-card rounded-3xl overflow-hidden flex flex-col justify-between group">
         <div class="relative aspect-[16/9] overflow-hidden bg-orange-50">
-          <img src="assets/school-campus.svg" alt="${escapeHtml(sch.name)}" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+          <img src="${SCHOOL_CAMPUS_PHOTOS[idx % SCHOOL_CAMPUS_PHOTOS.length]}" alt="${escapeHtml(sch.name)}" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
           <span class="absolute top-3 right-3 bg-white/95 text-orange-700 border border-orange-300 shadow-sm text-[10px] font-black px-2.5 py-1 rounded-full">
             ${escapeHtml(sch.city || sch.district)}
           </span>
@@ -1461,7 +1425,8 @@
     publicState.initialized = true;
 
     renderPrograms();
-    renderPublicTrainers();
+    renderPublicStudents();
+    renderInstaReels();
     renderPublicSchools();
     renderGallery();
     renderPublicEvents();

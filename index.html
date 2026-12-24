@@ -223,7 +223,7 @@
           <a href="#sec-home" onclick="pubScrollToSection('sec-home'); return false;" class="pub-nav-link flex items-center gap-3 px-3.5 py-2.5 rounded-xl border border-transparent"><i data-lucide="home" class="w-4 h-4 text-orange-600"></i><span>Home</span></a>
           <a href="#sec-about" onclick="pubScrollToSection('sec-about'); return false;" class="pub-nav-link flex items-center gap-3 px-3.5 py-2.5 rounded-xl border border-transparent"><i data-lucide="shield" class="w-4 h-4 text-orange-600"></i><span>About Academy</span></a>
           <a href="#sec-programs" onclick="pubScrollToSection('sec-programs'); return false;" class="pub-nav-link flex items-center gap-3 px-3.5 py-2.5 rounded-xl border border-transparent"><i data-lucide="swords" class="w-4 h-4 text-orange-600"></i><span>Training Programs</span></a>
-          <a href="#sec-trainers" onclick="pubScrollToSection('sec-trainers'); return false;" class="pub-nav-link flex items-center gap-3 px-3.5 py-2.5 rounded-xl border border-transparent"><i data-lucide="award" class="w-4 h-4 text-orange-600"></i><span>Our Trainers</span></a>
+          <a href="#sec-students" onclick="pubScrollToSection('sec-students'); return false;" class="pub-nav-link flex items-center gap-3 px-3.5 py-2.5 rounded-xl border border-transparent"><i data-lucide="users" class="w-4 h-4 text-orange-600"></i><span>Our Students</span></a>
           <a href="#sec-schools" onclick="pubScrollToSection('sec-schools'); return false;" class="pub-nav-link flex items-center gap-3 px-3.5 py-2.5 rounded-xl border border-transparent"><i data-lucide="building-2" class="w-4 h-4 text-orange-600"></i><span>Our Schools</span></a>
           <a href="#sec-gallery" onclick="pubScrollToSection('sec-gallery'); return false;" class="pub-nav-link flex items-center gap-3 px-3.5 py-2.5 rounded-xl border border-transparent"><i data-lucide="images" class="w-4 h-4 text-orange-600"></i><span>Gallery</span></a>
           <a href="#sec-achievements" onclick="pubScrollToSection('sec-achievements'); return false;" class="pub-nav-link flex items-center gap-3 px-3.5 py-2.5 rounded-xl border border-transparent"><i data-lucide="trophy" class="w-4 h-4 text-orange-600"></i><span>Achievements</span></a>
@@ -303,7 +303,7 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div class="lg:col-span-5">
             <div class="yai-glass-card rounded-3xl overflow-hidden p-2">
-              <img src="assets/about-heritage.svg" alt="Yoddha Academy Heritage" loading="lazy" class="w-full rounded-2xl object-cover">
+              <img src="assets/about-heritage.jpg" alt="Yoddha Academy Heritage" loading="lazy" class="w-full rounded-2xl object-cover aspect-[16/10]">
             </div>
           </div>
 
@@ -350,22 +350,56 @@
       </div>
     </section>
 
-    <!-- 4. SECTION 4: OUR TRAINERS -->
-    <section id="sec-trainers" class="yai-section-navy py-20 sm:py-24 border-t border-orange-200">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-          <div>
-            <span class="text-xs font-black uppercase tracking-widest text-orange-600">State-Wise Representative Coaches</span>
-            <h2 class="text-3xl sm:text-5xl font-black font-rajdhani uppercase yai-title-gradient mt-1">OUR TRAINERS</h2>
+    <!-- 4. SECTION 4: OUR STUDENTS & INSTAGRAM REELS -->
+    <section id="sec-students" class="yai-section-navy py-20 sm:py-24 border-t border-orange-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+        <div class="space-y-8">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+              <span class="text-xs font-black uppercase tracking-widest text-orange-600">Pan-India Young Warriors</span>
+              <h2 class="text-3xl sm:text-5xl font-black font-rajdhani uppercase yai-title-gradient mt-1">OUR STUDENTS</h2>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="slideHorizontalTrack('pub-students-slider', -1)" aria-label="Previous Students" class="p-2.5 rounded-xl bg-white hover:bg-orange-50 border border-orange-300 text-orange-700 shadow-sm cursor-pointer"><i data-lucide="chevron-left" class="w-5 h-5"></i></button>
+              <button type="button" onclick="slideHorizontalTrack('pub-students-slider', 1)" aria-label="Next Students" class="p-2.5 rounded-xl bg-white hover:bg-orange-50 border border-orange-300 text-orange-700 shadow-sm cursor-pointer"><i data-lucide="chevron-right" class="w-5 h-5"></i></button>
+            </div>
           </div>
-          <div class="flex items-center gap-2">
-            <button type="button" onclick="slideHorizontalTrack('pub-trainers-slider', -1)" aria-label="Previous Trainers" class="p-2.5 rounded-xl bg-white hover:bg-orange-50 border border-orange-300 text-orange-700 shadow-sm cursor-pointer"><i data-lucide="chevron-left" class="w-5 h-5"></i></button>
-            <button type="button" onclick="slideHorizontalTrack('pub-trainers-slider', 1)" aria-label="Next Trainers" class="p-2.5 rounded-xl bg-white hover:bg-orange-50 border border-orange-300 text-orange-700 shadow-sm cursor-pointer"><i data-lucide="chevron-right" class="w-5 h-5"></i></button>
+
+          <div id="pub-students-slider" class="yai-h-slider">
+            <!-- Populated with attractive student showcase cards -->
           </div>
         </div>
 
-        <div id="pub-trainers-slider" class="yai-h-slider">
-          <!-- Populated live from verified Trainers database -->
+        <!-- 4 Official Instagram Reels + Side Arrow to Instagram -->
+        <div class="pt-8 border-t border-orange-200/80 space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-amber-500 via-pink-600 to-purple-600 flex items-center justify-center text-white shadow-md flex-shrink-0">
+                <i data-lucide="instagram" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <span class="text-[11px] font-black uppercase tracking-widest text-orange-600 block">Watch On Instagram</span>
+                <h3 class="text-xl sm:text-2xl font-black font-rajdhani uppercase text-slate-900 leading-none">OFFICIAL INSTAGRAM REELS</h3>
+              </div>
+            </div>
+            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" data-insta-link="header" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-orange-600 via-pink-600 to-purple-600 text-white text-xs font-black uppercase tracking-wider shadow-md hover:scale-105 transition w-fit">
+              <i data-lucide="instagram" class="w-4 h-4"></i>
+              <span>Open Instagram</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+          </div>
+
+          <div class="flex items-stretch gap-3 sm:gap-4">
+            <div id="pub-insta-reels-grid" class="flex-1 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+              <!-- Populated with 4 Insta Reel showcase cards -->
+            </div>
+            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" data-insta-link="side-arrow" aria-label="Go to Yoddha Academy Instagram" title="View More Reels on Instagram" class="flex flex-col items-center justify-center px-3 sm:px-5 rounded-3xl bg-gradient-to-b from-orange-500 via-pink-600 to-purple-600 text-white shadow-lg hover:scale-[1.03] transition cursor-pointer flex-shrink-0 group border border-orange-300">
+              <span class="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/25 backdrop-blur-sm flex items-center justify-center group-hover:translate-x-1 transition-transform">
+                <i data-lucide="arrow-right" class="w-6 h-6 text-white"></i>
+              </span>
+              <span class="text-[10px] sm:text-xs font-black uppercase tracking-wider mt-2 text-center">Insta</span>
+            </a>
+          </div>
         </div>
       </div>
     </section>
