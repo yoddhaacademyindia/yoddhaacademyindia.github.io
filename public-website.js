@@ -18,7 +18,7 @@
     phoneRaw: '917766885311',
     email: 'yoddhaacademy5@gmail.com',
     portalUrl: 'https://yoddhaacademyindia.github.io/',
-    instagramUrl: 'https://www.instagram.com/'
+    instagramUrl: 'https://www.instagram.com/yoddhaacademy.india/'
   };
 
   // Showcase students across states with full attractive martial arts photography
@@ -89,31 +89,37 @@
     }
   ];
 
-  // 4 Featured Vertical Instagram Reels (links directly to Instagram)
+  // Top 5 Viral Instagram Reels from @yoddhaacademy.india (sorted by real public view counts)
   const INSTAGRAM_REELS = [
     {
-      title: 'High-Speed Lathi Spin',
-      tag: 'Reel 01 • Lathi Spin',
-      img: 'assets/reel-1.jpg',
-      url: VERIFIED_CONTACT.instagramUrl
-    },
-    {
-      title: 'Morning Warrior Drills',
-      tag: 'Reel 02 • Team Sync',
-      img: 'assets/reel-2.jpg',
-      url: VERIFIED_CONTACT.instagramUrl
-    },
-    {
-      title: 'Mid-Air Stick Leap',
-      tag: 'Reel 03 • Jump Action',
-      img: 'assets/reel-3.jpg',
-      url: VERIFIED_CONTACT.instagramUrl
-    },
-    {
-      title: 'Championship Arena Pride',
-      tag: 'Reel 04 • Victory',
+      title: 'Lathi Kathi Championship Star',
+      tag: '43.1K Views',
       img: 'assets/reel-4.jpg',
-      url: VERIFIED_CONTACT.instagramUrl
+      url: 'https://www.instagram.com/reel/DOm50hdjLdN/'
+    },
+    {
+      title: 'Traditional Lathi Kathi Mastery',
+      tag: '42.4K Views',
+      img: 'assets/reel-1.jpg',
+      url: 'https://www.instagram.com/reel/DRcHOmTkbkg/'
+    },
+    {
+      title: 'Maratha Martial Arts Drills',
+      tag: '40.4K Views',
+      img: 'assets/reel-2.jpg',
+      url: 'https://www.instagram.com/reel/DRW57SnDKvZ/'
+    },
+    {
+      title: 'Join Yoddha Academy Admissions',
+      tag: '32.4K Views',
+      img: 'assets/reel-3.jpg',
+      url: 'https://www.instagram.com/reel/DU18_rSCP0F/'
+    },
+    {
+      title: 'Discipline & Power Showcase',
+      tag: '13.5K Views',
+      img: 'assets/program-weapons.jpg',
+      url: 'https://www.instagram.com/reel/DdN6hO4BNhu/'
     }
   ];
 
@@ -558,28 +564,45 @@
   function renderInstaReels() {
     const grid = document.getElementById('pub-insta-reels-grid');
     if (!grid) return;
-    grid.innerHTML = INSTAGRAM_REELS.map((reel, idx) => `
+    const reelsHtml = INSTAGRAM_REELS.map((reel, idx) => `
       <a href="${reel.url}" target="_blank" rel="noopener noreferrer" ${idx === 0 ? 'data-jump-target="insta-reels"' : ''} class="relative rounded-3xl overflow-hidden aspect-[9/14] yai-glass-card group cursor-pointer block shadow-md">
         <img src="${reel.img}" alt="${escapeHtml(reel.title)}" loading="lazy" class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105">
-        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent flex flex-col justify-between p-3.5">
-          <div class="flex items-center justify-between">
-            <span class="px-2.5 py-0.5 rounded-full bg-white/90 text-orange-700 text-[9px] font-black uppercase tracking-wider shadow-sm">${escapeHtml(reel.tag)}</span>
-            <span class="w-7 h-7 rounded-full bg-gradient-to-tr from-amber-500 via-pink-600 to-purple-600 text-white flex items-center justify-center shadow">
-              <i data-lucide="instagram" class="w-3.5 h-3.5"></i>
+        <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent flex flex-col justify-between p-3">
+          <div class="flex items-center justify-between gap-1">
+            <span class="px-2 py-0.5 rounded-full bg-white/95 text-orange-700 text-[9px] font-black uppercase tracking-wider shadow-sm flex items-center gap-1">
+              <i data-lucide="flame" class="w-2.5 h-2.5 text-orange-600"></i> ${escapeHtml(reel.tag)}
+            </span>
+            <span class="w-6 h-6 rounded-full bg-gradient-to-tr from-amber-500 via-pink-600 to-purple-600 text-white flex items-center justify-center shadow flex-shrink-0">
+              <i data-lucide="instagram" class="w-3 h-3"></i>
             </span>
           </div>
           <div class="flex items-center justify-center my-auto">
-            <span class="w-11 h-11 rounded-full bg-white/90 text-orange-600 flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform">
-              <i data-lucide="play" class="w-5 h-5 fill-current ml-0.5"></i>
+            <span class="w-10 h-10 rounded-full bg-white/90 text-orange-600 flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform">
+              <i data-lucide="play" class="w-4 h-4 fill-current ml-0.5"></i>
             </span>
           </div>
           <div>
-            <h4 class="text-sm sm:text-base font-black text-white font-rajdhani uppercase leading-tight">${escapeHtml(reel.title)}</h4>
+            <h4 class="text-xs sm:text-sm font-black text-white font-rajdhani uppercase leading-tight">${escapeHtml(reel.title)}</h4>
             <span class="text-[10px] font-bold text-orange-200 flex items-center gap-1 mt-0.5">Watch Reel <i data-lucide="arrow-up-right" class="w-3 h-3"></i></span>
           </div>
         </div>
       </a>
     `).join('');
+
+    const seeMoreCard = `
+      <a href="${VERIFIED_CONTACT.instagramUrl}" target="_blank" rel="noopener noreferrer" data-insta-link="see-more" class="relative rounded-3xl overflow-hidden aspect-[9/14] bg-gradient-to-b from-orange-500 via-pink-600 to-purple-700 text-white border-2 border-orange-300 shadow-lg hover:scale-[1.03] transition flex flex-col items-center justify-center p-4 text-center cursor-pointer group">
+        <span class="w-12 h-12 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center mb-3 shadow-md group-hover:scale-110 transition-transform">
+          <i data-lucide="instagram" class="w-6 h-6 text-white"></i>
+        </span>
+        <span class="text-base sm:text-lg font-black font-rajdhani uppercase tracking-wider leading-tight">See More</span>
+        <span class="text-[10px] text-orange-100 font-semibold mt-1">@yoddhaacademy.india</span>
+        <span class="mt-3 w-9 h-9 rounded-full bg-white text-pink-600 flex items-center justify-center shadow-md group-hover:translate-x-1 transition-transform">
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </span>
+      </a>
+    `;
+
+    grid.innerHTML = reelsHtml + seeMoreCard;
     if (window.lucide) window.lucide.createIcons();
   }
 
