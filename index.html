@@ -31,6 +31,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Rajdhani:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Public 1-Page Animated Website Styles & Animation Libraries (GSAP + ScrollTrigger + Three.js) -->
+  <link rel="stylesheet" href="public-website.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 
   <script>
     tailwind.config = {
@@ -131,8 +136,8 @@
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col selection:bg-kesari-500 selection:text-white">
 
-  <!-- ================= TOP STATUS BAR (KESARI & WHITE) ================= -->
-  <div class="bg-gradient-to-r from-orange-600 via-amber-600 to-orange-600 text-white text-[11px] sm:text-xs py-1.5 sm:py-2 px-3 sm:px-4 font-medium flex justify-between items-center shadow-md">
+  <!-- ================= TOP STATUS BAR (KESARI & WHITE - PORTAL/LOGIN) ================= -->
+  <div id="portal-top-status-bar" class="hidden bg-gradient-to-r from-orange-600 via-amber-600 to-orange-600 text-white text-[11px] sm:text-xs py-1.5 sm:py-2 px-3 sm:px-4 font-medium flex justify-between items-center shadow-md">
     <div class="flex items-center space-x-1.5 sm:space-x-2">
       <span class="bg-black/25 px-2 sm:px-2.5 py-0.5 rounded-full text-[10px] sm:text-[11px] font-bold tracking-wider uppercase flex items-center gap-1.5 text-amber-200">
         <img src="logo.png" alt="Logo" class="w-3.5 h-3.5 object-contain bg-white/20 rounded-full">
@@ -151,10 +156,471 @@
     </div>
   </div>
 
+  <!-- ================= SCREEN 0: PUBLIC-FACING ONE-PAGE ANIMATED WEBSITE ================= -->
+  <div id="yoddha-public-website" class="hidden">
+
+    <!-- Persistent 3D Cartoon Martial Arts Boy Mascot Viewport Stage -->
+    <div id="yodha-mascot-stage" aria-hidden="true">
+      <div id="yodha-mascot-state-pill">Ready • Yoddha Boy</div>
+    </div>
+
+    <!-- Floating Top Navbar (Desktop & Mobile) -->
+    <header class="fixed top-0 left-0 right-0 z-40 bg-slate-950/80 backdrop-blur-lg border-b border-orange-500/20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-18 flex items-center justify-between gap-3">
+        <a href="#sec-home" onclick="pubScrollToSection('sec-home'); return false;" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl p-0.5 yai-gold-gradient shadow-md shadow-orange-500/30 flex-shrink-0">
+            <div class="w-full h-full rounded-[10px] bg-white flex items-center justify-center p-1">
+              <img src="logo.png" alt="Yoddha Academy Logo" class="w-full h-full object-contain">
+            </div>
+          </div>
+          <div>
+            <span class="text-base sm:text-xl font-black text-white font-rajdhani uppercase tracking-wider block leading-none">Yoddha Academy</span>
+            <span class="text-[10px] font-bold text-amber-400 tracking-widest uppercase">India • Traditional Martial Arts</span>
+          </div>
+        </a>
+
+        <div class="flex items-center gap-2 sm:gap-3">
+          <button type="button" onclick="openPublicLoginScreen()" class="px-3.5 sm:px-4 py-2 yai-gold-gradient text-white text-xs font-black uppercase tracking-wider rounded-xl shadow-lg shadow-orange-500/30 hover:scale-105 transition flex items-center gap-1.5 cursor-pointer">
+            <i data-lucide="log-in" class="w-3.5 h-3.5"></i>
+            <span>Login</span>
+          </button>
+          <button id="pub-hamburger-btn" type="button" onclick="togglePublicSidebar()" aria-label="Open Navigation Menu" class="p-2.5 bg-slate-900 hover:bg-slate-800 text-amber-300 border border-orange-500/35 rounded-xl transition cursor-pointer flex items-center gap-1.5">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+            <span class="hidden sm:inline text-xs font-extrabold uppercase tracking-wider">Menu</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Slide-Over Animated Side Navigation Bar -->
+    <div id="pub-sidebar-backdrop" onclick="togglePublicSidebar(false)" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm opacity-0"></div>
+    <aside id="pub-sidebar" aria-hidden="true" class="fixed top-0 right-0 bottom-0 z-50 w-72 sm:w-80 p-5 flex flex-col justify-between shadow-2xl overflow-y-auto">
+      <div class="space-y-5">
+        <div class="flex items-center justify-between border-b border-orange-500/25 pb-4">
+          <div class="flex items-center gap-2.5">
+            <div class="w-10 h-10 rounded-xl p-0.5 yai-gold-gradient flex-shrink-0">
+              <div class="w-full h-full rounded-[9px] bg-white p-1 flex items-center justify-center">
+                <img src="logo.png" alt="Yoddha Academy" class="w-full h-full object-contain">
+              </div>
+            </div>
+            <div>
+              <strong class="text-base font-black text-white font-rajdhani uppercase block leading-none">Yoddha Academy</strong>
+              <span class="text-[10px] font-bold text-amber-400 uppercase tracking-wider">Navigation</span>
+            </div>
+          </div>
+          <button type="button" onclick="togglePublicSidebar(false)" aria-label="Close Menu" class="p-2 rounded-xl bg-slate-900 text-slate-300 hover:text-white border border-slate-700 cursor-pointer">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <!-- Highlighted Official Portal LOGIN Option -->
+        <button type="button" onclick="openPublicLoginScreen()" class="yai-cta-glow w-full py-3.5 px-4 yai-gold-gradient text-white font-black text-sm uppercase tracking-wider rounded-2xl flex items-center justify-center gap-2.5 hover:scale-[1.02] transition cursor-pointer border border-amber-300/50">
+          <i data-lucide="log-in" class="w-5 h-5 text-amber-100"></i>
+          <span>Portal Login (Admin / Trainer)</span>
+        </button>
+
+        <nav class="space-y-1.5 text-sm font-bold text-slate-200" aria-label="Main Website Navigation">
+          <a href="#sec-home" onclick="pubScrollToSection('sec-home'); return false;" class="pub-nav-link flex items-center gap-3 px-3.5 py-2.5 rounded-xl border border-transparent"><i data-lucide="home" class="w-4 h-4 text-orange-400"></i><span>Home</span></a>
+          <a href="#sec-about" onclick="pubScrollToSection('sec-about'); return false;" class="pub-nav-link flex items-center gap-3 px-3.5 py-2.5 rounded-xl border border-transparent"><i data-lucide="shield" class="w-4 h-4 text-orange-400"></i><span>About Academy</span></a>
+          <a href="#sec-programs" onclick="pubScrollToSection('sec-programs'); return false;" class="pub-nav-link flex items-center gap-3 px-3.5 py-2.5 rounded-xl border border-transparent"><i data-lucide="swords" class="w-4 h-4 text-orange-400"></i><span>Training Programs</span></a>
+          <a href="#sec-trainers" onclick="pubScrollToSection('sec-trainers'); return false;" class="pub-nav-link flex items-center gap-3 px-3.5 py-2.5 rounded-xl border border-transparent"><i data-lucide="award" class="w-4 h-4 text-orange-400"></i><span>Our Trainers</span></a>
+          <a href="#sec-schools" onclick="pubScrollToSection('sec-schools'); return false;" class="pub-nav-link flex items-center gap-3 px-3.5 py-2.5 rounded-xl border border-transparent"><i data-lucide="building-2" class="w-4 h-4 text-orange-400"></i><span>Our Schools</span></a>
+          <a href="#sec-gallery" onclick="pubScrollToSection('sec-gallery'); return false;" class="pub-nav-link flex items-center gap-3 px-3.5 py-2.5 rounded-xl border border-transparent"><i data-lucide="images" class="w-4 h-4 text-orange-400"></i><span>Gallery</span></a>
+          <a href="#sec-achievements" onclick="pubScrollToSection('sec-achievements'); return false;" class="pub-nav-link flex items-center gap-3 px-3.5 py-2.5 rounded-xl border border-transparent"><i data-lucide="trophy" class="w-4 h-4 text-orange-400"></i><span>Achievements</span></a>
+          <a href="#sec-events" onclick="pubScrollToSection('sec-events'); return false;" class="pub-nav-link flex items-center gap-3 px-3.5 py-2.5 rounded-xl border border-transparent"><i data-lucide="calendar" class="w-4 h-4 text-orange-400"></i><span>Events</span></a>
+          <a href="#sec-contact" onclick="pubScrollToSection('sec-contact'); return false;" class="pub-nav-link flex items-center gap-3 px-3.5 py-2.5 rounded-xl border border-transparent"><i data-lucide="phone-call" class="w-4 h-4 text-orange-400"></i><span>Contact Us</span></a>
+        </nav>
+      </div>
+
+      <div class="pt-4 border-t border-slate-800 text-[11px] text-slate-400 space-y-1">
+        <p class="font-bold text-amber-300">Yoddha Academy India</p>
+        <p>Central Directorate, Kolhapur, Maharashtra</p>
+        <p>+91 77668 85311</p>
+      </div>
+    </aside>
+
+    <!-- 1. SECTION 1: HERO / WELCOME -->
+    <section id="sec-home" class="yai-section-dark relative min-h-screen pt-24 pb-16 flex items-center overflow-hidden">
+      <canvas id="pub-particles-canvas"></canvas>
+      <div class="yai-orb w-80 h-80 bg-orange-600/25 -top-12 -left-16"></div>
+      <div class="yai-orb w-96 h-96 bg-amber-500/20 bottom-0 right-0"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="pub-hero-enter inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-orange-500/15 border border-orange-400/40 text-amber-300 text-xs font-black uppercase tracking-widest">
+            <img src="logo.png" alt="Crest" class="w-5 h-5 object-contain bg-white rounded-full p-0.5">
+            <span>All India Traditional Martial Arts Academy</span>
+          </div>
+
+          <h1 class="pub-hero-enter text-4xl sm:text-6xl lg:text-7xl font-black font-rajdhani uppercase tracking-wide leading-[1.02] yai-title-gradient">
+            WELCOME TO YODHA ACADEMY
+          </h1>
+
+          <p class="pub-hero-enter text-base sm:text-xl text-slate-200 font-medium max-w-2xl leading-relaxed">
+            Preserving Traditional Martial Arts. Building Stronger Generations.
+          </p>
+
+          <p class="pub-hero-enter text-xs sm:text-sm text-slate-400 max-w-xl leading-relaxed">
+            Authentic Indian Lathi-Kathi training, 10-level structured belt certification, AI practical camera assessment, and character development across Maharashtra and India.
+          </p>
+
+          <div class="pub-hero-enter flex flex-wrap items-center gap-3 pt-2">
+            <button type="button" onclick="pubScrollToSection('sec-about')" class="yai-cta-glow px-7 py-3.5 yai-gold-gradient text-white font-black text-sm uppercase tracking-wider rounded-2xl flex items-center gap-2.5 hover:scale-105 transition cursor-pointer">
+              <span>Start Your Journey</span>
+              <i data-lucide="arrow-down-right" class="w-5 h-5"></i>
+            </button>
+            <button type="button" onclick="openPublicLoginScreen()" class="px-6 py-3.5 bg-slate-900/90 hover:bg-slate-800 text-amber-300 border border-amber-400/45 font-black text-sm uppercase tracking-wider rounded-2xl flex items-center gap-2 transition cursor-pointer">
+              <i data-lucide="shield-check" class="w-4 h-4 text-orange-400"></i>
+              <span>Member Login</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right-Side Designated 3D Mascot Stage Landing Pad -->
+        <div class="lg:col-span-5 flex flex-col items-center justify-end min-h-[260px] sm:min-h-[340px]">
+          <div data-jump-target="hero-pad" class="yai-glass-card rounded-3xl w-full max-w-sm p-6 pt-28 sm:pt-36 text-center space-y-2 border-2 border-amber-500/40 mt-20 lg:mt-32">
+            <span class="inline-block px-3 py-0.5 rounded-full bg-orange-500/20 border border-orange-400/40 text-amber-300 text-[10px] font-black uppercase tracking-widest">
+              Scroll Down to Watch Yoddha Boy Jump
+            </span>
+            <h2 class="text-lg font-black text-white font-rajdhani uppercase">Official Yoddha Mascot</h2>
+            <p class="text-xs text-slate-300">Scroll to make him leap between cards — pause scrolling anytime to watch him spin his Lathi stick!</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SECTION 2: ABOUT YODHA ACADEMY -->
+    <section id="sec-about" class="yai-section-navy py-20 sm:py-24 border-t border-slate-800/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+        <div class="text-center max-w-3xl mx-auto space-y-3">
+          <span class="text-xs font-black uppercase tracking-widest text-orange-400">Heritage &amp; Discipline</span>
+          <h2 class="text-3xl sm:text-5xl font-black font-rajdhani uppercase yai-title-gradient">ABOUT YODHA ACADEMY</h2>
+          <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+            Yoddha Academy India is dedicated to reviving and standardizing traditional Indian Lathi-Kathi and indigenous warrior arts for children, youth, and schools.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-5">
+            <div class="yai-glass-card rounded-3xl overflow-hidden p-2">
+              <img src="assets/about-heritage.svg" alt="Yoddha Academy Heritage" loading="lazy" class="w-full rounded-2xl object-cover">
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div data-jump-target="about-mission" class="yai-glass-card rounded-3xl p-6 space-y-2.5">
+              <div class="w-10 h-10 rounded-xl yai-gold-gradient flex items-center justify-center text-white"><i data-lucide="compass" class="w-5 h-5"></i></div>
+              <h3 class="text-xl font-black text-white font-rajdhani uppercase">Our Mission</h3>
+              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Empower every student with authentic Lathi-Kathi skills, physical strength, self-confidence, and cultural pride through structured 4-month level training.</p>
+            </div>
+            <div class="yai-glass-card rounded-3xl p-6 space-y-2.5">
+              <div class="w-10 h-10 rounded-xl yai-gold-gradient flex items-center justify-center text-white"><i data-lucide="eye" class="w-5 h-5"></i></div>
+              <h3 class="text-xl font-black text-white font-rajdhani uppercase">Our Vision</h3>
+              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Build India’s largest transparent, certified network of school martial arts academies blending traditional wisdom with modern AI assessment.</p>
+            </div>
+            <div class="yai-glass-card rounded-3xl p-6 space-y-2.5">
+              <div class="w-10 h-10 rounded-xl yai-gold-gradient flex items-center justify-center text-white"><i data-lucide="flame" class="w-5 h-5"></i></div>
+              <h3 class="text-xl font-black text-white font-rajdhani uppercase">Cultural Preservation</h3>
+              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Safeguarding ancient Indian martial arts and Maratha weapon heritage for future generations across schools and communities.</p>
+            </div>
+            <div class="yai-glass-card rounded-3xl p-6 space-y-2.5">
+              <div class="w-10 h-10 rounded-xl yai-gold-gradient flex items-center justify-center text-white"><i data-lucide="user-check" class="w-5 h-5"></i></div>
+              <h3 class="text-xl font-black text-white font-rajdhani uppercase">Student Development</h3>
+              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Fostering discipline, focus, respect, posture, and fearless confidence inside the akhada, classroom, and daily life.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SECTION 3: OUR TRAINING PROGRAMS -->
+    <section id="sec-programs" class="yai-section-dark py-20 sm:py-24 border-t border-slate-800/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <span class="text-xs font-black uppercase tracking-widest text-orange-400">10-Level Official Syllabus</span>
+            <h2 class="text-3xl sm:text-5xl font-black font-rajdhani uppercase yai-title-gradient mt-1">OUR TRAINING PROGRAMS</h2>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-400 max-w-md">Six specialized training tracks progressing from Level 1 Foundation through Senior Warrior Black Belt ranks.</p>
+        </div>
+
+        <div id="pub-programs-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Populated dynamically by public-website.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SECTION 4: OUR TRAINERS -->
+    <section id="sec-trainers" class="yai-section-navy py-20 sm:py-24 border-t border-slate-800/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <span class="text-xs font-black uppercase tracking-widest text-orange-400">Live Synced Certified Instructors</span>
+            <h2 class="text-3xl sm:text-5xl font-black font-rajdhani uppercase yai-title-gradient mt-1">OUR TRAINERS</h2>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="slideHorizontalTrack('pub-trainers-slider', -1)" aria-label="Previous Trainers" class="p-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-orange-500/35 text-amber-300 cursor-pointer"><i data-lucide="chevron-left" class="w-5 h-5"></i></button>
+            <button type="button" onclick="slideHorizontalTrack('pub-trainers-slider', 1)" aria-label="Next Trainers" class="p-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-orange-500/35 text-amber-300 cursor-pointer"><i data-lucide="chevron-right" class="w-5 h-5"></i></button>
+          </div>
+        </div>
+
+        <div id="pub-trainers-slider" class="yai-h-slider">
+          <!-- Populated live from verified Trainers database -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SECTION 5: OUR SCHOOLS -->
+    <section id="sec-schools" class="yai-section-dark py-20 sm:py-24 border-t border-slate-800/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <span class="text-xs font-black uppercase tracking-widest text-orange-400">Affiliated Institutions</span>
+            <h2 class="text-3xl sm:text-5xl font-black font-rajdhani uppercase yai-title-gradient mt-1">OUR SCHOOL NETWORK</h2>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-400 max-w-md">Verified partner schools conducting regular Yoddha Academy India Lathi-Kathi and martial arts batches.</p>
+        </div>
+
+        <div id="pub-schools-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Populated live from verified School enrollments -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. SECTION 6: WHY CHOOSE US -->
+    <section id="sec-why" class="yai-section-navy py-20 sm:py-24 border-t border-slate-800/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <div class="text-center max-w-2xl mx-auto space-y-2">
+          <span class="text-xs font-black uppercase tracking-widest text-orange-400">The Yoddha Advantage</span>
+          <h2 class="text-3xl sm:text-5xl font-black font-rajdhani uppercase yai-title-gradient">WHY CHOOSE YODDHA ACADEMY</h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div data-jump-target="why-card" class="yai-glass-card rounded-3xl p-6 space-y-3">
+            <div class="w-11 h-11 rounded-2xl yai-gold-gradient flex items-center justify-center text-white shadow-lg"><i data-lucide="book-open-check" class="w-5 h-5"></i></div>
+            <h3 class="text-xl font-black text-white font-rajdhani uppercase">Traditional Knowledge</h3>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Authentic Lathi-Kathi, stances, grips, and Indian martial lineages taught cleanly across 10 structured levels.</p>
+          </div>
+          <div class="yai-glass-card rounded-3xl p-6 space-y-3">
+            <div class="w-11 h-11 rounded-2xl yai-gold-gradient flex items-center justify-center text-white shadow-lg"><i data-lucide="users" class="w-5 h-5"></i></div>
+            <h3 class="text-xl font-black text-white font-rajdhani uppercase">Experienced Trainers</h3>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Headquarters-verified certified branch instructors dedicated to safe technique, form mastery, and student mentorship.</p>
+          </div>
+          <div class="yai-glass-card rounded-3xl p-6 space-y-3">
+            <div class="w-11 h-11 rounded-2xl yai-gold-gradient flex items-center justify-center text-white shadow-lg"><i data-lucide="sparkles" class="w-5 h-5"></i></div>
+            <h3 class="text-xl font-black text-white font-rajdhani uppercase">Student Development</h3>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Holistic growth tracked through 10 achievement stars, live AI practical scoring, and verified progress records.</p>
+          </div>
+          <div class="yai-glass-card rounded-3xl p-6 space-y-3">
+            <div class="w-11 h-11 rounded-2xl yai-gold-gradient flex items-center justify-center text-white shadow-lg"><i data-lucide="shield-check" class="w-5 h-5"></i></div>
+            <h3 class="text-xl font-black text-white font-rajdhani uppercase">Discipline &amp; Confidence</h3>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Builds self-control, inner calm, leadership, and courageous posture in both academics and sports.</p>
+          </div>
+          <div class="yai-glass-card rounded-3xl p-6 space-y-3">
+            <div class="w-11 h-11 rounded-2xl yai-gold-gradient flex items-center justify-center text-white shadow-lg"><i data-lucide="activity" class="w-5 h-5"></i></div>
+            <h3 class="text-xl font-black text-white font-rajdhani uppercase">Physical Fitness</h3>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Improves agility, stamina, wrist strength, reflexes, and balance through active, screen-free outdoor training.</p>
+          </div>
+          <div class="yai-glass-card rounded-3xl p-6 space-y-3">
+            <div class="w-11 h-11 rounded-2xl yai-gold-gradient flex items-center justify-center text-white shadow-lg"><i data-lucide="landmark" class="w-5 h-5"></i></div>
+            <h3 class="text-xl font-black text-white font-rajdhani uppercase">Cultural Preservation</h3>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Keeps India’s proud martial heritage alive and respected across modern schools and championships.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. SECTION 7: ACTIVITIES & GALLERY -->
+    <section id="sec-gallery" class="yai-section-dark py-20 sm:py-24 border-t border-slate-800/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <span class="text-xs font-black uppercase tracking-widest text-orange-400">Training &amp; Demonstrations</span>
+            <h2 class="text-3xl sm:text-5xl font-black font-rajdhani uppercase yai-title-gradient mt-1">ACTIVITIES &amp; GALLERY</h2>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="slideHorizontalTrack('pub-gallery-slider', -1)" aria-label="Previous Gallery" class="p-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-orange-500/35 text-amber-300 cursor-pointer"><i data-lucide="chevron-left" class="w-5 h-5"></i></button>
+            <button type="button" onclick="slideHorizontalTrack('pub-gallery-slider', 1)" aria-label="Next Gallery" class="p-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-orange-500/35 text-amber-300 cursor-pointer"><i data-lucide="chevron-right" class="w-5 h-5"></i></button>
+          </div>
+        </div>
+
+        <div data-jump-target="gallery-strip" class="pt-2">
+          <div id="pub-gallery-slider" class="yai-h-slider">
+            <!-- Populated dynamically with click-to-fullscreen lightbox -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. SECTION 8: ACHIEVEMENTS -->
+    <section id="sec-achievements" class="yai-section-navy py-20 sm:py-24 border-t border-slate-800/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <div class="text-center max-w-2xl mx-auto space-y-2">
+          <span class="text-xs font-black uppercase tracking-widest text-orange-400">Verified Academy Milestones</span>
+          <h2 class="text-3xl sm:text-5xl font-black font-rajdhani uppercase yai-title-gradient">ACADEMY ACHIEVEMENTS</h2>
+          <p class="text-xs sm:text-sm text-slate-400">Live verified figures synchronized directly with Yoddha Academy Central Headquarters.</p>
+        </div>
+
+        <div data-jump-target="achievements-card" class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+          <div class="yai-glass-card rounded-3xl p-6 text-center space-y-1.5">
+            <span id="pub-stat-students" class="pub-counter text-4xl sm:text-5xl font-black font-rajdhani text-amber-300 block">19</span>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-white block">Active Enrolled Warriors</span>
+            <span class="text-[11px] text-slate-400 block">Verified Academy Records</span>
+          </div>
+          <div class="yai-glass-card rounded-3xl p-6 text-center space-y-1.5">
+            <span id="pub-stat-trainers" class="pub-counter text-4xl sm:text-5xl font-black font-rajdhani text-orange-400 block">6</span>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-white block">Certified Branch Trainers</span>
+            <span class="text-[11px] text-slate-400 block">Active Regional Coaches</span>
+          </div>
+          <div class="yai-glass-card rounded-3xl p-6 text-center space-y-1.5">
+            <span id="pub-stat-schools" class="pub-counter text-4xl sm:text-5xl font-black font-rajdhani text-amber-300 block">6</span>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-white block">Partner School Centers</span>
+            <span class="text-[11px] text-slate-400 block">Maharashtra Network</span>
+          </div>
+          <div class="yai-glass-card rounded-3xl p-6 text-center space-y-1.5">
+            <span id="pub-stat-levels" class="pub-counter text-4xl sm:text-5xl font-black font-rajdhani text-emerald-400 block">10</span>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-white block">Official Belt Levels</span>
+            <span class="text-[11px] text-slate-400 block">Levels 1-6 &amp; Senior 1-4</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. SECTION 9: EVENTS -->
+    <section id="sec-events" class="yai-section-dark py-20 sm:py-24 border-t border-slate-800/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <span class="text-xs font-black uppercase tracking-widest text-orange-400">Competitions &amp; Showcases</span>
+            <h2 class="text-3xl sm:text-5xl font-black font-rajdhani uppercase yai-title-gradient mt-1">EVENTS &amp; COMPETITIONS</h2>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-400 max-w-md">Training cycles, cultural showcases, live practical assessments, and official academy tournaments.</p>
+        </div>
+
+        <div id="pub-events-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Populated dynamically with live competitions + academy events -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. SECTION 10: CONTACT US -->
+    <section id="sec-contact" class="yai-section-navy py-20 sm:py-24 border-t border-slate-800/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <div class="text-center max-w-2xl mx-auto space-y-2">
+          <span class="text-xs font-black uppercase tracking-widest text-orange-400">Central Headquarters</span>
+          <h2 class="text-3xl sm:text-5xl font-black font-rajdhani uppercase yai-title-gradient">CONTACT US</h2>
+        </div>
+
+        <div data-jump-target="contact-card" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <div class="lg:col-span-5 yai-glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between space-y-6">
+            <div class="space-y-4">
+              <div class="flex items-start gap-3">
+                <div class="w-10 h-10 rounded-xl bg-orange-500/20 border border-orange-500/40 flex items-center justify-center text-orange-400 flex-shrink-0"><i data-lucide="map-pin" class="w-5 h-5"></i></div>
+                <div>
+                  <span class="text-[11px] font-bold uppercase text-amber-400 block">Academy Address</span>
+                  <p class="text-sm font-bold text-white mt-0.5">Central Directorate, Kolhapur, Maharashtra, India</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <div class="w-10 h-10 rounded-xl bg-orange-500/20 border border-orange-500/40 flex items-center justify-center text-orange-400 flex-shrink-0"><i data-lucide="phone" class="w-5 h-5"></i></div>
+                <div>
+                  <span class="text-[11px] font-bold uppercase text-amber-400 block">Official Contact Number</span>
+                  <a href="tel:+917766885311" class="text-sm font-bold text-white hover:text-amber-300 mt-0.5 block">+91 77668 85311</a>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <div class="w-10 h-10 rounded-xl bg-orange-500/20 border border-orange-500/40 flex items-center justify-center text-orange-400 flex-shrink-0"><i data-lucide="mail" class="w-5 h-5"></i></div>
+                <div>
+                  <span class="text-[11px] font-bold uppercase text-amber-400 block">Official Email</span>
+                  <a href="mailto:yoddhaacademy5@gmail.com" class="text-sm font-bold text-white hover:text-amber-300 mt-0.5 block">yoddhaacademy5@gmail.com</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-3 pt-2">
+              <a href="https://wa.me/917766885311?text=Hello%20Yoddha%20Academy%20India!" target="_blank" rel="noopener noreferrer" class="flex-1 min-w-[160px] py-3 px-4 bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs uppercase tracking-wider rounded-xl shadow-lg flex items-center justify-center gap-2 transition">
+                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                <span>WhatsApp Us</span>
+              </a>
+              <a href="https://yoddhaacademyindia.github.io/" target="_blank" rel="noopener noreferrer" class="py-3 px-4 bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-400/35 font-black text-xs uppercase tracking-wider rounded-xl flex items-center justify-center gap-2 transition">
+                <i data-lucide="globe" class="w-4 h-4"></i>
+                <span>Portal</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 yai-glass-card rounded-3xl overflow-hidden min-h-[300px]">
+            <iframe title="Yoddha Academy India Kolhapur Location" src="https://maps.google.com/maps?q=Kolhapur,Maharashtra,India&output=embed" class="w-full h-full min-h-[300px] border-0 grayscale-[25%] contrast-[1.08]" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. SECTION 11: FINAL CALL TO ACTION -->
+    <section id="sec-join" class="yai-section-dark py-24 sm:py-32 border-t border-orange-500/30 relative overflow-hidden">
+      <div class="yai-orb w-96 h-96 bg-orange-600/20 -bottom-24 left-1/2 -translate-x-1/2"></div>
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+        <div data-jump-target="join-cta" class="yai-glass-card rounded-[2rem] p-8 sm:p-14 pt-24 sm:pt-28 space-y-6 border-2 border-amber-400/50">
+          <span class="inline-block px-4 py-1 rounded-full bg-orange-500/20 border border-amber-400/50 text-amber-300 text-xs font-black uppercase tracking-widest">
+            Become A Certified Yoddha Warrior
+          </span>
+          <h2 class="text-3xl sm:text-5xl font-black font-rajdhani uppercase yai-title-gradient leading-tight">
+            START YOUR JOURNEY WITH YODHA ACADEMY
+          </h2>
+          <p class="text-sm sm:text-lg text-slate-200 font-medium max-w-2xl mx-auto">
+            Learn Traditional Martial Arts. Build Confidence. Preserve Our Heritage.
+          </p>
+          <div class="flex flex-wrap items-center justify-center gap-3.5 pt-3">
+            <a href="https://wa.me/917766885311?text=Hello%20Yoddha%20Academy!%20I%20want%20to%20join%20Lathi-Kathi%20training." target="_blank" rel="noopener noreferrer" class="yai-cta-glow px-7 py-3.5 yai-gold-gradient text-white font-black text-xs sm:text-sm uppercase tracking-wider rounded-2xl hover:scale-105 transition flex items-center gap-2">
+              <i data-lucide="shield" class="w-4 h-4"></i>
+              <span>Join Yodha Academy</span>
+            </a>
+            <button type="button" onclick="pubScrollToSection('sec-programs')" class="px-6 py-3.5 bg-slate-900 hover:bg-slate-800 text-amber-300 border border-amber-400/45 font-black text-xs sm:text-sm uppercase tracking-wider rounded-2xl transition cursor-pointer">
+              Explore Programs
+            </button>
+            <button type="button" onclick="pubScrollToSection('sec-contact')" class="px-6 py-3.5 bg-slate-900 hover:bg-slate-800 text-white border border-slate-700 font-black text-xs sm:text-sm uppercase tracking-wider rounded-2xl transition cursor-pointer">
+              Contact Us
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="bg-black border-t border-slate-900 py-6 text-center text-xs text-slate-500 px-4">
+      <p class="font-bold text-slate-300">Yoddha Academy India • Traditional Martial Arts &amp; Lathi-Kathi Training</p>
+      <p class="mt-1">Central Directorate, Kolhapur, Maharashtra • +91 77668 85311 • yoddhaacademy5@gmail.com</p>
+    </footer>
+
+    <!-- Program / School Detail Modal -->
+    <div id="pub-detail-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closePublicDetailModal()">
+      <div class="bg-slate-950 border-2 border-orange-500/40 rounded-3xl max-w-lg w-full p-5 sm:p-6 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+        <button type="button" onclick="closePublicDetailModal()" aria-label="Close" class="absolute top-4 right-4 p-2 rounded-xl bg-slate-900 text-slate-300 hover:text-white border border-slate-700 cursor-pointer"><i data-lucide="x" class="w-4 h-4"></i></button>
+        <div id="pub-detail-modal-body"></div>
+      </div>
+    </div>
+
+    <!-- Full-Screen Gallery Lightbox Modal -->
+    <div id="pub-gallery-lightbox" class="hidden fixed inset-0 z-50 bg-black/95 backdrop-blur-md flex items-center justify-center p-4" onclick="if(event.target===this) closeGalleryLightbox()">
+      <button type="button" onclick="closeGalleryLightbox()" aria-label="Close Lightbox" class="absolute top-4 right-4 p-2.5 rounded-xl bg-slate-900 text-white border border-slate-700 cursor-pointer"><i data-lucide="x" class="w-5 h-5"></i></button>
+      <button type="button" onclick="stepGalleryLightbox(-1)" aria-label="Previous Image" class="absolute left-3 sm:left-6 p-3 rounded-full bg-slate-900/90 text-amber-300 border border-orange-500/40 cursor-pointer"><i data-lucide="chevron-left" class="w-6 h-6"></i></button>
+      <div class="max-w-4xl w-full space-y-3 text-center">
+        <img id="pub-lightbox-img" src="" alt="Gallery Preview" class="w-full max-h-[75vh] object-contain rounded-2xl border border-orange-500/35 mx-auto">
+        <h3 id="pub-lightbox-title" class="text-xl font-black text-white font-rajdhani uppercase"></h3>
+        <p id="pub-lightbox-desc" class="text-xs sm:text-sm text-slate-300"></p>
+      </div>
+      <button type="button" onclick="stepGalleryLightbox(1)" aria-label="Next Image" class="absolute right-3 sm:right-6 p-3 rounded-full bg-slate-900/90 text-amber-300 border border-orange-500/40 cursor-pointer"><i data-lucide="chevron-right" class="w-6 h-6"></i></button>
+    </div>
+
+  </div>
+
   <!-- ================= SCREEN 1: ADMIN LOGIN ================= -->
-  <div id="admin-login-screen" class="min-h-[85vh] flex items-center justify-center p-4">
+  <div id="admin-login-screen" class="hidden min-h-[85vh] flex items-center justify-center p-4">
     <div class="max-w-md w-full bg-white border-2 border-orange-200 rounded-3xl p-6 sm:p-8 shadow-2xl relative overflow-hidden transition-all duration-300">
       <div class="absolute top-0 left-0 w-full h-2.5 bg-gradient-to-r from-orange-500 via-amber-500 to-orange-600"></div>
+      <button type="button" onclick="backToPublicWebsite()" class="mb-3 inline-flex items-center gap-1.5 text-xs font-extrabold text-orange-700 hover:text-orange-900 bg-orange-50 hover:bg-orange-100 border border-orange-200 px-3 py-1.5 rounded-xl transition cursor-pointer">
+        <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+        <span>Back to Website</span>
+      </button>
 
       <div class="text-center mb-6 sm:mb-7">
         <div class="w-20 h-20 sm:w-24 sm:h-24 mx-auto rounded-3xl bg-gradient-to-tr from-orange-500 via-amber-500 to-orange-600 p-1 shadow-xl shadow-orange-500/30 flex items-center justify-center mb-3 group" style="width: 80px; height: 80px; min-width: 80px; min-height: 80px;">
@@ -6701,6 +7167,7 @@ function setupAllAcademySheets() {
       const allModals = ['modal-form-student', 'modal-form-trainer', 'modal-edit-trainer', 'modal-form-course', 'modal-form-fee', 'modal-form-competition', 'modal-sync', 'modal-level-up-form', 'modal-student-level-progress', 'modal-comp-athletes-excel'];
       allModals.forEach(m => closeModal(m));
 
+      window._forceLoginAfterLogout = true;
       checkAuth();
 
       const banner = document.getElementById('session-timeout-banner');
@@ -6779,6 +7246,16 @@ function setupAllAcademySheets() {
     function checkAuth() {
       const loginScreen = document.getElementById('admin-login-screen');
       const portalScreen = document.getElementById('admin-portal-screen');
+      const forceLogin = Boolean(window._forceLoginAfterLogout);
+      window._forceLoginAfterLogout = false;
+
+      if (typeof window.handlePublicAuthView === 'function') {
+        window.handlePublicAuthView(Boolean(adminState.isLoggedIn), forceLogin);
+        if (adminState.isLoggedIn) {
+          initAdminPortal();
+        }
+        return;
+      }
 
       if (adminState.isLoggedIn) {
         loginScreen.classList.add('hidden');
@@ -17186,5 +17663,6 @@ const iconBox = document.getElementById('exam-banner-icon-box');
     </div>
   </div>
 
+  <script src="public-website.js"></script>
 </body>
 </html>

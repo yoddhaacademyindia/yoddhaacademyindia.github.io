@@ -1,0 +1,264 @@
+/* ============================================================================
+   YODDHA ACADEMY INDIA - PUBLIC-FACING ONE-PAGE ANIMATED WEBSITE STYLES
+   Palette: Deep Black (#05070d), Dark Navy (#0b1120), Saffron (#f97316),
+            Golden Yellow (#f59e0b), White (#ffffff)
+   ============================================================================ */
+
+html {
+  scroll-behavior: smooth;
+}
+
+#yoddha-public-website {
+  background-color: #05070d;
+  color: #f8fafc;
+  position: relative;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* Custom Cinematic Typography & Gradients */
+.yai-title-gradient {
+  background: linear-gradient(135deg, #ffffff 10%, #fde68a 52%, #fb923c 90%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.yai-gold-gradient {
+  background: linear-gradient(135deg, #f97316 0%, #f59e0b 50%, #ea580c 100%);
+}
+
+.yai-section-dark {
+  background: radial-gradient(circle at top right, rgba(234, 88, 12, 0.12), transparent 45%),
+              radial-gradient(circle at bottom left, rgba(245, 158, 11, 0.08), transparent 45%),
+              #05070d;
+}
+
+.yai-section-navy {
+  background: radial-gradient(circle at top left, rgba(249, 115, 22, 0.1), transparent 42%),
+              linear-gradient(180deg, #070b15 0%, #0b1120 50%, #070b15 100%);
+}
+
+/* Glassmorphism Cards & Platform Ledges */
+.yai-glass-card {
+  background: rgba(15, 23, 42, 0.68);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(249, 115, 22, 0.24);
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.35s ease,
+              box-shadow 0.35s ease;
+}
+
+.yai-glass-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(251, 191, 36, 0.65);
+  box-shadow: 0 24px 55px rgba(234, 88, 12, 0.18), inset 0 1px 0 rgba(254, 243, 199, 0.15);
+}
+
+/* Designated Mascot Landing Platforms */
+[data-jump-target] {
+  position: relative;
+}
+
+[data-jump-target]::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: 50%;
+  transform: translateX(-50%) scaleX(0.35);
+  width: 96px;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, #f59e0b, #fb923c, transparent);
+  opacity: 0;
+  transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 5;
+}
+
+[data-jump-target].is-mascot-landed {
+  border-color: rgba(251, 191, 36, 0.85) !important;
+  box-shadow: 0 0 32px rgba(249, 115, 22, 0.28), inset 0 0 18px rgba(245, 158, 11, 0.08) !important;
+}
+
+[data-jump-target].is-mascot-landed::before {
+  opacity: 1;
+  transform: translateX(-50%) scaleX(1.1);
+}
+
+/* Landing Ripple Ring Effect */
+.yai-landing-ripple {
+  position: fixed;
+  width: 84px;
+  height: 22px;
+  border-radius: 9999px;
+  border: 2px solid rgba(251, 191, 36, 0.9);
+  box-shadow: 0 0 18px rgba(249, 115, 22, 0.75);
+  pointer-events: none;
+  z-index: 38;
+  transform: translate(-50%, -50%) scale(0.3);
+  animation: yaiRippleOut 0.55s ease-out forwards;
+}
+
+@keyframes yaiRippleOut {
+  0% { opacity: 0.95; transform: translate(-50%, -50%) scale(0.35); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1.65); }
+}
+
+/* Floating Background Particles Canvas */
+#pub-particles-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Persistent 3D Mascot Viewport Stage */
+#yodha-mascot-stage {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 190px;
+  height: 230px;
+  pointer-events: none;
+  z-index: 39;
+  transform-origin: center bottom;
+  will-change: transform;
+  filter: drop-shadow(0 16px 24px rgba(0, 0, 0, 0.65));
+}
+
+#yodha-mascot-stage canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+
+#yodha-mascot-state-pill {
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(5, 7, 13, 0.84);
+  border: 1px solid rgba(251, 191, 36, 0.55);
+  color: #fde68a;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 2px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(234, 88, 12, 0.35);
+}
+
+@media (max-width: 768px) {
+  #yodha-mascot-stage {
+    width: 132px;
+    height: 162px;
+  }
+  #yodha-mascot-state-pill {
+    font-size: 8px;
+    padding: 1px 7px;
+  }
+}
+
+/* Animated Glowing CTA Button */
+.yai-cta-glow {
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 0 28px rgba(249, 115, 22, 0.45), 0 10px 25px rgba(0, 0, 0, 0.4);
+}
+
+.yai-cta-glow::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -60%;
+  width: 45%;
+  height: 200%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transform: rotate(25deg);
+  animation: yaiBtnShine 3.6s ease-in-out infinite;
+}
+
+@keyframes yaiBtnShine {
+  0%, 55% { left: -65%; }
+  100% { left: 135%; }
+}
+
+/* Slide-Over Animated Sidebar */
+#pub-sidebar-backdrop {
+  transition: opacity 0.35s ease;
+}
+
+#pub-sidebar {
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+  background: linear-gradient(180deg, #070b14 0%, #0f172a 100%);
+  border-left: 1px solid rgba(249, 115, 22, 0.35);
+}
+
+#pub-sidebar.is-open {
+  transform: translateX(0);
+}
+
+#pub-sidebar:not(.is-open) {
+  transform: translateX(105%);
+}
+
+.pub-nav-link {
+  transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.pub-nav-link:hover {
+  transform: translateX(-4px);
+  background: rgba(249, 115, 22, 0.14);
+  border-color: rgba(251, 191, 36, 0.5);
+  color: #fde68a;
+}
+
+/* Horizontal Sliders (Trainers & Gallery) */
+.yai-h-slider {
+  display: flex;
+  gap: 1.25rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding-bottom: 0.75rem;
+}
+
+.yai-h-slider::-webkit-scrollbar {
+  display: none;
+}
+
+.yai-h-slide {
+  scroll-snap-align: start;
+  flex: 0 0 auto;
+}
+
+/* Hero Ambient Orbs */
+.yai-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(70px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .yai-cta-glow::after {
+    animation: none;
+  }
+  .yai-glass-card,
+  #pub-sidebar {
+    transition: none;
+  }
+}
