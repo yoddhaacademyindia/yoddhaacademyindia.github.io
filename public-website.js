@@ -900,28 +900,15 @@
       setTimeout(() => ring.remove(), 580);
     };
 
-    // Bind User's Cartoon Martial Arts Boy Video inside Mascot Stage
-    let mascotVideo = document.getElementById('yodha-mascot-video');
-    if (!mascotVideo) {
-      mascotVideo = document.createElement('video');
-      mascotVideo.id = 'yodha-mascot-video';
-      mascotVideo.src = 'assets/yodha-mascot.mp4';
-      mascotVideo.autoplay = true;
-      mascotVideo.loop = true;
-      mascotVideo.muted = true;
-      mascotVideo.playsInline = true;
-      mascotVideo.setAttribute('playsinline', '');
-      mascotVideo.setAttribute('muted', '');
-      mascotVideo.preload = 'auto';
-      stage.insertBefore(mascotVideo, stage.firstChild);
+    // Bind Continuous Transparent Animated Cartoon Mascot (zero background box, loops forever)
+    let mascotImg = document.getElementById('yodha-mascot-img');
+    if (!mascotImg) {
+      mascotImg = document.createElement('img');
+      mascotImg.id = 'yodha-mascot-img';
+      mascotImg.src = 'assets/yodha-mascot.webp';
+      mascotImg.alt = 'Yoddha Academy Cartoon Mascot';
+      stage.insertBefore(mascotImg, stage.firstChild);
     }
-    const ensureVideoPlay = () => {
-      if (mascotVideo && !isPaused && typeof mascotVideo.play === 'function') {
-        const p = mascotVideo.play();
-        if (p && typeof p.catch === 'function') p.catch(() => {});
-      }
-    };
-    ensureVideoPlay();
 
     // Collect designated jump landing cards in document order
     const refreshPlatforms = () => {
@@ -932,17 +919,17 @@
 
     const getPlatformScreenTarget = (el) => {
       const rect = el.getBoundingClientRect();
-      const stageW = stage.offsetWidth || 132;
-      const stageH = stage.offsetHeight || 224;
-      const safeMargin = stageW * 0.52;
-      // Place feet cleanly on top edge of the card (clamped safely inside viewport below header)
+      const stageW = stage.offsetWidth || 196;
+      const stageH = stage.offsetHeight || 348;
+      const safeMargin = stageW * 0.48;
+      // Place shoes cleanly on top edge of the card (clamped below fixed 64px header)
       let x = rect.left + rect.width * 0.5;
       if (el.dataset.jumpTarget === 'hero-pad') {
         x = window.innerWidth < 768 ? rect.left + rect.width * 0.5 : rect.left + rect.width * 0.52;
       }
       x = Math.max(safeMargin, Math.min(window.innerWidth - safeMargin, x));
-      let y = rect.top + 8;
-      y = Math.max(stageH + 78, Math.min(window.innerHeight - 22, y));
+      let y = rect.top + 10;
+      y = Math.max(Math.round(stageH * 0.78) + 64, Math.min(window.innerHeight - 16, y));
       return { x, y, el };
     };
 
@@ -1084,20 +1071,16 @@
       }
     });
 
-    // Main 60FPS Scroll-Jump Positioning & Cartoon Video Sync Loop
+    // Main 60FPS Scroll-Jump Positioning Loop (cartoon animation loops continuously inside mascotImg)
     function animateLoop() {
       if (!isPaused) {
-        const stageW = stage.offsetWidth || 132;
-        const stageH = stage.offsetHeight || 224;
+        const stageW = stage.offsetWidth || 196;
+        const stageH = stage.offsetHeight || 348;
         const tx = Math.round(pos.x - stageW / 2);
-        const ty = Math.max(72, Math.round(pos.y - stageH + pos.arcOffset - 4));
+        // Align shoe soles (~88.5% height of transparent frame) with target card top edge; keep hair clear of navbar
+        const ty = Math.max(22, Math.round(pos.y - stageH * 0.885 + pos.arcOffset));
         const tiltDeg = Math.round((pos.leanZ || 0) * 57.3 * 10) / 10;
         stage.style.transform = `translate3d(${tx}px, ${ty}px, 0) scale(${pos.scaleX}, ${pos.scaleY}) rotate(${tiltDeg}deg)`;
-
-        if (mascotVideo) {
-          mascotVideo.playbackRate = (currentState === 'STICK_SPIN' || currentState === 'CELEBRATE') ? 1.12 : 1.0;
-          if (mascotVideo.paused) ensureVideoPlay();
-        }
       }
       requestAnimationFrame(animateLoop);
     }
@@ -1114,10 +1097,6 @@
       setPaused: (val) => {
         isPaused = Boolean(val);
         stage.style.display = isPaused ? 'none' : 'block';
-        if (mascotVideo) {
-          if (isPaused && typeof mascotVideo.pause === 'function') mascotVideo.pause();
-          else ensureVideoPlay();
-        }
       },
       refreshPlatforms
     };

@@ -118,35 +118,31 @@ html {
   z-index: 1;
 }
 
-/* Persistent Cartoon Video Mascot Viewport Stage */
+/* Persistent Transparent Continuous Cartoon Mascot Viewport Stage */
 #yodha-mascot-stage {
   position: fixed;
   top: 0;
   left: 0;
-  width: 132px;
-  height: 224px;
+  width: 196px;
+  height: 348px;
   pointer-events: none;
   z-index: 39;
   transform-origin: center bottom;
   will-change: transform;
-  filter: drop-shadow(0 14px 22px rgba(234, 88, 12, 0.3));
+  filter: drop-shadow(0 14px 22px rgba(124, 45, 18, 0.28));
 }
 
-#yodha-mascot-stage video,
-#yodha-mascot-stage canvas {
+#yodha-mascot-stage img {
   width: 100% !important;
   height: 100% !important;
   display: block;
-  object-fit: cover;
-  border-radius: 1.3rem;
-  border: 2.5px solid #ea580c;
-  box-shadow: 0 14px 32px rgba(234, 88, 12, 0.28), 0 0 0 3px rgba(255, 255, 255, 0.9);
-  background: #0f172a;
+  object-fit: contain;
+  background: transparent !important;
 }
 
 #yodha-mascot-state-pill {
   position: absolute;
-  bottom: -8px;
+  bottom: 18px;
   left: 50%;
   transform: translateX(-50%);
   background: linear-gradient(135deg, #ea580c, #f97316);
@@ -164,10 +160,11 @@ html {
 
 @media (max-width: 768px) {
   #yodha-mascot-stage {
-    width: 92px;
-    height: 158px;
+    width: 128px;
+    height: 228px;
   }
   #yodha-mascot-state-pill {
+    bottom: 8px;
     font-size: 8px;
     padding: 1px 7px;
   }
