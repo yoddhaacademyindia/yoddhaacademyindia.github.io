@@ -1168,6 +1168,10 @@
               <span class="truncate">Notices</span>
               <span id="notices-unread-badge" class="hidden absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded-full text-[9px] font-black bg-red-600 text-white shadow-sm">0</span>
             </button>
+            <button id="nav-section-attendance" onclick="navigateToPage('attendance')" class="hidden py-2.5 px-2 rounded-xl sm:rounded-2xl text-[11px] sm:text-sm font-extrabold transition-all duration-300 flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 bg-slate-50 text-slate-800 hover:bg-gradient-to-r hover:from-emerald-600 hover:to-teal-600 hover:text-white border-2 border-emerald-200 hover:border-emerald-600 hover:shadow-lg transform active:scale-95 group">
+              <i data-lucide="clipboard-check" class="w-4 h-4 text-emerald-600 group-hover:text-white transition-colors"></i>
+              <span class="truncate">Attendance</span>
+            </button>
             <button id="nav-section-courses" onclick="navigateToPage('courses')" class="py-2.5 px-2 rounded-xl sm:rounded-2xl text-[11px] sm:text-sm font-extrabold transition-all duration-300 flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 bg-slate-50 text-slate-800 hover:bg-gradient-to-r hover:from-orange-500 hover:to-amber-500 hover:text-white border-2 border-orange-100 hover:border-orange-500 hover:shadow-lg transform active:scale-95 group">
               <i data-lucide="book-marked" class="w-4 h-4 text-orange-600 group-hover:text-white transition-colors"></i>
               <span class="truncate">Courses</span>
@@ -1885,6 +1889,81 @@
         <!-- Notices Feed (All for Admin, Targeted Only Read-Only for Trainer) -->
         <div id="notices-list-container" class="space-y-3">
           <!-- Populated via renderAdminNotices() -->
+        </div>
+      </div>
+
+      <!-- ================= PAGE 8: TRAINER DAILY ATTENDANCE (STRICTLY PRIVATE TO TRAINER) ================= -->
+      <div id="page-attendance" class="hidden space-y-5 animate-page-enter">
+        <div class="bg-white border-2 border-emerald-200 rounded-3xl p-5 shadow-md flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+          <div class="flex items-center gap-3">
+            <button onclick="navigateToPage('dashboard')" class="px-4 py-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200 rounded-2xl font-bold text-xs flex items-center gap-1.5 shadow-sm transition cursor-pointer">
+              <i data-lucide="arrow-left" class="w-4 h-4"></i>
+              <span>Back to Dashboard</span>
+            </button>
+            <div>
+              <h2 class="text-xl font-black text-slate-900 flex items-center gap-2">
+                <i data-lucide="clipboard-check" class="w-6 h-6 text-emerald-600"></i>
+                <span>Class Attendance Register</span>
+              </h2>
+              <p class="text-xs text-slate-500 font-medium">Private Trainer Attendance • Counts classes until Level-Up approval, then resets to 0</p>
+            </div>
+          </div>
+          <span id="att-total-students-pill" class="bg-emerald-50 text-emerald-900 border border-emerald-200 text-xs font-black px-3.5 py-1.5 rounded-full shadow-sm">
+            0 My Students
+          </span>
+        </div>
+
+        <!-- Date, Live Time & Save Controls -->
+        <div class="bg-white border-2 border-orange-100 rounded-3xl p-5 shadow-sm space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
+            <div>
+              <label for="att-input-date" class="block text-xs font-black uppercase text-slate-700 mb-1">Attendance Date *</label>
+              <input id="att-input-date" type="date" onchange="updateAttendanceHeaderMeta()" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-200 focus:border-emerald-600 focus:outline-none text-sm font-bold text-slate-900 bg-slate-50">
+            </div>
+            <div>
+              <label for="att-input-time" class="block text-xs font-black uppercase text-slate-700 mb-1">Class Time * <span id="att-live-clock-text" class="text-emerald-700 font-mono text-[11px] ml-1"></span></label>
+              <input id="att-input-time" type="time" onchange="updateAttendanceHeaderMeta()" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-200 focus:border-emerald-600 focus:outline-none text-sm font-bold text-slate-900 bg-slate-50">
+            </div>
+            <div>
+              <label for="att-search-student" class="block text-xs font-black uppercase text-slate-700 mb-1">Search Student</label>
+              <input id="att-search-student" type="text" oninput="renderTrainerAttendancePage()" placeholder="Name or Student ID..." class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-200 focus:border-emerald-600 focus:outline-none text-sm font-semibold text-slate-900 bg-white">
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="selectAllTrainerAttendance(true)" class="px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 text-emerald-900 text-xs font-black transition cursor-pointer">
+                Tick All Present
+              </button>
+              <button type="button" onclick="selectAllTrainerAttendance(false)" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-700 text-xs font-black transition cursor-pointer">
+                Clear Ticks
+              </button>
+              <span id="att-ticked-count-label" class="text-xs font-extrabold text-slate-600 ml-1">0 Present Selected</span>
+            </div>
+
+            <button type="button" id="btn-save-trainer-attendance" onclick="saveTrainerClassAttendance()" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-black text-xs sm:text-sm shadow-md flex items-center gap-2 transition active:scale-95 cursor-pointer">
+              <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+              <span>Save Attendance</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Trainer's Students Checklist with Current-Level Present Count -->
+        <div id="attendance-students-list" class="space-y-2.5">
+          <!-- Populated via renderTrainerAttendancePage() -->
+        </div>
+
+        <!-- Private Recent Attendance Log -->
+        <div class="bg-white border-2 border-slate-100 rounded-3xl p-5 shadow-sm space-y-3">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+            <h3 class="text-sm font-black text-slate-900 flex items-center gap-2">
+              <i data-lucide="history" class="w-4 h-4 text-emerald-600"></i>
+              <span>Recent Class Attendance History (Private to Your Panel)</span>
+            </h3>
+          </div>
+          <div id="attendance-history-list" class="space-y-2 text-xs text-slate-600">
+            <!-- Populated via renderTrainerAttendancePage() -->
+          </div>
         </div>
       </div>
 
@@ -8469,10 +8548,11 @@ function setupAllAcademySheets() {
         else btnCreateCourse.classList.remove('hidden');
       }
 
-      // Toggle View Data Sections for Trainer (hide Verify and Trainers, show 5 boxes including Profile)
+      // Toggle View Data Sections for Trainer (hide Verify and Trainers, show 7 Trainer boxes including Profile & Attendance)
       const btnVerify = document.getElementById('nav-section-verify');
       const btnTrainers = document.getElementById('nav-section-trainers');
       const btnProfile = document.getElementById('nav-section-profile');
+      const btnAttendance = document.getElementById('nav-section-attendance');
       const navGrid = document.getElementById('nav-sections-grid');
       const navBadge = document.getElementById('nav-sections-badge');
 
@@ -8480,14 +8560,16 @@ function setupAllAcademySheets() {
         if (btnVerify) btnVerify.classList.add('hidden');
         if (btnTrainers) btnTrainers.classList.add('hidden');
         if (btnProfile) btnProfile.classList.remove('hidden');
-        if (navGrid) navGrid.className = "grid grid-cols-3 sm:grid-cols-3 lg:grid-cols-6 gap-2 sm:gap-3";
-        if (navBadge) navBadge.innerText = "6 Dedicated Sections";
+        if (btnAttendance) btnAttendance.classList.remove('hidden');
+        if (navGrid) navGrid.className = "grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-7 gap-2 sm:gap-3";
+        if (navBadge) navBadge.innerText = "7 Dedicated Sections";
         const btnComp = document.getElementById('nav-section-competition');
         if (btnComp) btnComp.className = "py-2.5 px-2 rounded-xl sm:rounded-2xl text-[11px] sm:text-sm font-extrabold transition-all duration-300 flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 bg-slate-50 text-slate-800 hover:bg-gradient-to-r hover:from-orange-500 hover:to-amber-500 hover:text-white border-2 border-orange-100 hover:border-orange-500 hover:shadow-lg transform active:scale-95 group";
       } else {
         if (btnVerify) btnVerify.classList.remove('hidden');
         if (btnTrainers) btnTrainers.classList.remove('hidden');
         if (btnProfile) btnProfile.classList.add('hidden');
+        if (btnAttendance) btnAttendance.classList.add('hidden');
         if (navGrid) navGrid.className = "grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-7 gap-2 sm:gap-3";
         if (navBadge) navBadge.innerText = "7 Dedicated Pages";
       }
@@ -8692,9 +8774,14 @@ lucide.createIcons();
         alert("🔒 Access Restricted: This section is authorized for Master Admin only.");
         return;
       }
+      // Restrict Admin from opening Trainer-private Attendance section
+      if (!isTrainer && pageKey === 'attendance') {
+        alert("🔒 Access Restricted: Class Attendance register is strictly visible on Trainer Panel only.");
+        return;
+      }
 
       adminState.currentPage = pageKey;
-      const allPages = ['dashboard', 'students', 'verification', 'trainers', 'courses', 'growth', 'competition', 'notices'];
+      const allPages = ['dashboard', 'students', 'verification', 'trainers', 'courses', 'growth', 'competition', 'notices', 'attendance'];
       
       allPages.forEach(p => {
         const pageEl = document.getElementById(`page-${p}`);
@@ -8720,6 +8807,10 @@ lucide.createIcons();
         if (typeof markVisibleNoticesAsRead === 'function') markVisibleNoticesAsRead(true);
         if (typeof renderNoticeTrainerChecklist === 'function') renderNoticeTrainerChecklist();
         if (typeof renderAdminNotices === 'function') renderAdminNotices();
+      }
+      if (pageKey === 'attendance') {
+        if (typeof openTrainerAttendanceSetup === 'function') openTrainerAttendanceSetup();
+        if (typeof renderTrainerAttendancePage === 'function') renderTrainerAttendancePage();
       }
       if (pageKey === 'dashboard') updateTopMetrics();
       if (typeof updateNoticeUnreadBadge === 'function') updateNoticeUnreadBadge();
@@ -12001,6 +12092,9 @@ lucide.createIcons();
       s.examStatus = 'TRAINING';
       s.levelUpPending = false;
       s.pendingNextLevel = '';
+      if (typeof resetStudentAttendanceOnLevelUp === 'function') {
+        resetStudentAttendanceOnLevelUp(studentId, targetLvlNum, targetLevelName);
+      }
 
       saveAdminState();
       renderAdminStudents();
@@ -14552,6 +14646,9 @@ const iconBox = document.getElementById('exam-banner-icon-box');
         student.feeStatus = 'Paid';
         student.isVerified = true;
         student.verifiedAt = new Date().toISOString();
+        if (typeof resetStudentAttendanceOnLevelUp === 'function') {
+          resetStudentAttendanceOnLevelUp(student.studentId, nextLvlNum, nextLvlName);
+        }
 
         saveAdminState();
 
@@ -18812,6 +18909,380 @@ const iconBox = document.getElementById('exam-banner-icon-box');
       }
     }
 
+    // =========================================================================
+    // TRAINER-ONLY DAILY CLASS ATTENDANCE SYSTEM (PRIVATE + LEVEL-UP RESET TO 0)
+    // =========================================================================
+    let attClockInterval = null;
+
+    function getTrainerAttendanceStorageKey(trainerIdOverride) {
+      const user = (typeof adminState !== 'undefined' && adminState.currentUser) ? adminState.currentUser : {};
+      const tid = String(trainerIdOverride || user.trainerId || user.id || 'DEFAULT').trim().toUpperCase();
+      return `yoddha_trainer_attendance_v1_${tid}`;
+    }
+
+    function readTrainerAttendanceStore(trainerIdOverride) {
+      const key = getTrainerAttendanceStorageKey(trainerIdOverride);
+      try {
+        const parsed = JSON.parse(localStorage.getItem(key) || '{}');
+        return {
+          records: (parsed && typeof parsed.records === 'object' && parsed.records) ? parsed.records : {},
+          sessions: Array.isArray(parsed && parsed.sessions) ? parsed.sessions : []
+        };
+      } catch (e) {
+        return { records: {}, sessions: [] };
+      }
+    }
+
+    function writeTrainerAttendanceStore(storeObj, trainerIdOverride) {
+      const key = getTrainerAttendanceStorageKey(trainerIdOverride);
+      try {
+        localStorage.setItem(key, JSON.stringify({
+          records: (storeObj && storeObj.records) ? storeObj.records : {},
+          sessions: Array.isArray(storeObj && storeObj.sessions) ? storeObj.sessions.slice(0, 50) : []
+        }));
+      } catch (e) {}
+    }
+
+    function reconcileTrainerAttendanceWithLevels(trainerIdOverride) {
+      const user = (typeof adminState !== 'undefined' && adminState.currentUser) ? adminState.currentUser : {};
+      if (String(user.role || '').trim().toLowerCase() !== 'trainer' && !trainerIdOverride) return null;
+
+      const store = readTrainerAttendanceStore(trainerIdOverride);
+      let changed = false;
+      const students = Array.isArray(adminState.students) ? adminState.students : [];
+      const targetUser = trainerIdOverride ? { role: 'Trainer', trainerId: trainerIdOverride, id: trainerIdOverride } : user;
+
+      students.forEach(s => {
+        if (!isStudentAssignedToTrainer(s, targetUser)) return;
+        const sid = String(s.studentId || s.id || '').trim().toUpperCase();
+        if (!sid) return;
+        const curLvlNum = (typeof getStudentLevelNum === 'function')
+          ? getStudentLevelNum(s.requestedLevel || s.level || 'Level 1')
+          : 1;
+        const curLvlName = (typeof getLevelNameByNum === 'function')
+          ? getLevelNameByNum(curLvlNum)
+          : String(s.requestedLevel || s.level || 'Level 1');
+        const existing = store.records[sid];
+
+        if (!existing) {
+          store.records[sid] = {
+            count: 0,
+            levelNum: curLvlNum,
+            levelName: curLvlName,
+            sessionKeys: []
+          };
+          changed = true;
+        } else if (Number(existing.levelNum) !== Number(curLvlNum) && s.levelUpPending !== true) {
+          // Level-Up has been approved & active level advanced -> Reset attendance counter strictly to 0!
+          store.records[sid] = {
+            count: 0,
+            levelNum: curLvlNum,
+            levelName: curLvlName,
+            sessionKeys: []
+          };
+          changed = true;
+        }
+      });
+
+      if (changed) writeTrainerAttendanceStore(store, trainerIdOverride);
+      return store;
+    }
+
+    function resetStudentAttendanceOnLevelUp(studentId, newLevelNum, newLevelName) {
+      const sid = String(studentId || '').trim().toUpperCase();
+      if (!sid) return;
+      const lvlNum = Number(newLevelNum) || 1;
+      const lvlName = String(newLevelName || (`Level ${lvlNum}`)).trim();
+
+      // Clear local cache across any trainer attendance store on this device (silently without showing UI to Admin)
+      try {
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (k && k.startsWith('yoddha_trainer_attendance_v1_')) {
+            const parsed = JSON.parse(localStorage.getItem(k) || '{}');
+            if (parsed && parsed.records && parsed.records[sid]) {
+              parsed.records[sid] = {
+                count: 0,
+                levelNum: lvlNum,
+                levelName: lvlName,
+                sessionKeys: []
+              };
+              localStorage.setItem(k, JSON.stringify(parsed));
+            }
+          }
+        }
+      } catch (e) {}
+    }
+
+    function mergeCloudTrainerAttendanceForTrainer(cloudRows) {
+      const user = (typeof adminState !== 'undefined' && adminState.currentUser) ? adminState.currentUser : {};
+      if (String(user.role || '').trim().toLowerCase() !== 'trainer') return;
+      if (!Array.isArray(cloudRows) || cloudRows.length === 0) return;
+
+      const myTrnId = String(user.trainerId || user.id || '').trim().toUpperCase();
+      if (!myTrnId) return;
+
+      const store = reconcileTrainerAttendanceWithLevels() || readTrainerAttendanceStore();
+      let changed = false;
+
+      cloudRows.forEach(row => {
+        if (!row || String(row.trainerId || '').trim().toUpperCase() !== myTrnId) return;
+        const sid = String(row.studentId || '').trim().toUpperCase();
+        if (!sid) return;
+
+        const stu = (adminState.students || []).find(s => String(s.studentId || s.id || '').trim().toUpperCase() === sid);
+        const curLvlNum = stu && typeof getStudentLevelNum === 'function'
+          ? getStudentLevelNum(stu.requestedLevel || stu.level || 'Level 1')
+          : Number(row.levelNum) || 1;
+
+        // Ignore stale cloud attendance from a previous level if student has moved to a new approved level
+        if (Number(row.levelNum) !== Number(curLvlNum)) return;
+
+        const localRec = store.records[sid];
+        const rowKeys = Array.isArray(row.sessionKeys) ? row.sessionKeys : [];
+        const mergedKeys = Array.from(new Set([...(localRec && Array.isArray(localRec.sessionKeys) ? localRec.sessionKeys : []), ...rowKeys]));
+        const nextCount = Math.max(Number(row.count) || 0, Number(localRec && localRec.count) || 0, mergedKeys.length);
+
+        if (!localRec || localRec.count !== nextCount || mergedKeys.length !== (localRec.sessionKeys || []).length) {
+          store.records[sid] = {
+            count: nextCount,
+            levelNum: curLvlNum,
+            levelName: stu ? (stu.requestedLevel || stu.level || `Level ${curLvlNum}`) : `Level ${curLvlNum}`,
+            sessionKeys: mergedKeys
+          };
+          changed = true;
+        }
+      });
+
+      if (changed) writeTrainerAttendanceStore(store);
+    }
+
+    function openTrainerAttendanceSetup() {
+      const now = new Date();
+      const dateEl = document.getElementById('att-input-date');
+      const timeEl = document.getElementById('att-input-time');
+      const yyyy = now.getFullYear();
+      const mm = String(now.getMonth() + 1).padStart(2, '0');
+      const dd = String(now.getDate()).padStart(2, '0');
+      const hh = String(now.getHours()).padStart(2, '0');
+      const min = String(now.getMinutes()).padStart(2, '0');
+
+      if (dateEl && !dateEl.value) dateEl.value = `${yyyy}-${mm}-${dd}`;
+      if (timeEl && !timeEl.value) timeEl.value = `${hh}:${min}`;
+      updateAttendanceHeaderMeta();
+
+      if (attClockInterval) clearInterval(attClockInterval);
+      attClockInterval = setInterval(() => {
+        if (adminState.currentPage !== 'attendance') {
+          clearInterval(attClockInterval);
+          attClockInterval = null;
+          return;
+        }
+        updateAttendanceHeaderMeta();
+      }, 15000);
+    }
+
+    function updateAttendanceHeaderMeta() {
+      const clockEl = document.getElementById('att-live-clock-text');
+      if (clockEl) {
+        const now = new Date();
+        clockEl.textContent = `(Live: ${now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })})`;
+      }
+      updateAttendanceTickedLabel();
+    }
+
+    function updateAttendanceTickedLabel() {
+      const lbl = document.getElementById('att-ticked-count-label');
+      if (!lbl || typeof document.querySelectorAll !== 'function') return;
+      const checkedCount = document.querySelectorAll('.att-stu-checkbox:checked').length;
+      lbl.textContent = `${checkedCount} Present Selected`;
+    }
+
+    function selectAllTrainerAttendance(checkedState) {
+      if (typeof document.querySelectorAll !== 'function') return;
+      const boxes = document.querySelectorAll('.att-stu-checkbox');
+      boxes.forEach(cb => { cb.checked = Boolean(checkedState); });
+      updateAttendanceTickedLabel();
+    }
+
+    function getAttendanceStudentsForCurrentTrainer() {
+      const user = adminState.currentUser || {};
+      if (String(user.role || '').trim().toLowerCase() !== 'trainer') return [];
+      const query = String(document.getElementById('att-search-student')?.value || '').trim().toLowerCase();
+
+      return (adminState.students || []).filter(s => {
+        const stStatus = String(s.status || '').toUpperCase();
+        if (stStatus.includes('DELETE') || stStatus.includes('REMOVED')) return false;
+        if (!isStudentAssignedToTrainer(s, user)) return false;
+        if (!query) return true;
+        const name = String(s.studentName || s.name || '').toLowerCase();
+        const sid = String(s.studentId || s.id || '').toLowerCase();
+        return name.includes(query) || sid.includes(query);
+      });
+    }
+
+    function renderTrainerAttendancePage() {
+      const user = adminState.currentUser || {};
+      if (String(user.role || '').trim().toLowerCase() !== 'trainer') return;
+
+      const listEl = document.getElementById('attendance-students-list');
+      const histEl = document.getElementById('attendance-history-list');
+      const pillEl = document.getElementById('att-total-students-pill');
+      if (!listEl) return;
+
+      const store = reconcileTrainerAttendanceWithLevels() || readTrainerAttendanceStore();
+      const myStudents = getAttendanceStudentsForCurrentTrainer();
+
+      if (pillEl) {
+        pillEl.textContent = `${myStudents.length} My ${myStudents.length === 1 ? 'Student' : 'Students'}`;
+      }
+
+      if (myStudents.length === 0) {
+        listEl.innerHTML = `
+          <div class="bg-white border-2 border-dashed border-emerald-200 rounded-3xl p-10 text-center space-y-2">
+            <i data-lucide="users" class="w-10 h-10 text-emerald-300 mx-auto"></i>
+            <h3 class="text-base font-black text-slate-700">No Students Found Under Your Branch</h3>
+            <p class="text-xs text-slate-500">Registered students assigned to your Trainer ID will appear here for daily attendance.</p>
+          </div>
+        `;
+      } else {
+        listEl.innerHTML = myStudents.map((s, idx) => {
+          const sid = String(s.studentId || s.id || '').trim().toUpperCase();
+          const safeSid = escapeNoticeHtml ? escapeNoticeHtml(sid) : sid;
+          const sName = escapeNoticeHtml ? escapeNoticeHtml(s.studentName || s.name || sid) : (s.studentName || sid);
+          const curLvl = escapeNoticeHtml ? escapeNoticeHtml(s.requestedLevel || s.level || 'Level 1') : (s.requestedLevel || 'Level 1');
+          const rec = store.records[sid] || { count: 0 };
+          const presentCount = Number(rec.count) || 0;
+          const isPending = (s.status === 'Pending Approval' || s.status === 'Pending');
+          const isLvlPending = (s.levelUpPending === true);
+
+          return `
+            <label class="flex flex-wrap sm:flex-nowrap items-center justify-between gap-3 bg-white hover:bg-emerald-50/40 border-2 border-orange-100 hover:border-emerald-300 rounded-2xl p-3.5 sm:p-4 shadow-2xs transition cursor-pointer select-none">
+              <div class="flex items-center gap-3 min-w-0 flex-1">
+                <input type="checkbox" class="att-stu-checkbox w-5 h-5 rounded accent-emerald-600 flex-shrink-0 cursor-pointer" value="${safeSid}" onchange="updateAttendanceTickedLabel()">
+                <div class="w-9 h-9 rounded-xl bg-red-50 text-[#89110f] border border-red-200 flex items-center justify-center font-black text-xs flex-shrink-0">
+                  ${idx + 1}
+                </div>
+                <div class="min-w-0 flex-1">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="text-sm font-black text-slate-900 truncate">${sName}</span>
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-orange-50 text-orange-800 border border-orange-200">${curLvl}</span>
+                    ${isLvlPending ? '<span class="px-2 py-0.5 rounded-full text-[9px] font-black bg-amber-100 text-amber-800 border border-amber-300">Level-Up Pending</span>' : ''}
+                    ${isPending ? '<span class="px-2 py-0.5 rounded-full text-[9px] font-bold bg-slate-100 text-slate-600 border border-slate-200">Pending</span>' : ''}
+                  </div>
+                  <div class="text-[11px] font-mono font-bold text-slate-500 mt-0.5">${safeSid}</div>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-2 flex-shrink-0 ml-auto">
+                <div class="px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-center">
+                  <span class="block text-[9px] font-extrabold uppercase text-emerald-700 leading-none">Present Count</span>
+                  <strong class="text-base font-black text-emerald-900" data-att-count-for="${safeSid}">${presentCount}</strong>
+                </div>
+              </div>
+            </label>
+          `;
+        }).join('');
+      }
+
+      if (histEl) {
+        const sessions = Array.isArray(store.sessions) ? store.sessions : [];
+        if (sessions.length === 0) {
+          histEl.innerHTML = '<p class="text-slate-400 font-semibold py-2">No attendance sessions recorded yet for this device/branch.</p>';
+        } else {
+          histEl.innerHTML = sessions.slice(0, 12).map(sess => `
+            <div class="flex items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
+              <div class="font-bold text-slate-800">${escapeNoticeHtml(sess.date || '')} <span class="text-slate-400 font-mono">• ${escapeNoticeHtml(sess.time || '')}</span></div>
+              <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 font-black">${Number(sess.presentCount) || 0} / ${Number(sess.totalCount) || 0} Present</span>
+            </div>
+          `).join('');
+        }
+      }
+
+      updateAttendanceTickedLabel();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    async function saveTrainerClassAttendance() {
+      const user = adminState.currentUser || {};
+      if (String(user.role || '').trim().toLowerCase() !== 'trainer') {
+        alert('Access Restricted: Only Trainers can take daily class attendance.');
+        return;
+      }
+
+      const myTrnId = String(user.trainerId || user.id || '').trim().toUpperCase();
+      const dateEl = document.getElementById('att-input-date');
+      const timeEl = document.getElementById('att-input-time');
+      const dateVal = String(dateEl?.value || new Date().toISOString().slice(0, 10)).trim();
+      const timeVal = String(timeEl?.value || new Date().toTimeString().slice(0, 5)).trim();
+
+      const checkboxes = typeof document.querySelectorAll === 'function'
+        ? Array.from(document.querySelectorAll('.att-stu-checkbox'))
+        : [];
+      const selectedIds = checkboxes.filter(cb => cb.checked).map(cb => String(cb.value || '').trim().toUpperCase()).filter(Boolean);
+
+      if (selectedIds.length === 0) {
+        alert('Please tick at least one Present student before saving attendance.');
+        return;
+      }
+
+      const store = reconcileTrainerAttendanceWithLevels() || readTrainerAttendanceStore();
+      const sessionKey = `${dateVal}|${timeVal}`;
+      const myStudents = getAttendanceStudentsForCurrentTrainer();
+      const cloudUpdates = [];
+
+      selectedIds.forEach(sid => {
+        const stu = myStudents.find(s => String(s.studentId || s.id || '').trim().toUpperCase() === sid);
+        const curLvlNum = stu && typeof getStudentLevelNum === 'function'
+          ? getStudentLevelNum(stu.requestedLevel || stu.level || 'Level 1')
+          : 1;
+        const curLvlName = stu ? (stu.requestedLevel || stu.level || `Level ${curLvlNum}`) : `Level ${curLvlNum}`;
+
+        if (!store.records[sid] || Number(store.records[sid].levelNum) !== Number(curLvlNum)) {
+          store.records[sid] = { count: 0, levelNum: curLvlNum, levelName: curLvlName, sessionKeys: [] };
+        }
+        const rec = store.records[sid];
+        if (!Array.isArray(rec.sessionKeys)) rec.sessionKeys = [];
+        if (!rec.sessionKeys.includes(sessionKey)) {
+          rec.sessionKeys.push(sessionKey);
+          rec.count = Number(rec.count || 0) + 1;
+        }
+        cloudUpdates.push({
+          studentId: sid,
+          levelNum: rec.levelNum,
+          count: rec.count,
+          sessionKeys: rec.sessionKeys.slice(-90),
+          lastDate: dateVal,
+          lastTime: timeVal
+        });
+      });
+
+      store.sessions.unshift({
+        date: dateVal,
+        time: timeVal,
+        presentCount: selectedIds.length,
+        totalCount: myStudents.length,
+        presentIds: selectedIds,
+        savedAt: new Date().toISOString()
+      });
+      store.sessions = store.sessions.slice(0, 50);
+      writeTrainerAttendanceStore(store);
+
+      renderTrainerAttendancePage();
+      showCloudSyncToast('saving', `Saving Attendance (${selectedIds.length} Present) for ${dateVal} ${timeVal}...`);
+
+      await syncToCloudServer({
+        type: 'ATTENDANCE_SAVE_BATCH',
+        action: 'saveAttendanceBatch',
+        trainerId: myTrnId,
+        date: dateVal,
+        time: timeVal,
+        updates: cloudUpdates
+      }, false);
+
+      showCloudSyncToast('saved', `Attendance saved cleanly (${selectedIds.length} Present on ${dateVal} at ${timeVal}).`);
+    }
+
     function handleAdminCreateCourse(e) {
       e.preventDefault();
       try {
@@ -19712,6 +20183,12 @@ const iconBox = document.getElementById('exam-banner-icon-box');
             } else if (localChoice !== null) {
               adminState.examSessionActive = (localChoice === 'true');
             }
+            if (Array.isArray(data.trainerAttendance) && typeof mergeCloudTrainerAttendanceForTrainer === 'function') {
+              mergeCloudTrainerAttendanceForTrainer(data.trainerAttendance);
+            }
+            if (typeof reconcileTrainerAttendanceWithLevels === 'function') {
+              reconcileTrainerAttendanceWithLevels();
+            }
           }
 
           // Always purge SYSTEM-EXAM-SWITCH from courses so it never appears in the courses UI
@@ -19734,6 +20211,9 @@ const iconBox = document.getElementById('exam-banner-icon-box');
           renderAdminCourses();
           renderAdminNotices();
           updateNoticeUnreadBadge();
+          if (adminState.currentPage === 'attendance' && typeof renderTrainerAttendancePage === 'function') {
+            renderTrainerAttendancePage();
+          }
           renderAdminCompetitions();
           renderVerificationQueue();
           if (typeof updatePortalNotifUI === 'function') updatePortalNotifUI();

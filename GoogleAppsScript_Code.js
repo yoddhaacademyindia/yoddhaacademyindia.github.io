@@ -207,6 +207,7 @@ function doGet(e) {
       students: [],
       courses: [],
       notices: [],
+      trainerAttendance: [],
       competitions: [],
       studentCompetitions: {},
       feeStructure: {},
@@ -548,6 +549,32 @@ function doGet(e) {
       }
     }
 
+    var attSheetRead = ss.getSheetByName("TrainerAttendance");
+    if (attSheetRead) {
+      var attRows = attSheetRead.getDataRange().getValues();
+      allData.trainerAttendance = [];
+      for (var ai = 1; ai < attRows.length; ai++) {
+        var ar = attRows[ai];
+        if (ar[1] && ar[3]) {
+          var parsedKeys = [];
+          try {
+            var tmpKeys = JSON.parse(String(ar[6] || "[]"));
+            if (Array.isArray(tmpKeys)) parsedKeys = tmpKeys;
+          } catch (kErr) {}
+          allData.trainerAttendance.push({
+            key: String(ar[1]).trim().toUpperCase(),
+            trainerId: String(ar[2] || "").trim().toUpperCase(),
+            studentId: String(ar[3] || "").trim().toUpperCase(),
+            levelNum: Number(ar[4]) || 1,
+            count: Number(ar[5]) || 0,
+            sessionKeys: parsedKeys,
+            lastDate: String(ar[7] || "").trim(),
+            lastTime: String(ar[8] || "").trim()
+          });
+        }
+      }
+    }
+
     return ContentService.createTextOutput(JSON.stringify(allData))
       .setMimeType(ContentService.MimeType.JSON);
   }
@@ -877,6 +904,25 @@ function doPost(e) {
       // Log Level-Up Application to dedicated 'LevelUpApplications' sheet
       if (data.action === "submitLevelUp" || data.action === "approveLevelUp") {
         try {
+          if (data.action === "approveLevelUp") {
+            var attResetSheet = ss.getSheetByName("TrainerAttendance");
+            if (attResetSheet) {
+              var newLvlParsed = 1;
+              var lvlMatch = String(data.requestedLevel || data.nextLvlName || "").match(/(\d+)/);
+              if (lvlMatch) {
+                newLvlParsed = String(data.requestedLevel || "").toLowerCase().indexOf("senior") !== -1
+                  ? (6 + Number(lvlMatch[1]))
+                  : Number(lvlMatch[1]);
+              }
+              var attResetRows = attResetSheet.getDataRange().getValues();
+              var normResetSid = String(studentId || "").trim().toUpperCase();
+              for (var ari = 1; ari < attResetRows.length; ari++) {
+                if (String(attResetRows[ari][3] || "").trim().toUpperCase() === normResetSid) {
+                  attResetSheet.getRange(ari + 1, 5, 1, 3).setValues([[newLvlParsed, 0, "[]"]]);
+                }
+              }
+            }
+          }
           var lvlAppSheet = getOrCreateSheet(ss, "LevelUpApplications", [
             "Timestamp", "Student ID", "Student Name", "Promoted From Level", "Promoted To Level",
             "Fee Amount (₹)", "UPI UTR Number", "Application Status", "Approval Date"
@@ -1059,6 +1105,44 @@ function doPost(e) {
         status: "success",
         message: nUpdated ? "Notice updated in-place" : "Notice published",
         noticeId: noticeId
+      })).setMimeType(ContentService.MimeType.JSON);
+    }
+
+    // -----------------------------------------------------------------------
+    // 4D. TRAINER DAILY CLASS ATTENDANCE (PRIVATE TO TRAINER PANEL)
+    // -----------------------------------------------------------------------
+    if (type === "ATTENDANCE_SAVE_BATCH") {
+      var attSheet = getOrCreateSheet(ss, "TrainerAttendance", [
+        "Timestamp", "Record Key", "Trainer ID", "Student ID", "Level Num", "Present Count", "Session Keys JSON", "Last Date", "Last Time"
+      ]);
+      var attTrnId = String(data.trainerId || "").trim().toUpperCase();
+      var updatesList = Array.isArray(data.updates) ? data.updates : [];
+      var savedCount = 0;
+      for (var ui = 0; ui < updatesList.length; ui++) {
+        var upd = updatesList[ui];
+        var attStuId = String(upd.studentId || "").trim().toUpperCase();
+        if (!attTrnId || !attStuId) continue;
+        var compKey = attTrnId + "__" + attStuId;
+        var sKeysJson = JSON.stringify(Array.isArray(upd.sessionKeys) ? upd.sessionKeys.slice(-90) : []);
+        var attRowData = [
+          new Date(),
+          compKey,
+          attTrnId,
+          attStuId,
+          Number(upd.levelNum) || 1,
+          Number(upd.count) || 0,
+          sKeysJson,
+          String(data.date || upd.lastDate || "").trim(),
+          String(data.time || upd.lastTime || "").trim()
+        ];
+        var attUpd = updateRowIfExistsOrMerge(attSheet, 2, compKey, attRowData);
+        if (!attUpd) attSheet.appendRow(attRowData);
+        savedCount++;
+      }
+      return ContentService.createTextOutput(JSON.stringify({
+        status: "success",
+        message: "Trainer attendance synced cleanly",
+        savedCount: savedCount
       })).setMimeType(ContentService.MimeType.JSON);
     }
 
@@ -1795,5 +1879,10 @@ function setupAllAcademySheets() {
     "Timestamp", "Notice ID", "Notice Title", "Notice Message", "Assigned Trainers", "Created At", "Updated At"
   ]);
 
-  return { status: "success", message: "All 11 Academy Master Sheets initialized successfully with orange headers!" };
+  // 12. TrainerAttendance (Private Trainer Class Attendance Tracker)
+  getOrCreateSheet(ss, "TrainerAttendance", [
+    "Timestamp", "Record Key", "Trainer ID", "Student ID", "Level Num", "Present Count", "Session Keys JSON", "Last Date", "Last Time"
+  ]);
+
+  return { status: "success", message: "All 12 Academy Master Sheets initialized successfully with orange headers!" };
 }
