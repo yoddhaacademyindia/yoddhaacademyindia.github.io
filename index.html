@@ -249,6 +249,10 @@
       color: #ffe4e6 !important;
     }
 
+    :is(#admin-portal-screen, #modal-form-student, #modal-form-trainer, #modal-edit-trainer) :is(.hover\:text-white:hover, .group:hover .group-hover\:text-white) {
+      color: #ffffff !important;
+    }
+
     :is(#admin-login-screen, #admin-portal-screen) input:focus,
     :is(#admin-login-screen, #admin-portal-screen) select:focus,
     :is(#admin-login-screen, #admin-portal-screen) textarea:focus,
@@ -15678,11 +15682,11 @@ const iconBox = document.getElementById('exam-banner-icon-box');
             const cropH = maxY > minY ? Math.min(h - cropY, (maxY - minY + 1) + pad * 2) : h;
 
             // Always export as transparent PNG (image/png), stepping dimensions down cleanly if needed for Google Sheet cell limits
-            let targetW = Math.min(maxWidth, cropW);
+            let targetW = Math.max(80, Math.min(maxWidth, cropW));
             let dataUrl = '';
-            while (targetW >= 140) {
+            while (true) {
               const scale = targetW / cropW;
-              const targetH = Math.max(36, Math.round(cropH * scale));
+              const targetH = Math.max(32, Math.round(cropH * scale));
               const outCanvas = document.createElement('canvas');
               outCanvas.width = targetW;
               outCanvas.height = targetH;
@@ -15690,7 +15694,7 @@ const iconBox = document.getElementById('exam-banner-icon-box');
               outCtx.clearRect(0, 0, targetW, targetH);
               outCtx.drawImage(workCanvas, cropX, cropY, cropW, cropH, 0, 0, targetW, targetH);
               dataUrl = outCanvas.toDataURL('image/png');
-              if (dataUrl.length <= 42000) break;
+              if (dataUrl.length <= 42000 || targetW <= 90) break;
               targetW = Math.round(targetW * 0.8);
             }
             resolve(dataUrl);
