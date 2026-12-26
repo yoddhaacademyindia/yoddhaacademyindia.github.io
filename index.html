@@ -204,53 +204,40 @@
       border-bottom: 1px solid rgba(255, 255, 255, 0.16);
     }
 
-    /* Map Portal & Login Dashboard Orange/Amber/Kesari Tokens -> Logo Maroon Crimson (#89110f) + Crisp Rose-White */
-    :is(#portal-top-status-bar, #admin-login-screen, #admin-portal-screen, #modal-form-student, #modal-form-trainer, #modal-edit-trainer, #modal-form-course, #modal-edit-course, #modal-create-competition, #modal-edit-competition, #modal-tournament-entry, #modal-fee-structure, #modal-student-record, #modal-trainer-profile) :not(#trainer-affiliation-cert-paper):not(#trainer-affiliation-cert-paper *) {
-      --tw-ring-color: rgba(137, 17, 15, 0.35);
-    }
-
-    :is(#admin-login-screen, #admin-portal-screen, #modal-form-student, #modal-form-trainer, #modal-edit-trainer, #modal-form-course, #modal-edit-course, #modal-create-competition, #modal-edit-competition, #modal-tournament-entry, #modal-fee-structure, #modal-student-record, #modal-trainer-profile) .bg-orange-50,
-    :is(#admin-login-screen, #admin-portal-screen, #modal-form-student, #modal-form-trainer, #modal-edit-trainer, #modal-form-course, #modal-edit-course, #modal-create-competition, #modal-edit-competition, #modal-tournament-entry, #modal-fee-structure, #modal-student-record, #modal-trainer-profile) .bg-amber-50,
-    :is(#admin-login-screen, #admin-portal-screen, #modal-form-student, #modal-form-trainer, #modal-edit-trainer, #modal-form-course, #modal-edit-course, #modal-create-competition, #modal-edit-competition, #modal-tournament-entry, #modal-fee-structure, #modal-student-record, #modal-trainer-profile) [class*="bg-orange-50/"],
-    :is(#admin-login-screen, #admin-portal-screen, #modal-form-student, #modal-form-trainer, #modal-edit-trainer, #modal-form-course, #modal-edit-course, #modal-create-competition, #modal-edit-competition, #modal-tournament-entry, #modal-fee-structure, #modal-student-record, #modal-trainer-profile) [class*="bg-amber-50/"] {
+    /* Map Portal & Login Dashboard Orange/Amber/Kesari Classes -> Logo Maroon Crimson (#89110f) + Crisp Rose-White (Exact class selectors, never colliding with hover: variants) */
+    :is(#admin-login-screen, #admin-portal-screen, #modal-form-student, #modal-form-trainer, #modal-edit-trainer, #modal-form-course, #modal-edit-course, #modal-create-competition, #modal-edit-competition, #modal-tournament-entry, #modal-fee-structure, #modal-student-record, #modal-trainer-profile) :is(.bg-orange-50, .bg-amber-50, .bg-orange-50\/40, .bg-orange-50\/50, .bg-orange-50\/70, .bg-orange-50\/90, .bg-amber-50\/40, .bg-amber-50\/60, .bg-amber-50\/70, .bg-amber-50\/90):not(#trainer-affiliation-cert-paper):not(#trainer-affiliation-cert-paper *) {
       background-color: #fff5f5 !important;
     }
 
-    :is(#admin-login-screen, #admin-portal-screen, #modal-form-student, #modal-form-trainer, #modal-edit-trainer, #modal-form-course, #modal-edit-course, #modal-create-competition, #modal-edit-competition, #modal-tournament-entry, #modal-fee-structure, #modal-student-record, #modal-trainer-profile) .bg-orange-100,
-    :is(#admin-login-screen, #admin-portal-screen, #modal-form-student, #modal-form-trainer, #modal-edit-trainer, #modal-form-course, #modal-edit-course, #modal-create-competition, #modal-edit-competition, #modal-tournament-entry, #modal-fee-structure, #modal-student-record, #modal-trainer-profile) .bg-amber-100,
-    :is(#admin-login-screen, #admin-portal-screen, #modal-form-student, #modal-form-trainer, #modal-edit-trainer, #modal-form-course, #modal-edit-course, #modal-create-competition, #modal-edit-competition, #modal-tournament-entry, #modal-fee-structure, #modal-student-record, #modal-trainer-profile) [class*="bg-orange-100/"],
-    :is(#admin-login-screen, #admin-portal-screen, #modal-form-student, #modal-form-trainer, #modal-edit-trainer, #modal-form-course, #modal-edit-course, #modal-create-competition, #modal-edit-competition, #modal-tournament-entry, #modal-fee-structure, #modal-student-record, #modal-trainer-profile) [class*="bg-amber-100/"] {
+    :is(#admin-login-screen, #admin-portal-screen, #modal-form-student, #modal-form-trainer, #modal-edit-trainer, #modal-form-course, #modal-edit-course, #modal-create-competition, #modal-edit-competition, #modal-tournament-entry, #modal-fee-structure, #modal-student-record, #modal-trainer-profile) :is(.bg-orange-100, .bg-amber-100, .bg-orange-100\/80, .bg-amber-100\/40):not(#trainer-affiliation-cert-paper):not(#trainer-affiliation-cert-paper *) {
       background-color: #fee2e2 !important;
     }
 
-    :is(#admin-login-screen, #admin-portal-screen, #modal-form-student, #modal-form-trainer, #modal-edit-trainer, #modal-form-course, #modal-edit-course, #modal-create-competition, #modal-edit-competition, #modal-tournament-entry, #modal-fee-structure, #modal-student-record, #modal-trainer-profile) :is(.bg-orange-500, .bg-orange-600, .bg-orange-700, .bg-amber-500, .bg-amber-600, .bg-amber-700, .bg-kesari-500, .bg-kesari-600):not(#trainer-affiliation-cert-paper):not(#trainer-affiliation-cert-paper *) {
+    :is(#admin-login-screen, #admin-portal-screen, #modal-form-student, #modal-form-trainer, #modal-edit-trainer, #modal-form-course, #modal-edit-course, #modal-create-competition, #modal-edit-competition, #modal-tournament-entry, #modal-fee-structure, #modal-student-record, #modal-trainer-profile) :is(.bg-orange-500, .bg-orange-600, .bg-orange-700, .bg-amber-500, .bg-amber-600, .bg-amber-700, .bg-kesari-500, .bg-kesari-600, .hover\:bg-orange-500:hover, .hover\:bg-orange-600:hover, .hover\:bg-amber-600:hover, .group:hover .group-hover\:bg-orange-500):not(#trainer-affiliation-cert-paper):not(#trainer-affiliation-cert-paper *) {
       background-color: #89110f !important;
     }
 
-    :is(#admin-login-screen, #admin-portal-screen, #modal-form-student, #modal-form-trainer, #modal-edit-trainer, #modal-form-course, #modal-edit-course, #modal-create-competition, #modal-edit-competition, #modal-tournament-entry, #modal-fee-structure, #modal-student-record, #modal-trainer-profile) :is([class*="from-orange-500"], [class*="from-orange-600"], [class*="from-amber-500"], [class*="from-amber-600"], [class*="from-kesari-"]):not(#trainer-affiliation-cert-paper):not(#trainer-affiliation-cert-paper *) {
-      --tw-gradient-from: #89110f var(--tw-gradient-from-position) !important;
-      --tw-gradient-via: #a31614 var(--tw-gradient-via-position) !important;
-      --tw-gradient-to: #7f1d1d var(--tw-gradient-to-position) !important;
+    :is(#admin-login-screen, #admin-portal-screen, #modal-form-student, #modal-form-trainer, #modal-edit-trainer, #modal-form-course, #modal-edit-course, #modal-create-competition, #modal-edit-competition, #modal-tournament-entry, #modal-fee-structure, #modal-student-record, #modal-trainer-profile) :is(.from-orange-500, .from-orange-600, .from-amber-500, .from-amber-600, .hover\:from-orange-500:hover, .hover\:from-orange-600:hover, .hover\:from-amber-500:hover, .hover\:from-amber-600:hover, .group:hover .group-hover\:from-orange-500, .group:hover .group-hover\:from-orange-600, .group:hover .group-hover\:from-amber-500, .group:hover .group-hover\:from-amber-600):not(#trainer-affiliation-cert-paper):not(#trainer-affiliation-cert-paper *) {
       background-image: linear-gradient(135deg, #89110f 0%, #a31614 52%, #7f1d1d 100%) !important;
     }
 
-    :is(#admin-login-screen, #admin-portal-screen, #modal-form-student, #modal-form-trainer, #modal-edit-trainer, #modal-form-course, #modal-edit-course, #modal-create-competition, #modal-edit-competition, #modal-tournament-entry, #modal-fee-structure, #modal-student-record, #modal-trainer-profile) :is([class*="from-orange-50"], [class*="from-amber-50"], [class*="from-orange-100"], [class*="from-amber-100"]):not([class*="from-orange-500"]):not([class*="from-amber-500"]):not(#trainer-affiliation-cert-paper):not(#trainer-affiliation-cert-paper *) {
+    :is(#admin-login-screen, #admin-portal-screen, #modal-form-student, #modal-form-trainer, #modal-edit-trainer, #modal-form-course, #modal-edit-course, #modal-create-competition, #modal-edit-competition, #modal-tournament-entry, #modal-fee-structure, #modal-student-record, #modal-trainer-profile) :is(.from-orange-50, .from-amber-50, .from-amber-50\/60, .from-orange-100, .from-amber-100):not(#trainer-affiliation-cert-paper):not(#trainer-affiliation-cert-paper *) {
       background-image: linear-gradient(135deg, #fff5f5 0%, #ffffff 60%, #fef2f2 100%) !important;
     }
 
-    :is(#admin-login-screen, #admin-portal-screen, #modal-form-student, #modal-form-trainer, #modal-edit-trainer, #modal-form-course, #modal-edit-course, #modal-create-competition, #modal-edit-competition, #modal-tournament-entry, #modal-fee-structure, #modal-student-record, #modal-trainer-profile) :is([class*="border-orange-100"], [class*="border-orange-200"], [class*="border-amber-100"], [class*="border-amber-200"]):not(#trainer-affiliation-cert-paper):not(#trainer-affiliation-cert-paper *) {
+    :is(#admin-login-screen, #admin-portal-screen, #modal-form-student, #modal-form-trainer, #modal-edit-trainer, #modal-form-course, #modal-edit-course, #modal-create-competition, #modal-edit-competition, #modal-tournament-entry, #modal-fee-structure, #modal-student-record, #modal-trainer-profile) :is(.border-orange-100, .border-orange-200, .border-orange-200\/70, .border-amber-100, .border-amber-200, .border-amber-200\/70):not(#trainer-affiliation-cert-paper):not(#trainer-affiliation-cert-paper *) {
       border-color: #fecaca !important;
     }
 
-    :is(#admin-login-screen, #admin-portal-screen, #modal-form-student, #modal-form-trainer, #modal-edit-trainer, #modal-form-course, #modal-edit-course, #modal-create-competition, #modal-edit-competition, #modal-tournament-entry, #modal-fee-structure, #modal-student-record, #modal-trainer-profile) :is([class*="border-orange-300"], [class*="border-orange-400"], [class*="border-amber-300"], [class*="border-amber-400"]):not(#trainer-affiliation-cert-paper):not(#trainer-affiliation-cert-paper *) {
+    :is(#admin-login-screen, #admin-portal-screen, #modal-form-student, #modal-form-trainer, #modal-edit-trainer, #modal-form-course, #modal-edit-course, #modal-create-competition, #modal-edit-competition, #modal-tournament-entry, #modal-fee-structure, #modal-student-record, #modal-trainer-profile) :is(.border-orange-300, .border-orange-400, .border-amber-300, .border-amber-400):not(#trainer-affiliation-cert-paper):not(#trainer-affiliation-cert-paper *) {
       border-color: #fca5a5 !important;
     }
 
-    :is(#admin-login-screen, #admin-portal-screen, #modal-form-student, #modal-form-trainer, #modal-edit-trainer, #modal-form-course, #modal-edit-course, #modal-create-competition, #modal-edit-competition, #modal-tournament-entry, #modal-fee-structure, #modal-student-record, #modal-trainer-profile) :is([class*="border-orange-500"], [class*="border-orange-600"], [class*="border-amber-500"], [class*="border-amber-600"]):not(#trainer-affiliation-cert-paper):not(#trainer-affiliation-cert-paper *) {
+    :is(#admin-login-screen, #admin-portal-screen, #modal-form-student, #modal-form-trainer, #modal-edit-trainer, #modal-form-course, #modal-edit-course, #modal-create-competition, #modal-edit-competition, #modal-tournament-entry, #modal-fee-structure, #modal-student-record, #modal-trainer-profile) :is(.border-orange-500, .border-orange-600, .border-amber-500, .border-amber-600, .hover\:border-orange-500:hover, .hover\:border-orange-400:hover):not(#trainer-affiliation-cert-paper):not(#trainer-affiliation-cert-paper *) {
       border-color: #89110f !important;
     }
 
-    :is(#admin-login-screen, #admin-portal-screen, #modal-form-student, #modal-form-trainer, #modal-edit-trainer, #modal-form-course, #modal-edit-course, #modal-create-competition, #modal-edit-competition, #modal-tournament-entry, #modal-fee-structure, #modal-student-record, #modal-trainer-profile) :is(.text-orange-500, .text-orange-600, .text-orange-700, .text-amber-500, .text-amber-600, .text-amber-700, .text-kesari-600, .text-kesari-700):not(#trainer-affiliation-cert-paper):not(#trainer-affiliation-cert-paper *) {
+    :is(#admin-login-screen, #admin-portal-screen, #modal-form-student, #modal-form-trainer, #modal-edit-trainer, #modal-form-course, #modal-edit-course, #modal-create-competition, #modal-edit-competition, #modal-tournament-entry, #modal-fee-structure, #modal-student-record, #modal-trainer-profile) :is(.text-orange-500, .text-orange-600, .text-orange-700, .text-amber-500, .text-amber-600, .text-amber-700, .text-kesari-600, .text-kesari-700, .group:hover .group-hover\:text-orange-600):not(#trainer-affiliation-cert-paper):not(#trainer-affiliation-cert-paper *) {
       color: #89110f !important;
     }
 
