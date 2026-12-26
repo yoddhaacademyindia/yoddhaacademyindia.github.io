@@ -307,7 +307,8 @@ function doGet(e) {
             pendingNextLevel: String(sr[28] || "").trim(),
             levelHistoryStr: String(sr[29] || "").trim(),
             photo: String(sr[30] || "").trim(),
-            aadharPhoto: String(sr[31] || "").trim()
+            aadharPhoto: String(sr[31] || "").trim(),
+            updatedAt: String(sr[0] || "").trim()
           };
 
           if (stuObj.aiScore || stuObj.totalScore) {
@@ -881,6 +882,26 @@ function doPost(e) {
         }
       }
 
+      // Notify Admin HQ via Email when a Trainer submits a new Pending Approval student or Level-Up application
+      try {
+        var normStatus = String(data.status || "").toLowerCase();
+        var isPendingSub = (!updated && (normStatus.indexOf("pending") !== -1 || data.levelUpPending === true)) || data.action === "submitLevelUp";
+        if (isPendingSub) {
+          sendAdminPendingStudentEmail(studentId, studentName, data.pendingNextLevel || data.requestedLevel || "Level 1", data.trainerName || "", data.trainerId || "", data.district || "", data.state || "", data.feeAmount || 500, data.utrNumber || "");
+        }
+      } catch(admMailErr) {
+        Logger.log("Admin approval alert mail notice: " + admMailErr.toString());
+      }
+
+      // Notify assigned Trainer via Email when Admin approves & activates the student
+      try {
+        if (data.action === "approveStudent" || data.action === "approveLevelUp") {
+          sendTrainerStudentApprovedEmail(ss, studentId, studentName, data.requestedLevel || "Level 1", data.trainerId || "", data.trainerName || "", data.action);
+        }
+      } catch(trnMailErr) {
+        Logger.log("Trainer activation alert mail notice: " + trnMailErr.toString());
+      }
+
       return ContentService.createTextOutput(JSON.stringify({
         status: "success",
         message: updated ? "Student updated in-place" : "Student registered successfully",
@@ -1336,6 +1357,77 @@ function sendTrainerWelcomeEmail(toEmail, trainerName, trainerId, trainerPass, p
 }
 
 /**
+ * Alerts Master Admin HQ when a Trainer submits a new Student / Level-Up needing Verification Approval
+ */
+function sendAdminPendingStudentEmail(studentId, studentName, level, trainerName, trainerId, district, state, feeAmount, utrNumber) {
+  var adminEmail = "yoddhaacademy5@gmail.com";
+  var subject = "[Approval Required] New Student Submitted: " + studentName + " (" + studentId + ")";
+  var htmlBody = '<div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; background: #ffffff; border: 2px solid #89110f; border-radius: 16px; overflow: hidden;">'
+    + '<div style="background: #89110f; color: #ffffff; padding: 18px 20px;">'
+    + '<h2 style="margin: 0; font-size: 18px;">YODDHA ACADEMY INDIA - APPROVAL REQUIRED</h2>'
+    + '<p style="margin: 4px 0 0; font-size: 12px; color: #ffe4e6;">New Student Admission / Level Request Submitted</p>'
+    + '</div>'
+    + '<div style="padding: 20px; color: #1e293b; font-size: 14px; line-height: 1.6;">'
+    + '<p>A trainer has submitted a new student entry that requires Master Admin approval to become <strong>Active</strong>:</p>'
+    + '<table style="width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 13px;">'
+    + '<tr><td style="padding: 6px; color: #64748b;"><strong>Student Name:</strong></td><td style="padding: 6px; font-weight: bold;">' + studentName + '</td></tr>'
+    + '<tr><td style="padding: 6px; color: #64748b;"><strong>Student ID:</strong></td><td style="padding: 6px; font-family: monospace; color: #89110f; font-weight: bold;">' + studentId + '</td></tr>'
+    + '<tr><td style="padding: 6px; color: #64748b;"><strong>Requested Level:</strong></td><td style="padding: 6px;">' + (level || "Level 1") + '</td></tr>'
+    + '<tr><td style="padding: 6px; color: #64748b;"><strong>Submitted By Trainer:</strong></td><td style="padding: 6px; font-weight: bold;">' + (trainerName || trainerId || "Branch Trainer") + '</td></tr>'
+    + '<tr><td style="padding: 6px; color: #64748b;"><strong>Branch Location:</strong></td><td style="padding: 6px;">' + (district || "") + (state ? ", " + state : "") + '</td></tr>'
+    + '<tr><td style="padding: 6px; color: #64748b;"><strong>Fee / UTR:</strong></td><td style="padding: 6px;">Rs. ' + (feeAmount || 500) + ' (UTR: ' + (utrNumber || "Pending") + ')</td></tr>'
+    + '</table>'
+    + '<div style="text-align: center; margin-top: 18px;">'
+    + '<a href="https://yoddhaacademyindia.github.io/" target="_blank" style="background: #89110f; color: #ffffff; padding: 12px 24px; text-decoration: none; border-radius: 10px; font-weight: bold; display: inline-block;">Open Admin Portal to Approve</a>'
+    + '</div></div></div>';
+  try {
+    MailApp.sendEmail({ to: adminEmail, subject: subject, htmlBody: htmlBody, name: "Yoddha Academy Portal" });
+  } catch (e) {}
+}
+
+/**
+ * Alerts the assigned Trainer when Master Admin approves & activates their Student
+ */
+function sendTrainerStudentApprovedEmail(ss, studentId, studentName, level, trainerId, trainerName, actionType) {
+  if (!ss || !trainerId) return;
+  var trnSheet = ss.getSheetByName("Trainers");
+  if (!trnSheet) return;
+  var rows = trnSheet.getDataRange().getValues();
+  var targetEmail = "";
+  var cleanTrnId = String(trainerId).trim().toUpperCase();
+  for (var i = 1; i < rows.length; i++) {
+    if (String(rows[i][1] || "").trim().toUpperCase() === cleanTrnId) {
+      targetEmail = String(rows[i][7] || "").trim();
+      break;
+    }
+  }
+  if (!targetEmail || targetEmail.indexOf("@") === -1) return;
+
+  var isLvl = (actionType === "approveLevelUp");
+  var subject = "[Student Active] " + studentName + " (" + studentId + ") Approved by Admin HQ";
+  var htmlBody = '<div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; background: #ffffff; border: 2px solid #059669; border-radius: 16px; overflow: hidden;">'
+    + '<div style="background: #059669; color: #ffffff; padding: 18px 20px;">'
+    + '<h2 style="margin: 0; font-size: 18px;">STUDENT APPROVED &amp; ACTIVATED</h2>'
+    + '<p style="margin: 4px 0 0; font-size: 12px; color: #d1fae5;">Yoddha Academy India • Central HQ Confirmation</p>'
+    + '</div>'
+    + '<div style="padding: 20px; color: #1e293b; font-size: 14px; line-height: 1.6;">'
+    + '<p>Namaskar <strong>' + (trainerName || "Trainer") + '</strong>,</p>'
+    + '<p>Your ' + (isLvl ? 'student Level-Up request' : 'newly submitted student') + ' has been <strong>Verified &amp; Approved</strong> by Master Admin HQ and is now <strong>ACTIVE</strong> on your Trainer Panel:</p>'
+    + '<div style="background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 12px; padding: 14px; margin: 14px 0;">'
+    + '<p style="margin: 4px 0;"><strong>Student Name:</strong> ' + studentName + '</p>'
+    + '<p style="margin: 4px 0;"><strong>Student ID:</strong> <span style="font-family: monospace; font-weight: bold;">' + studentId + '</span></p>'
+    + '<p style="margin: 4px 0;"><strong>Active Level:</strong> ' + (level || "Level 1") + '</p>'
+    + '<p style="margin: 4px 0;"><strong>Account Status:</strong> <span style="color: #047857; font-weight: bold;">Active &amp; Paid</span></p>'
+    + '</div>'
+    + '<div style="text-align: center; margin-top: 16px;">'
+    + '<a href="https://yoddhaacademyindia.github.io/" target="_blank" style="background: #89110f; color: #ffffff; padding: 12px 24px; text-decoration: none; border-radius: 10px; font-weight: bold; display: inline-block;">Open Trainer Portal</a>'
+    + '</div></div></div>';
+  try {
+    MailApp.sendEmail({ to: targetEmail, subject: subject, htmlBody: htmlBody, name: "Yoddha Academy India" });
+  } catch (e) {}
+}
+
+/**
  * Sends official admission confirmation email to Student / Parent
  */
 function sendStudentAdmissionEmail(toEmail, studentName, studentId, level, trainerName, feeAmount, utrNumber) {
@@ -1387,6 +1479,77 @@ function sendStudentAdmissionEmail(toEmail, studentName, studentId, level, train
       Logger.log("Email error: " + err2.toString());
     }
   }
+}
+
+/**
+ * Alerts Master Admin HQ when a Trainer submits a new Student / Level-Up needing Verification Approval
+ */
+function sendAdminPendingStudentEmail(studentId, studentName, level, trainerName, trainerId, district, state, feeAmount, utrNumber) {
+  var adminEmail = "yoddhaacademy5@gmail.com";
+  var subject = "[Approval Required] New Student Submitted: " + studentName + " (" + studentId + ")";
+  var htmlBody = '<div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; background: #ffffff; border: 2px solid #89110f; border-radius: 16px; overflow: hidden;">'
+    + '<div style="background: #89110f; color: #ffffff; padding: 18px 20px;">'
+    + '<h2 style="margin: 0; font-size: 18px;">YODDHA ACADEMY INDIA - APPROVAL REQUIRED</h2>'
+    + '<p style="margin: 4px 0 0; font-size: 12px; color: #ffe4e6;">New Student Admission / Level Request Submitted</p>'
+    + '</div>'
+    + '<div style="padding: 20px; color: #1e293b; font-size: 14px; line-height: 1.6;">'
+    + '<p>A trainer has submitted a new student entry that requires Master Admin approval to become <strong>Active</strong>:</p>'
+    + '<table style="width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 13px;">'
+    + '<tr><td style="padding: 6px; color: #64748b;"><strong>Student Name:</strong></td><td style="padding: 6px; font-weight: bold;">' + studentName + '</td></tr>'
+    + '<tr><td style="padding: 6px; color: #64748b;"><strong>Student ID:</strong></td><td style="padding: 6px; font-family: monospace; color: #89110f; font-weight: bold;">' + studentId + '</td></tr>'
+    + '<tr><td style="padding: 6px; color: #64748b;"><strong>Requested Level:</strong></td><td style="padding: 6px;">' + (level || "Level 1") + '</td></tr>'
+    + '<tr><td style="padding: 6px; color: #64748b;"><strong>Submitted By Trainer:</strong></td><td style="padding: 6px; font-weight: bold;">' + (trainerName || trainerId || "Branch Trainer") + '</td></tr>'
+    + '<tr><td style="padding: 6px; color: #64748b;"><strong>Branch Location:</strong></td><td style="padding: 6px;">' + (district || "") + (state ? ", " + state : "") + '</td></tr>'
+    + '<tr><td style="padding: 6px; color: #64748b;"><strong>Fee / UTR:</strong></td><td style="padding: 6px;">Rs. ' + (feeAmount || 500) + ' (UTR: ' + (utrNumber || "Pending") + ')</td></tr>'
+    + '</table>'
+    + '<div style="text-align: center; margin-top: 18px;">'
+    + '<a href="https://yoddhaacademyindia.github.io/" target="_blank" style="background: #89110f; color: #ffffff; padding: 12px 24px; text-decoration: none; border-radius: 10px; font-weight: bold; display: inline-block;">Open Admin Portal to Approve</a>'
+    + '</div></div></div>';
+  try {
+    MailApp.sendEmail({ to: adminEmail, subject: subject, htmlBody: htmlBody, name: "Yoddha Academy Portal" });
+  } catch (e) {}
+}
+
+/**
+ * Alerts the assigned Trainer when Master Admin approves & activates their Student
+ */
+function sendTrainerStudentApprovedEmail(ss, studentId, studentName, level, trainerId, trainerName, actionType) {
+  if (!ss || !trainerId) return;
+  var trnSheet = ss.getSheetByName("Trainers");
+  if (!trnSheet) return;
+  var rows = trnSheet.getDataRange().getValues();
+  var targetEmail = "";
+  var cleanTrnId = String(trainerId).trim().toUpperCase();
+  for (var i = 1; i < rows.length; i++) {
+    if (String(rows[i][1] || "").trim().toUpperCase() === cleanTrnId) {
+      targetEmail = String(rows[i][7] || "").trim();
+      break;
+    }
+  }
+  if (!targetEmail || targetEmail.indexOf("@") === -1) return;
+
+  var isLvl = (actionType === "approveLevelUp");
+  var subject = "[Student Active] " + studentName + " (" + studentId + ") Approved by Admin HQ";
+  var htmlBody = '<div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; background: #ffffff; border: 2px solid #059669; border-radius: 16px; overflow: hidden;">'
+    + '<div style="background: #059669; color: #ffffff; padding: 18px 20px;">'
+    + '<h2 style="margin: 0; font-size: 18px;">STUDENT APPROVED &amp; ACTIVATED</h2>'
+    + '<p style="margin: 4px 0 0; font-size: 12px; color: #d1fae5;">Yoddha Academy India • Central HQ Confirmation</p>'
+    + '</div>'
+    + '<div style="padding: 20px; color: #1e293b; font-size: 14px; line-height: 1.6;">'
+    + '<p>Namaskar <strong>' + (trainerName || "Trainer") + '</strong>,</p>'
+    + '<p>Your ' + (isLvl ? 'student Level-Up request' : 'newly submitted student') + ' has been <strong>Verified &amp; Approved</strong> by Master Admin HQ and is now <strong>ACTIVE</strong> on your Trainer Panel:</p>'
+    + '<div style="background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 12px; padding: 14px; margin: 14px 0;">'
+    + '<p style="margin: 4px 0;"><strong>Student Name:</strong> ' + studentName + '</p>'
+    + '<p style="margin: 4px 0;"><strong>Student ID:</strong> <span style="font-family: monospace; font-weight: bold;">' + studentId + '</span></p>'
+    + '<p style="margin: 4px 0;"><strong>Active Level:</strong> ' + (level || "Level 1") + '</p>'
+    + '<p style="margin: 4px 0;"><strong>Account Status:</strong> <span style="color: #047857; font-weight: bold;">Active &amp; Paid</span></p>'
+    + '</div>'
+    + '<div style="text-align: center; margin-top: 16px;">'
+    + '<a href="https://yoddhaacademyindia.github.io/" target="_blank" style="background: #89110f; color: #ffffff; padding: 12px 24px; text-decoration: none; border-radius: 10px; font-weight: bold; display: inline-block;">Open Trainer Portal</a>'
+    + '</div></div></div>';
+  try {
+    MailApp.sendEmail({ to: targetEmail, subject: subject, htmlBody: htmlBody, name: "Yoddha Academy India" });
+  } catch (e) {}
 }
 
 // -------------------------------------------------------------------------

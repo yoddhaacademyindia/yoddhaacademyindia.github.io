@@ -955,6 +955,29 @@
               <span id="portal-user-avatar-initial" class="text-xs font-black text-orange-800">YA</span>
             </div>
 
+            <!-- Real-Time Notification Bell & Dropdown Drawer (Admin Approval Alerts & Trainer Activation Alerts) -->
+            <div class="relative flex-shrink-0">
+              <button type="button" id="portal-notif-bell-btn" onclick="togglePortalNotifDrawer()" class="relative p-2 rounded-xl bg-red-50 hover:bg-red-100 text-[#89110f] border border-red-200 transition cursor-pointer flex items-center justify-center" title="Approval &amp; Activation Notifications">
+                <i data-lucide="bell" class="w-4 h-4 sm:w-4.5 sm:h-4.5"></i>
+                <span id="portal-notif-badge" class="hidden absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-[#89110f] text-white text-[10px] font-black flex items-center justify-center border-2 border-white shadow">0</span>
+              </button>
+              <div id="portal-notif-drawer" class="hidden fixed sm:absolute right-3 sm:right-0 top-16 sm:top-12 w-[calc(100vw-24px)] sm:w-96 max-h-[75vh] bg-white border-2 border-red-200 rounded-2xl shadow-2xl z-50 flex flex-col overflow-hidden">
+                <div class="bg-[#89110f] text-white px-4 py-3 flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <i data-lucide="bell-ring" class="w-4 h-4 text-red-100"></i>
+                    <span class="text-xs sm:text-sm font-black uppercase tracking-wider font-rajdhani">Live Portal Alerts</span>
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <button type="button" id="btn-enable-mobile-push" onclick="requestPortalNotificationPermission()" class="px-2 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-white text-[10px] font-bold cursor-pointer">Enable Push</button>
+                    <button type="button" onclick="clearPortalNotifications()" class="px-2 py-1 rounded-lg bg-black/20 hover:bg-black/35 text-red-100 text-[10px] font-bold cursor-pointer">Clear</button>
+                  </div>
+                </div>
+                <div id="portal-notif-list" class="p-3 space-y-2 overflow-y-auto max-h-[55vh] text-xs bg-red-50/30">
+                  <p class="text-center text-slate-400 font-semibold py-6">No new notifications yet.</p>
+                </div>
+              </div>
+            </div>
+
             <div class="hidden lg:flex flex-col text-right">
               <span id="portal-user-name" class="text-xs font-extrabold text-slate-800">Central Headquarters</span>
               <span id="portal-user-id" class="text-[11px] text-orange-700 font-mono font-bold">ID: ADMIN-YODDHA-01</span>
@@ -9351,6 +9374,7 @@ lucide.createIcons();
 
       renderAdminStudents();
       updateTopMetrics();
+      if (typeof window.broadcastPortalChange === 'function') window.broadcastPortalChange();
       if (e?.target?.reset) e.target.reset();
       closeFormModal('student');
 
@@ -14441,6 +14465,8 @@ const iconBox = document.getElementById('exam-banner-icon-box');
       renderVerificationQueue();
       renderAdminStudents();
       updateTopMetrics();
+      if (typeof window.broadcastPortalChange === 'function') window.broadcastPortalChange();
+      if (typeof updatePortalNotifUI === 'function') updatePortalNotifUI();
       alert(`🎉 ✅ STUDENT VERIFIED & APPROVED!\n----------------------------------------------------\nWarrior: ${student.studentName} (${student.studentId})\nStatus: Active (Verified)\nFee Status: Paid (₹${student.feeAmount || 500})\nPayment UTR: ${student.utrNumber || 'N/A'}\n\nStudent has been verified, removed from Verification Queue, and moved to the official Students Directory! Synchronized live with Central Cloud Server.`);
     }
 
@@ -18792,9 +18818,15 @@ const iconBox = document.getElementById('exam-banner-icon-box');
               updatedStudents++;
             });
             // Prune students that were deleted from Google Sheet so Trainer Panel mirrors Sheet perfectly!
+            const previousStudentsSnapshot = Array.isArray(adminState.students) ? adminState.students.slice() : [];
             adminState.students = cloudStudentList;
             localStorage.setItem('yoddha_admin_students', JSON.stringify(adminState.students));
             localStorage.setItem('yoddha_admin_students_v8', JSON.stringify(adminState.students));
+
+            // Real-Time Approval (Admin) & Activation (Trainer) Notification Engine
+            if (typeof processRealtimeWorkflowNotifications === 'function') {
+              try { processRealtimeWorkflowNotifications(previousStudentsSnapshot, cloudStudentList); } catch(notifErr) {}
+            }
           }
 
           // 3. Live Sync Admin Password from Google Sheet (if configured in AcademySettings)
@@ -18953,6 +18985,7 @@ const iconBox = document.getElementById('exam-banner-icon-box');
           renderAdminCourses();
           renderAdminCompetitions();
           renderVerificationQueue();
+          if (typeof updatePortalNotifUI === 'function') updatePortalNotifUI();
 
           if (!silent) {
             alert(`✅ Central Cloud Server Synced!\n\nFresh data successfully fetched from Google Sheet:\n• Trainers updated: ${updatedTrainers}\n• Students updated: ${updatedStudents}`);
@@ -19337,5 +19370,283 @@ const iconBox = document.getElementById('exam-banner-icon-box');
   </div>
 
   <script src="public-website.js?v=2026122611"></script>
+  <div id="yoddha-realtime-notif-container" class="fixed bottom-4 left-3 right-3 sm:left-auto sm:right-5 sm:w-96 z-50 space-y-2.5 pointer-events-none"></div>
+  <script>
+    // =========================================================================
+    // 🔔 REAL-TIME WORKFLOW NOTIFICATIONS (ADMIN PENDING -> TRAINER ACTIVATED)
+    // =========================================================================
+    (function () {
+      const MAX_ITEMS = 25;
+
+      function getNotifKey() {
+        const u = (typeof adminState !== 'undefined' && adminState.currentUser) ? adminState.currentUser : {};
+        const role = String(u.role || 'Admin').toUpperCase();
+        const uid = String(u.trainerId || u.id || 'ADMIN-YODDHA-01').trim().toUpperCase();
+        return 'yoddha_notif_state_v1_' + role + '_' + uid;
+      }
+
+      function readNotifState() {
+        try {
+          const raw = localStorage.getItem(getNotifKey());
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            return {
+              seeded: Boolean(parsed.seeded),
+              seenKeys: (parsed.seenKeys && typeof parsed.seenKeys === 'object') ? parsed.seenKeys : {},
+              items: Array.isArray(parsed.items) ? parsed.items : []
+            };
+          }
+        } catch (e) {}
+        return { seeded: false, seenKeys: {}, items: [] };
+      }
+
+      function writeNotifState(state) {
+        try {
+          if (Array.isArray(state.items) && state.items.length > MAX_ITEMS) {
+            state.items = state.items.slice(0, MAX_ITEMS);
+          }
+          localStorage.setItem(getNotifKey(), JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      function playPortalNotificationTone(kind) {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          const ctx = new AudioCtx();
+          const notes = kind === 'approved' ? [523.25, 659.25, 783.99] : [659.25, 880];
+          notes.forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.value = freq;
+            const startAt = ctx.currentTime + idx * 0.11;
+            gain.gain.setValueAtTime(0.001, startAt);
+            gain.gain.exponentialRampToValueAtTime(0.14, startAt + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, startAt + 0.18);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(startAt);
+            osc.stop(startAt + 0.19);
+          });
+        } catch (e) {}
+      }
+
+      function fireMobileSystemPush(title, body, tag) {
+        try {
+          if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+            navigator.vibrate([200, 90, 200]);
+          }
+          if (typeof Notification !== 'undefined' && Notification.permission === 'granted') {
+            new Notification(title, {
+              body,
+              icon: 'logo.png',
+              badge: 'logo.png',
+              tag: tag || undefined,
+              renotify: true
+            });
+          }
+        } catch (e) {}
+      }
+
+      function showRealtimePortalToast(item) {
+        const container = document.getElementById('yoddha-realtime-notif-container');
+        if (!container) return;
+        const isApproved = item.kind === 'approved';
+        const card = document.createElement('div');
+        card.className = `pointer-events-auto bg-white border-2 ${isApproved ? 'border-emerald-500' : 'border-[#89110f]'} rounded-2xl p-3.5 shadow-2xl flex items-start gap-3 animate-modal-pop`;
+        card.innerHTML = `
+          <div class="w-9 h-9 rounded-xl ${isApproved ? 'bg-emerald-600' : 'bg-[#89110f]'} text-white flex items-center justify-center flex-shrink-0 shadow">
+            <i data-lucide="${isApproved ? 'check-circle-2' : 'bell-ring'}" class="w-5 h-5"></i>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between gap-2">
+              <strong class="text-xs font-black uppercase tracking-wider ${isApproved ? 'text-emerald-800' : 'text-[#89110f]'} font-rajdhani">${item.title}</strong>
+              <button type="button" onclick="this.closest('.pointer-events-auto').remove()" class="text-slate-400 hover:text-slate-700 text-xs font-black px-1 cursor-pointer">✕</button>
+            </div>
+            <p class="text-[11px] font-semibold text-slate-700 mt-0.5 leading-snug">${item.body}</p>
+            <div class="mt-2 flex items-center gap-2">
+              <button type="button" class="px-2.5 py-1 rounded-lg ${isApproved ? 'bg-emerald-600 hover:bg-emerald-700' : 'bg-[#89110f] hover:bg-red-900'} text-white text-[10px] font-black uppercase cursor-pointer" data-notif-action>${isApproved ? 'Open Students' : 'Verify &amp; Approve'}</button>
+            </div>
+          </div>
+        `;
+        const btn = card.querySelector('[data-notif-action]');
+        if (btn) {
+          btn.onclick = () => {
+            if (typeof navigateToPage === 'function') {
+              navigateToPage(item.targetPage || (isApproved ? 'students' : 'verification'));
+            }
+            card.remove();
+          };
+        }
+        container.prepend(card);
+        if (window.lucide) window.lucide.createIcons();
+        setTimeout(() => { try { card.remove(); } catch (e) {} }, 12000);
+      }
+
+      window.requestPortalNotificationPermission = async function () {
+        if (typeof Notification === 'undefined') {
+          alert('Browser push notifications are not supported in this view, but live in-app alerts remain active!');
+          return;
+        }
+        try {
+          const perm = await Notification.requestPermission();
+          window.updatePortalNotifUI();
+          if (perm === 'granted') {
+            fireMobileSystemPush('Yoddha Academy Alerts Enabled', 'You will now receive instant alerts for Student Submissions & Approvals.', 'yai-enabled');
+          }
+        } catch (e) {}
+      };
+
+      window.togglePortalNotifDrawer = function () {
+        const drawer = document.getElementById('portal-notif-drawer');
+        if (!drawer) return;
+        const willOpen = drawer.classList.contains('hidden');
+        drawer.classList.toggle('hidden');
+        if (willOpen) {
+          const st = readNotifState();
+          st.items.forEach(it => { it.read = true; });
+          writeNotifState(st);
+          window.updatePortalNotifUI();
+        }
+      };
+
+      window.clearPortalNotifications = function () {
+        const st = readNotifState();
+        st.items = [];
+        writeNotifState(st);
+        window.updatePortalNotifUI();
+      };
+
+      window.updatePortalNotifUI = function () {
+        const badge = document.getElementById('portal-notif-badge');
+        const list = document.getElementById('portal-notif-list');
+        const pushBtn = document.getElementById('btn-enable-mobile-push');
+        if (pushBtn && typeof Notification !== 'undefined') {
+          if (Notification.permission === 'granted') {
+            pushBtn.textContent = 'Push On';
+          } else {
+            pushBtn.textContent = 'Enable Push';
+          }
+        }
+
+        const st = readNotifState();
+        const u = (typeof adminState !== 'undefined' && adminState.currentUser) ? adminState.currentUser : { role: 'Admin' };
+        const isAdmin = String(u.role || 'Admin').toLowerCase() !== 'trainer';
+        const pendingCnt = isAdmin && typeof adminState !== 'undefined' && Array.isArray(adminState.students)
+          ? adminState.students.filter(s => (s.status === 'Pending Approval' || s.status === 'Pending' || s.levelUpPending === true)).length
+          : 0;
+        const unreadCnt = st.items.filter(it => !it.read).length;
+        const totalBadge = Math.max(unreadCnt, isAdmin ? pendingCnt : 0);
+
+        if (badge) {
+          if (totalBadge > 0) {
+            badge.textContent = String(totalBadge);
+            badge.classList.remove('hidden');
+          } else {
+            badge.classList.add('hidden');
+          }
+        }
+
+        if (list) {
+          if (!st.items.length) {
+            list.innerHTML = pendingCnt > 0 && isAdmin
+              ? `<div class="bg-white border border-red-200 rounded-xl p-3 flex items-center justify-between gap-2"><div><strong class="text-[#89110f] block">${pendingCnt} Student(s) Awaiting Approval</strong><span class="text-[11px] text-slate-600">Tap Verify to review and activate.</span></div><button type="button" onclick="navigateToPage('verification'); togglePortalNotifDrawer();" class="px-2.5 py-1 bg-[#89110f] text-white rounded-lg text-[10px] font-black cursor-pointer">Open Verify</button></div>`
+              : '<p class="text-center text-slate-400 font-semibold py-6">No new notifications yet.</p>';
+          } else {
+            list.innerHTML = st.items.map(it => `
+              <div onclick="if(typeof navigateToPage==='function'){navigateToPage('${it.targetPage || 'students'}');} document.getElementById('portal-notif-drawer')?.classList.add('hidden');" class="bg-white hover:bg-red-50/70 border ${it.kind === 'approved' ? 'border-emerald-300' : 'border-red-200'} rounded-xl p-2.5 cursor-pointer transition">
+                <div class="flex items-center justify-between gap-2">
+                  <strong class="text-[11px] font-black uppercase ${it.kind === 'approved' ? 'text-emerald-800' : 'text-[#89110f]'}">${it.title}</strong>
+                  <span class="text-[9px] text-slate-400 font-mono">${it.timeLabel || ''}</span>
+                </div>
+                <p class="text-[11px] text-slate-700 font-medium mt-0.5 leading-snug">${it.body}</p>
+              </div>
+            `).join('');
+          }
+        }
+      };
+
+      window.processRealtimeWorkflowNotifications = function (prevStudents, nextStudents) {
+        if (typeof adminState === 'undefined' || !adminState.currentUser || !Array.isArray(nextStudents)) return;
+        const user = adminState.currentUser;
+        const isTrainer = String(user.role || '').toLowerCase() === 'trainer';
+        const myTrnId = String(user.trainerId || user.id || '').trim().toUpperCase();
+        const st = readNotifState();
+        const prevMap = new Map((Array.isArray(prevStudents) ? prevStudents : []).map(s => [String(s.studentId || s.id || '').toUpperCase(), s]));
+        const isPend = (s) => Boolean(s && (s.status === 'Pending Approval' || s.status === 'Pending' || s.levelUpPending === true));
+        const isVerif = (s) => (typeof isStudentVerified === 'function') ? isStudentVerified(s) : (Boolean(s) && s.status === 'Active' && !s.levelUpPending);
+        const nowStr = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+        const newAlerts = [];
+
+        if (!isTrainer) {
+          // ADMIN DEVICE: Alert whenever a Trainer submits a new Pending student or Level-Up request
+          nextStudents.forEach(s => {
+            const sId = String(s.studentId || s.id || '').toUpperCase();
+            if (!sId || !isPend(s)) return;
+            const key = 'pend_' + sId + '_' + (s.levelUpPending ? (s.pendingNextLevel || 'lvlup') : 'new');
+            if (!st.seenKeys[key]) {
+              st.seenKeys[key] = Date.now();
+              if (st.seeded || prevMap.size > 0) {
+                newAlerts.push({
+                  id: key,
+                  kind: 'pending',
+                  title: s.levelUpPending ? 'Level-Up Request For Approval' : 'New Student Pending Approval',
+                  body: `${s.studentName || sId} (${sId}) submitted by ${s.trainerName || s.trainerId || 'Trainer'} (${s.district || s.state || ''})`,
+                  targetPage: 'verification',
+                  timeLabel: nowStr,
+                  read: false
+                });
+              }
+            }
+          });
+        } else if (myTrnId) {
+          // TRAINER DEVICE: Alert whenever Master Admin approves & activates one of THIS trainer's students
+          nextStudents.forEach(s => {
+            const sId = String(s.studentId || s.id || '').toUpperCase();
+            const sTrn = String(s.trainerId || '').trim().toUpperCase();
+            if (!sId || sTrn !== myTrnId) return;
+            const prev = prevMap.get(sId);
+            const activeNow = isVerif(s) && String(s.status || '').toLowerCase() === 'active' && !s.levelUpPending;
+            const transitionedNow = prev && (!isVerif(prev) || prev.levelUpPending === true) && activeNow;
+            const stamp = String(s.verifiedAt || s.updatedAt || '');
+            const ts = Date.parse(stamp);
+            const approvedRecentlyOffline = !prev && activeNow && !isNaN(ts) && (Date.now() - ts) <= 48 * 3600 * 1000;
+            const key = 'act_' + sId + '_' + (s.requestedLevel || 'Level1');
+
+            if ((transitionedNow || (!st.seeded && approvedRecentlyOffline) || (st.seeded && !st.seenKeys[key] && activeNow && approvedRecentlyOffline)) && !st.seenKeys[key]) {
+              st.seenKeys[key] = Date.now();
+              newAlerts.push({
+                id: key,
+                kind: 'approved',
+                title: 'Student Approved & Activated!',
+                body: `${s.studentName || sId} (${sId}) has been approved by Admin HQ and is now ACTIVE (${s.requestedLevel || 'Level 1'}).`,
+                targetPage: 'students',
+                timeLabel: nowStr,
+                read: false
+              });
+            } else if (!st.seeded && activeNow) {
+              // Seed baseline old active students quietly without nagging on first load
+              st.seenKeys[key] = Date.now();
+            }
+          });
+        }
+
+        if (!st.seeded) st.seeded = true;
+        if (newAlerts.length > 0) {
+          st.items = [...newAlerts, ...st.items].slice(0, MAX_ITEMS);
+          writeNotifState(st);
+          newAlerts.slice(0, 3).forEach(al => {
+            showRealtimePortalToast(al);
+            fireMobileSystemPush(al.title, al.body, al.id);
+          });
+          playPortalNotificationTone(newAlerts[0].kind);
+        } else {
+          writeNotifState(st);
+        }
+        window.updatePortalNotifUI();
+      };
+    })();
+  </script>
 </body>
 </html>
