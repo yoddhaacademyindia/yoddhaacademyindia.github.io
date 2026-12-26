@@ -206,6 +206,7 @@ function doGet(e) {
       trainers: [],
       students: [],
       courses: [],
+      notices: [],
       competitions: [],
       studentCompetitions: {},
       feeStructure: {},
@@ -377,6 +378,31 @@ function doGet(e) {
             videoUrl: String(cr[4] || "").trim(),
             thumbnail: String(cr[5] || "").trim(),
             assignedTrainers: tArr.length > 0 ? tArr : ["ALL"]
+          });
+        }
+      }
+    }
+
+    // 4B. Read Official Admin-to-Trainer Notices from Sheet
+    var noticeSheet = ss.getSheetByName("Notices");
+    if (noticeSheet) {
+      var nRows = noticeSheet.getDataRange().getValues();
+      allData.notices = [];
+      for (var ni = 1; ni < nRows.length; ni++) {
+        var nr = nRows[ni];
+        if (nr[1]) {
+          var ntStr = String(nr[4] || "").trim();
+          var ntArr = ntStr ? ntStr.split(",").map(function(s){ return s.trim(); }).filter(Boolean) : ["ALL"];
+          var nCreated = nr[5] ? (nr[5] instanceof Date ? nr[5].toISOString() : String(nr[5]).trim()) : (nr[0] instanceof Date ? nr[0].toISOString() : String(nr[0] || ""));
+          var nUpdated = nr[6] ? (nr[6] instanceof Date ? nr[6].toISOString() : String(nr[6]).trim()) : nCreated;
+          allData.notices.push({
+            id: String(nr[1]).trim(),
+            noticeId: String(nr[1]).trim(),
+            title: String(nr[2] || "").trim(),
+            message: String(nr[3] || "").trim(),
+            assignedTrainers: ntArr.length > 0 ? ntArr : ["ALL"],
+            createdAt: nCreated || new Date().toISOString(),
+            updatedAt: nUpdated || nCreated || new Date().toISOString()
           });
         }
       }
@@ -979,6 +1005,60 @@ function doPost(e) {
         status: "success",
         message: updated ? "Course updated in-place" : "Course registered",
         courseId: courseId
+      })).setMimeType(ContentService.MimeType.JSON);
+    }
+
+    // -----------------------------------------------------------------------
+    // 4C. OFFICIAL NOTICES (DELETE & IN-PLACE CREATE / UPDATE)
+    // -----------------------------------------------------------------------
+    if (type === "NOTICE_DELETE" || type === "DELETE_NOTICE") {
+      var nDelSheet = ss.getSheetByName("Notices");
+      var nDeletedCount = 0;
+      if (nDelSheet) {
+        var targetNoticeId = String(data.id || data.noticeId || "").trim().toLowerCase();
+        var nDelRows = nDelSheet.getDataRange().getValues();
+        for (var nrIdx = nDelRows.length - 1; nrIdx >= 1; nrIdx--) {
+          if (String(nDelRows[nrIdx][1]).trim().toLowerCase() === targetNoticeId) {
+            nDelSheet.deleteRow(nrIdx + 1);
+            nDeletedCount++;
+          }
+        }
+      }
+      return ContentService.createTextOutput(JSON.stringify({
+        status: "success",
+        message: nDeletedCount > 0 ? "Notice deleted from cloud" : "Notice not found",
+        deletedCount: nDeletedCount
+      })).setMimeType(ContentService.MimeType.JSON);
+    }
+
+    if (type.indexOf("NOTICE") !== -1) {
+      var nSheet = getOrCreateSheet(ss, "Notices", [
+        "Timestamp", "Notice ID", "Notice Title", "Notice Message", "Assigned Trainers", "Created At", "Updated At"
+      ]);
+      var noticeId = String(data.id || data.noticeId || ("NTC-" + new Date().getTime())).trim();
+      var nTrainersStr = Array.isArray(data.assignedTrainers)
+        ? data.assignedTrainers.join(", ")
+        : String(data.assignedTrainers || "ALL");
+      var nowIso = new Date().toISOString();
+      var createdAtVal = String(data.createdAt || nowIso).trim();
+      var updatedAtVal = String(data.updatedAt || nowIso).trim();
+      var nRowData = [
+        new Date(),
+        noticeId,
+        String(data.title || "").trim(),
+        String(data.message || data.text || "").trim(),
+        nTrainersStr || "ALL",
+        createdAtVal,
+        updatedAtVal
+      ];
+
+      var nUpdated = updateRowIfExistsOrMerge(nSheet, 2, noticeId, nRowData);
+      if (!nUpdated) nSheet.appendRow(nRowData);
+
+      return ContentService.createTextOutput(JSON.stringify({
+        status: "success",
+        message: nUpdated ? "Notice updated in-place" : "Notice published",
+        noticeId: noticeId
       })).setMimeType(ContentService.MimeType.JSON);
     }
 
@@ -1710,5 +1790,10 @@ function setupAllAcademySheets() {
     "Discipline / Category", "Medal / Achievement", "Certificate Number"
   ]);
 
-  return { status: "success", message: "All 10 Academy Master Sheets initialized successfully with orange headers!" };
+  // 11. Notices
+  getOrCreateSheet(ss, "Notices", [
+    "Timestamp", "Notice ID", "Notice Title", "Notice Message", "Assigned Trainers", "Created At", "Updated At"
+  ]);
+
+  return { status: "success", message: "All 11 Academy Master Sheets initialized successfully with orange headers!" };
 }

@@ -1163,6 +1163,11 @@
               <i data-lucide="award" class="w-4 h-4 text-orange-600 group-hover:text-white transition-colors"></i>
               <span class="truncate">Trainers</span>
             </button>
+            <button id="nav-section-notices" onclick="navigateToPage('notices')" class="py-2.5 px-2 rounded-xl sm:rounded-2xl text-[11px] sm:text-sm font-extrabold transition-all duration-300 flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 bg-slate-50 text-slate-800 hover:bg-gradient-to-r hover:from-orange-500 hover:to-amber-500 hover:text-white border-2 border-orange-100 hover:border-orange-500 hover:shadow-lg transform active:scale-95 group relative">
+              <i data-lucide="megaphone" class="w-4 h-4 text-rose-600 group-hover:text-white transition-colors"></i>
+              <span class="truncate">Notices</span>
+              <span id="notices-unread-badge" class="hidden absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded-full text-[9px] font-black bg-red-600 text-white shadow-sm">0</span>
+            </button>
             <button id="nav-section-courses" onclick="navigateToPage('courses')" class="py-2.5 px-2 rounded-xl sm:rounded-2xl text-[11px] sm:text-sm font-extrabold transition-all duration-300 flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 bg-slate-50 text-slate-800 hover:bg-gradient-to-r hover:from-orange-500 hover:to-amber-500 hover:text-white border-2 border-orange-100 hover:border-orange-500 hover:shadow-lg transform active:scale-95 group">
               <i data-lucide="book-marked" class="w-4 h-4 text-orange-600 group-hover:text-white transition-colors"></i>
               <span class="truncate">Courses</span>
@@ -1787,6 +1792,99 @@
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-5" id="admin-competition-cards">
           <!-- Rendered via JS -->
+        </div>
+      </div>
+
+      <!-- ================= PAGE 7: OFFICIAL NOTICES (ADMIN CREATE/EDIT/DELETE + TRAINER READ-ONLY) ================= -->
+      <div id="page-notices" class="hidden space-y-5 animate-page-enter">
+        <div class="bg-white border-2 border-orange-100 rounded-3xl p-5 shadow-md flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+          <div class="flex items-center gap-3">
+            <button onclick="navigateToPage('dashboard')" class="px-4 py-2 bg-orange-50 hover:bg-orange-100 text-orange-800 border border-orange-200 rounded-2xl font-bold text-xs flex items-center gap-1.5 shadow-sm transition cursor-pointer">
+              <i data-lucide="arrow-left" class="w-4 h-4"></i>
+              <span>Back to Dashboard</span>
+            </button>
+            <div>
+              <h2 class="text-xl font-black text-slate-900 flex items-center gap-2">
+                <i data-lucide="megaphone" class="w-6 h-6 text-[#89110f]"></i>
+                <span>Official Academy Notices</span>
+              </h2>
+              <p id="notices-page-subtitle" class="text-xs text-slate-500 font-medium">Create, target, edit &amp; broadcast official directives from Master Admin HQ</p>
+            </div>
+          </div>
+          <span id="notices-total-pill" class="bg-red-50 text-[#89110f] border border-red-200 text-xs font-black px-3.5 py-1.5 rounded-full shadow-sm">
+            0 Active Notices
+          </span>
+        </div>
+
+        <!-- Admin-Only Notice Composer (Strictly Hidden for Trainers) -->
+        <div id="admin-notice-composer-card" class="bg-white border-2 border-[#89110f]/20 rounded-3xl p-5 sm:p-6 shadow-md space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-orange-100 pb-3">
+            <div class="flex items-center gap-2">
+              <span class="p-2 bg-red-50 text-[#89110f] rounded-xl border border-red-200">
+                <i data-lucide="send" class="w-4 h-4"></i>
+              </span>
+              <div>
+                <h3 class="text-base font-black text-slate-900">Publish New Notice</h3>
+                <p class="text-[11px] text-slate-500 font-medium">Type your message on top, select target trainers below, and click Publish Notice</p>
+              </div>
+            </div>
+            <span id="notice-edit-mode-badge" class="hidden text-[11px] font-black uppercase bg-amber-100 text-amber-900 border border-amber-300 px-3 py-1 rounded-full">
+              Editing Existing Notice
+            </span>
+          </div>
+
+          <input type="hidden" id="notice-edit-id" value="">
+
+          <div class="space-y-3">
+            <div>
+              <label for="notice-input-title" class="block text-xs font-extrabold uppercase text-slate-700 mb-1">Notice Subject / Heading (Optional)</label>
+              <input id="notice-input-title" type="text" placeholder="e.g., Uniform Inspection, State Camp Schedule, Exam Reminder..." class="w-full px-4 py-2.5 rounded-xl border-2 border-slate-200 focus:border-[#89110f] focus:outline-none text-sm font-semibold text-slate-900 bg-slate-50/50">
+            </div>
+
+            <div>
+              <label for="notice-input-message" class="block text-xs font-extrabold uppercase text-slate-700 mb-1">Notice Message *</label>
+              <textarea id="notice-input-message" rows="4" placeholder="Write the full official notice message here for selected trainers..." class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-[#89110f] focus:outline-none text-sm font-medium text-slate-900 bg-white resize-y"></textarea>
+            </div>
+          </div>
+
+          <!-- Trainer Multi-Select Target Checklist -->
+          <div class="bg-orange-50/60 border-2 border-orange-100 rounded-2xl p-4 space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <h4 class="text-xs font-black uppercase text-slate-800 flex items-center gap-1.5">
+                  <i data-lucide="users" class="w-4 h-4 text-[#89110f]"></i>
+                  <span>Select Trainers to Receive This Notice *</span>
+                </h4>
+                <p id="notice-selected-count-label" class="text-[11px] font-bold text-[#89110f] mt-0.5">Select All or specific trainers below</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <input id="notice-trainer-search" type="text" oninput="renderNoticeTrainerChecklist()" placeholder="Search trainer or district..." class="px-3 py-1.5 rounded-xl border border-orange-200 bg-white text-xs font-semibold text-slate-800 focus:outline-none focus:border-[#89110f]">
+                <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#89110f] text-white text-xs font-black cursor-pointer shadow-sm hover:bg-red-900 transition">
+                  <input type="checkbox" id="notice-select-all-trainers" onchange="toggleNoticeAllTrainers(this.checked)" class="rounded accent-amber-400 w-3.5 h-3.5">
+                  <span>All Trainers</span>
+                </label>
+              </div>
+            </div>
+
+            <div id="notice-trainers-checklist" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 max-h-60 overflow-y-auto pr-1">
+              <!-- Populated via renderNoticeTrainerChecklist() -->
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-end gap-2 pt-1">
+            <button type="button" id="btn-cancel-notice-edit" onclick="cancelEditAcademyNotice()" class="hidden px-4 py-2.5 rounded-xl border-2 border-slate-300 bg-white hover:bg-slate-100 text-slate-700 font-black text-xs transition cursor-pointer">
+              Cancel Edit
+            </button>
+            <button type="button" id="btn-submit-notice" onclick="submitAcademyNotice()" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#89110f] to-[#b81d18] hover:from-[#700c0b] hover:to-[#89110f] text-white font-black text-xs sm:text-sm shadow-md flex items-center gap-2 transition active:scale-95 cursor-pointer">
+              <i data-lucide="send" class="w-4 h-4"></i>
+              <span>Publish Notice</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Notices Feed (All for Admin, Targeted Only Read-Only for Trainer) -->
+        <div id="notices-list-container" class="space-y-3">
+          <!-- Populated via renderAdminNotices() -->
         </div>
       </div>
 
@@ -7625,6 +7723,13 @@ function setupAllAcademySheets() {
         } catch(e) {}
         return list;
       })(),
+      notices: (() => {
+        try {
+          const raw = localStorage.getItem('yoddha_admin_notices_v1');
+          const list = raw ? JSON.parse(raw) : [];
+          return Array.isArray(list) ? list : [];
+        } catch(e) { return []; }
+      })(),
       competitions: (() => {
         let raw = localStorage.getItem('yoddha_admin_comps_v2') || localStorage.getItem('yoddha_admin_comps');
         let list = raw ? JSON.parse(raw) : [];
@@ -7684,9 +7789,11 @@ function setupAllAcademySheets() {
       safeSaveStorage('yoddha_admin_students_v8', adminState.students);
       safeSaveStorage('yoddha_admin_trainers_v5', adminState.trainers);
       safeSaveStorage('yoddha_admin_courses_v2', adminState.courses);
+      safeSaveStorage('yoddha_admin_notices_v1', adminState.notices || []);
       safeSaveStorage('yoddha_admin_comps_v2', adminState.competitions);
       safeSaveStorage('yoddha_admin_fee', adminState.feeStructure);
       updateTopMetrics();
+      if (typeof updateNoticeUnreadBadge === 'function') updateNoticeUnreadBadge();
     }
 
     // =========================================================================
@@ -8373,17 +8480,31 @@ function setupAllAcademySheets() {
         if (btnVerify) btnVerify.classList.add('hidden');
         if (btnTrainers) btnTrainers.classList.add('hidden');
         if (btnProfile) btnProfile.classList.remove('hidden');
-        if (navGrid) navGrid.className = "grid grid-cols-2 sm:grid-cols-5 lg:grid-cols-5 gap-2 sm:gap-3";
-        if (navBadge) navBadge.innerText = "5 Dedicated Sections";
+        if (navGrid) navGrid.className = "grid grid-cols-3 sm:grid-cols-3 lg:grid-cols-6 gap-2 sm:gap-3";
+        if (navBadge) navBadge.innerText = "6 Dedicated Sections";
         const btnComp = document.getElementById('nav-section-competition');
-        if (btnComp) btnComp.className = "col-span-2 sm:col-span-1 py-2.5 px-2 rounded-xl sm:rounded-2xl text-[11px] sm:text-sm font-extrabold transition-all duration-300 flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 bg-slate-50 text-slate-800 hover:bg-gradient-to-r hover:from-orange-500 hover:to-amber-500 hover:text-white border-2 border-orange-100 hover:border-orange-500 hover:shadow-lg transform active:scale-95 group";
+        if (btnComp) btnComp.className = "py-2.5 px-2 rounded-xl sm:rounded-2xl text-[11px] sm:text-sm font-extrabold transition-all duration-300 flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 bg-slate-50 text-slate-800 hover:bg-gradient-to-r hover:from-orange-500 hover:to-amber-500 hover:text-white border-2 border-orange-100 hover:border-orange-500 hover:shadow-lg transform active:scale-95 group";
       } else {
         if (btnVerify) btnVerify.classList.remove('hidden');
         if (btnTrainers) btnTrainers.classList.remove('hidden');
         if (btnProfile) btnProfile.classList.add('hidden');
-        if (navGrid) navGrid.className = "grid grid-cols-3 sm:grid-cols-3 lg:grid-cols-6 gap-2 sm:gap-3";
-        if (navBadge) navBadge.innerText = "6 Dedicated Pages";
+        if (navGrid) navGrid.className = "grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-7 gap-2 sm:gap-3";
+        if (navBadge) navBadge.innerText = "7 Dedicated Pages";
       }
+
+      const noticeComposerCard = document.getElementById('admin-notice-composer-card');
+      const noticesSubtitle = document.getElementById('notices-page-subtitle');
+      if (noticeComposerCard) {
+        if (isTrainer) noticeComposerCard.classList.add('hidden');
+        else noticeComposerCard.classList.remove('hidden');
+      }
+      if (noticesSubtitle) {
+        noticesSubtitle.textContent = isTrainer
+          ? 'Read-only official notices and directives assigned to your branch by Master Admin HQ'
+          : 'Create, target, edit & broadcast official directives from Master Admin HQ';
+      }
+      if (typeof updateNoticeUnreadBadge === 'function') updateNoticeUnreadBadge();
+      if (typeof renderAdminNotices === 'function' && adminState.currentPage === 'notices') renderAdminNotices();
 
       // Toggle Cloud Sync button in Header (Master Admin Only)
       const btnCloudSync = document.getElementById('btn-cloud-sync');
@@ -8573,7 +8694,7 @@ lucide.createIcons();
       }
 
       adminState.currentPage = pageKey;
-      const allPages = ['dashboard', 'students', 'verification', 'trainers', 'courses', 'growth', 'competition'];
+      const allPages = ['dashboard', 'students', 'verification', 'trainers', 'courses', 'growth', 'competition', 'notices'];
       
       allPages.forEach(p => {
         const pageEl = document.getElementById(`page-${p}`);
@@ -8595,7 +8716,13 @@ lucide.createIcons();
       if (pageKey === 'courses') renderAdminCourses();
       if (pageKey === 'growth') renderGrowthAnalytics();
       if (pageKey === 'competition') renderAdminCompetitions();
+      if (pageKey === 'notices') {
+        if (typeof markVisibleNoticesAsRead === 'function') markVisibleNoticesAsRead(true);
+        if (typeof renderNoticeTrainerChecklist === 'function') renderNoticeTrainerChecklist();
+        if (typeof renderAdminNotices === 'function') renderAdminNotices();
+      }
       if (pageKey === 'dashboard') updateTopMetrics();
+      if (typeof updateNoticeUnreadBadge === 'function') updateNoticeUnreadBadge();
 
       window.scrollTo({ top: 0, behavior: 'smooth' });
       lucide.createIcons();
@@ -18100,6 +18227,543 @@ const iconBox = document.getElementById('exam-banner-icon-box');
       showCloudSyncToast('saved', `✅ Course "${deletedTitle}" permanently deleted from cloud & all trainer panels!`);
     }
 
+    // =========================================================================
+    // OFFICIAL NOTICE BOARD SYSTEM (ADMIN CREATE/EDIT/DELETE + TRAINER READ-ONLY)
+    // =========================================================================
+    let noticeSelectedTrainerSet = new Set();
+    window._lastOpenedUnreadNoticeIds = window._lastOpenedUnreadNoticeIds || new Set();
+    window._recentNoticeLocalOps = window._recentNoticeLocalOps || {};
+
+    function escapeNoticeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function getNoticeRevisionToken(n) {
+      if (!n) return '';
+      return `${String(n.updatedAt || n.createdAt || '').trim()}|${String(n.title || '').trim()}|${String(n.message || '').trim()}`;
+    }
+
+    function getNoticeSeenStorageKey() {
+      const user = (typeof adminState !== 'undefined' && adminState.currentUser) ? adminState.currentUser : { role: 'Admin', id: 'ADMIN-YODDHA-01' };
+      const role = String(user.role || 'Admin').trim().toUpperCase();
+      const uid = String(user.trainerId || user.id || 'ADMIN-YODDHA-01').trim().toUpperCase();
+      return `yoddha_notices_seen_v1_${role}_${uid}`;
+    }
+
+    function readNoticeSeenMap() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(getNoticeSeenStorageKey()) || '{}');
+        return (parsed && typeof parsed === 'object') ? parsed : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function writeNoticeSeenMap(mapObj) {
+      try {
+        localStorage.setItem(getNoticeSeenStorageKey(), JSON.stringify(mapObj || {}));
+      } catch (e) {}
+    }
+
+    function getVisibleNoticesForCurrentUser() {
+      const list = Array.isArray(adminState.notices) ? adminState.notices.slice() : [];
+      const user = adminState.currentUser || { role: 'Admin' };
+      const isTrainer = String(user.role || '').trim().toLowerCase() === 'trainer';
+      const myTrnId = String(user.trainerId || user.id || '').trim().toUpperCase();
+
+      const filtered = list.filter(n => {
+        if (!n || !n.id) return false;
+        if (!isTrainer) return true;
+        const targets = Array.isArray(n.assignedTrainers)
+          ? n.assignedTrainers.map(x => String(x || '').trim().toUpperCase()).filter(Boolean)
+          : [];
+        if (targets.length === 0) return false;
+        return targets.includes('ALL') || (myTrnId && targets.includes(myTrnId));
+      });
+
+      filtered.sort((a, b) => {
+        const ta = Date.parse(a.updatedAt || a.createdAt || '') || 0;
+        const tb = Date.parse(b.updatedAt || b.createdAt || '') || 0;
+        return tb - ta;
+      });
+      return filtered;
+    }
+
+    function getUnreadNoticesForCurrentUser() {
+      const visible = getVisibleNoticesForCurrentUser();
+      const seenMap = readNoticeSeenMap();
+      return visible.filter(n => seenMap[String(n.id)] !== getNoticeRevisionToken(n));
+    }
+
+    function markNoticeAsReadForCurrentUser(notice) {
+      if (!notice || !notice.id) return;
+      const seenMap = readNoticeSeenMap();
+      seenMap[String(notice.id)] = getNoticeRevisionToken(notice);
+      writeNoticeSeenMap(seenMap);
+      updateNoticeUnreadBadge();
+    }
+
+    function markVisibleNoticesAsRead(captureHighlight) {
+      const visible = getVisibleNoticesForCurrentUser();
+      const seenMap = readNoticeSeenMap();
+      if (captureHighlight) {
+        const freshSet = new Set();
+        visible.forEach(n => {
+          if (seenMap[String(n.id)] !== getNoticeRevisionToken(n)) {
+            freshSet.add(String(n.id));
+          }
+        });
+        window._lastOpenedUnreadNoticeIds = freshSet;
+      }
+      visible.forEach(n => {
+        seenMap[String(n.id)] = getNoticeRevisionToken(n);
+      });
+      writeNoticeSeenMap(seenMap);
+      updateNoticeUnreadBadge();
+    }
+
+    function updateNoticeUnreadBadge() {
+      const badge = document.getElementById('notices-unread-badge');
+      const unreadCount = getUnreadNoticesForCurrentUser().length;
+      if (badge) {
+        if (unreadCount > 0) {
+          badge.textContent = String(unreadCount);
+          badge.classList.remove('hidden');
+        } else {
+          badge.textContent = '0';
+          badge.classList.add('hidden');
+        }
+      }
+      const pill = document.getElementById('notices-total-pill');
+      if (pill) {
+        const visibleCount = getVisibleNoticesForCurrentUser().length;
+        pill.textContent = `${visibleCount} ${visibleCount === 1 ? 'Notice' : 'Notices'}`;
+      }
+    }
+
+    function updateNoticeSelectionCountLabel() {
+      const lbl = document.getElementById('notice-selected-count-label');
+      const allBox = document.getElementById('notice-select-all-trainers');
+      if (!lbl) return;
+      if (allBox && allBox.checked) {
+        lbl.textContent = 'Broadcasting to ALL Active & Registered Trainers';
+      } else {
+        const cnt = noticeSelectedTrainerSet.size;
+        lbl.textContent = cnt === 0
+          ? 'Select All Trainers or choose individual Trainers below'
+          : `${cnt} ${cnt === 1 ? 'Trainer' : 'Trainers'} selected to receive this notice`;
+      }
+    }
+
+    function renderNoticeTrainerChecklist() {
+      const container = document.getElementById('notice-trainers-checklist');
+      const allBox = document.getElementById('notice-select-all-trainers');
+      if (!container) return;
+
+      const query = String(document.getElementById('notice-trainer-search')?.value || '').trim().toLowerCase();
+      const trainers = Array.isArray(adminState.trainers) ? adminState.trainers : [];
+      const isAllSelected = Boolean(allBox && allBox.checked);
+
+      const filtered = trainers.filter(t => {
+        if (!query) return true;
+        const name = String(t.fullName || t.name || '').toLowerCase();
+        const tid = String(t.trainerId || t.id || '').toLowerCase();
+        const dist = String(t.district || t.branch || '').toLowerCase();
+        const st = String(t.state || '').toLowerCase();
+        return name.includes(query) || tid.includes(query) || dist.includes(query) || st.includes(query);
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="col-span-full text-center py-4 text-xs font-semibold text-slate-400">No trainers match your search.</div>`;
+        updateNoticeSelectionCountLabel();
+        return;
+      }
+
+      container.innerHTML = filtered.map(t => {
+        const tid = String(t.trainerId || t.id || '').trim().toUpperCase();
+        const tName = escapeNoticeHtml(t.fullName || t.name || tid);
+        const tDist = escapeNoticeHtml(t.district || t.branch || t.state || 'Branch');
+        const checked = isAllSelected || noticeSelectedTrainerSet.has(tid);
+        const isInactive = String(t.status || 'Active').toLowerCase() === 'inactive';
+        return `
+          <label class="flex items-center gap-2.5 p-2.5 rounded-xl border ${checked ? 'border-[#89110f] bg-red-50/70' : 'border-orange-200 bg-white'} cursor-pointer hover:border-[#89110f] transition select-none">
+            <input type="checkbox" class="notice-trn-checkbox rounded accent-[#89110f] w-4 h-4 flex-shrink-0" value="${escapeNoticeHtml(tid)}" ${checked ? 'checked' : ''} onchange="onNoticeSingleTrainerToggle('${escapeNoticeHtml(tid)}', this.checked)">
+            <div class="min-w-0 flex-1">
+              <div class="text-xs font-black text-slate-900 truncate">${tName}</div>
+              <div class="text-[10px] font-semibold text-slate-500 truncate">${escapeNoticeHtml(tid)} • ${tDist} ${isInactive ? '• Inactive' : ''}</div>
+            </div>
+          </label>
+        `;
+      }).join('');
+
+      updateNoticeSelectionCountLabel();
+    }
+
+    function toggleNoticeAllTrainers(isChecked) {
+      if (isChecked) {
+        noticeSelectedTrainerSet.clear();
+        (adminState.trainers || []).forEach(t => {
+          const tid = String(t.trainerId || t.id || '').trim().toUpperCase();
+          if (tid) noticeSelectedTrainerSet.add(tid);
+        });
+      } else {
+        noticeSelectedTrainerSet.clear();
+      }
+      renderNoticeTrainerChecklist();
+    }
+
+    function onNoticeSingleTrainerToggle(trainerId, isChecked) {
+      const tid = String(trainerId || '').trim().toUpperCase();
+      if (!tid) return;
+      if (isChecked) noticeSelectedTrainerSet.add(tid);
+      else noticeSelectedTrainerSet.delete(tid);
+
+      const allBox = document.getElementById('notice-select-all-trainers');
+      if (allBox && !isChecked) allBox.checked = false;
+      updateNoticeSelectionCountLabel();
+    }
+
+    function cancelEditAcademyNotice() {
+      const editIdEl = document.getElementById('notice-edit-id');
+      const titleEl = document.getElementById('notice-input-title');
+      const msgEl = document.getElementById('notice-input-message');
+      const allBox = document.getElementById('notice-select-all-trainers');
+      const modeBadge = document.getElementById('notice-edit-mode-badge');
+      const cancelBtn = document.getElementById('btn-cancel-notice-edit');
+      const submitBtn = document.getElementById('btn-submit-notice');
+
+      if (editIdEl) editIdEl.value = '';
+      if (titleEl) titleEl.value = '';
+      if (msgEl) msgEl.value = '';
+      if (allBox) allBox.checked = false;
+      noticeSelectedTrainerSet.clear();
+      if (modeBadge) modeBadge.classList.add('hidden');
+      if (cancelBtn) cancelBtn.classList.add('hidden');
+      if (submitBtn) {
+        submitBtn.innerHTML = '<i data-lucide="send" class="w-4 h-4"></i><span>Publish Notice</span>';
+      }
+      renderNoticeTrainerChecklist();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function editAcademyNotice(noticeId) {
+      const user = adminState.currentUser || { role: 'Admin' };
+      if (String(user.role || '').trim().toLowerCase() === 'trainer') {
+        alert("Access Restricted: Only Master Admin can edit notices.");
+        return;
+      }
+      const notice = (adminState.notices || []).find(n => String(n.id) === String(noticeId));
+      if (!notice) {
+        alert("Notice not found.");
+        return;
+      }
+
+      const editIdEl = document.getElementById('notice-edit-id');
+      const titleEl = document.getElementById('notice-input-title');
+      const msgEl = document.getElementById('notice-input-message');
+      const allBox = document.getElementById('notice-select-all-trainers');
+      const modeBadge = document.getElementById('notice-edit-mode-badge');
+      const cancelBtn = document.getElementById('btn-cancel-notice-edit');
+      const submitBtn = document.getElementById('btn-submit-notice');
+
+      if (editIdEl) editIdEl.value = notice.id;
+      if (titleEl) titleEl.value = notice.title || '';
+      if (msgEl) msgEl.value = notice.message || '';
+
+      noticeSelectedTrainerSet.clear();
+      const assigned = Array.isArray(notice.assignedTrainers) ? notice.assignedTrainers.map(x => String(x || '').trim().toUpperCase()) : [];
+      if (assigned.includes('ALL')) {
+        if (allBox) allBox.checked = true;
+      } else {
+        if (allBox) allBox.checked = false;
+        assigned.forEach(tid => { if (tid) noticeSelectedTrainerSet.add(tid); });
+      }
+
+      if (modeBadge) modeBadge.classList.remove('hidden');
+      if (cancelBtn) cancelBtn.classList.remove('hidden');
+      if (submitBtn) {
+        submitBtn.innerHTML = '<i data-lucide="save" class="w-4 h-4"></i><span>Update Notice</span>';
+      }
+      renderNoticeTrainerChecklist();
+      const composer = document.getElementById('admin-notice-composer-card');
+      if (composer && composer.scrollIntoView) composer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (window.lucide) lucide.createIcons();
+    }
+
+    async function submitAcademyNotice() {
+      const user = adminState.currentUser || { role: 'Admin' };
+      if (String(user.role || '').trim().toLowerCase() === 'trainer') {
+        alert("Access Restricted: Trainers can only read notices.");
+        return;
+      }
+
+      const editId = String(document.getElementById('notice-edit-id')?.value || '').trim();
+      const title = String(document.getElementById('notice-input-title')?.value || '').trim();
+      const message = String(document.getElementById('notice-input-message')?.value || '').trim();
+      const allBox = document.getElementById('notice-select-all-trainers');
+      const isAll = Boolean(allBox && allBox.checked);
+
+      if (!message) {
+        alert("Please enter the Notice message before submitting.");
+        return;
+      }
+
+      const assignedTrainers = isAll ? ['ALL'] : Array.from(noticeSelectedTrainerSet).filter(Boolean);
+      if (assignedTrainers.length === 0) {
+        alert("Please select at least one Trainer (or check 'All Trainers') to send this notice.");
+        return;
+      }
+
+      const nowIso = new Date().toISOString();
+      if (!Array.isArray(adminState.notices)) adminState.notices = [];
+
+      let savedNotice = null;
+      const isEdit = Boolean(editId);
+      if (isEdit) {
+        const idx = adminState.notices.findIndex(n => String(n.id) === editId);
+        const existing = idx !== -1 ? adminState.notices[idx] : null;
+        savedNotice = {
+          id: editId,
+          noticeId: editId,
+          title: title || 'Official Notice',
+          message: message,
+          assignedTrainers: assignedTrainers,
+          createdAt: (existing && existing.createdAt) ? existing.createdAt : nowIso,
+          updatedAt: nowIso
+        };
+        if (idx !== -1) adminState.notices[idx] = savedNotice;
+        else adminState.notices.unshift(savedNotice);
+      } else {
+        const newId = 'NTC-' + Date.now();
+        savedNotice = {
+          id: newId,
+          noticeId: newId,
+          title: title || 'Official Notice',
+          message: message,
+          assignedTrainers: assignedTrainers,
+          createdAt: nowIso,
+          updatedAt: nowIso
+        };
+        adminState.notices.unshift(savedNotice);
+      }
+
+      window._recentNoticeLocalOps[savedNotice.id] = { op: 'upsert', notice: savedNotice, ts: Date.now() };
+      markNoticeAsReadForCurrentUser(savedNotice);
+      saveAdminState();
+      cancelEditAcademyNotice();
+      renderAdminNotices();
+      updateNoticeUnreadBadge();
+
+      showCloudSyncToast('saving', isEdit ? 'Updating notice on Central Cloud...' : 'Publishing notice to selected Trainers...');
+      await syncToCloudServer({
+        type: isEdit ? 'NOTICE_UPDATE' : 'NOTICE_CREATE',
+        action: isEdit ? 'updateNotice' : 'createNotice',
+        id: savedNotice.id,
+        noticeId: savedNotice.id,
+        title: savedNotice.title,
+        message: savedNotice.message,
+        assignedTrainers: savedNotice.assignedTrainers,
+        createdAt: savedNotice.createdAt,
+        updatedAt: savedNotice.updatedAt
+      }, false);
+
+      if (typeof window.broadcastPortalChange === 'function') {
+        window.broadcastPortalChange();
+      }
+      showCloudSyncToast('saved', isEdit ? 'Notice updated across selected Trainers!' : 'Notice published to selected Trainers!');
+    }
+
+    async function deleteAcademyNotice(noticeId) {
+      const user = adminState.currentUser || { role: 'Admin' };
+      if (String(user.role || '').trim().toLowerCase() === 'trainer') {
+        alert("Access Restricted: Only Master Admin can delete notices.");
+        return;
+      }
+
+      const target = (adminState.notices || []).find(n => String(n.id) === String(noticeId));
+      if (!target) {
+        alert("Notice not found.");
+        return;
+      }
+
+      if (!confirm(`Delete this notice permanently?\n\n"${target.title || 'Official Notice'}"\n\nIt will be removed from Admin and all Trainer Notice boxes.`)) {
+        return;
+      }
+
+      const targetId = String(target.id);
+      window._recentNoticeLocalOps[targetId] = { op: 'delete', ts: Date.now() };
+      adminState.notices = (adminState.notices || []).filter(n => String(n.id) !== targetId);
+
+      if (String(document.getElementById('notice-edit-id')?.value || '') === targetId) {
+        cancelEditAcademyNotice();
+      }
+
+      saveAdminState();
+      renderAdminNotices();
+      updateNoticeUnreadBadge();
+
+      showCloudSyncToast('saving', 'Deleting notice from Central Cloud...');
+      await syncToCloudServer({
+        type: 'NOTICE_DELETE',
+        action: 'deleteNotice',
+        id: targetId,
+        noticeId: targetId
+      }, false);
+
+      if (typeof window.broadcastPortalChange === 'function') {
+        window.broadcastPortalChange();
+      }
+      showCloudSyncToast('saved', 'Notice deleted from Admin & Trainer portals!');
+    }
+
+    function renderAdminNotices() {
+      const container = document.getElementById('notices-list-container');
+      if (!container) return;
+
+      const user = adminState.currentUser || { role: 'Admin' };
+      const isTrainer = String(user.role || '').trim().toLowerCase() === 'trainer';
+      const isAdmin = !isTrainer;
+      const visibleNotices = getVisibleNoticesForCurrentUser();
+      const trainerMap = new Map(
+        (adminState.trainers || []).map(t => [String(t.trainerId || t.id || '').trim().toUpperCase(), t])
+      );
+
+      updateNoticeUnreadBadge();
+
+      if (visibleNotices.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white border-2 border-dashed border-orange-200 rounded-3xl p-10 text-center space-y-2.5">
+            <i data-lucide="megaphone" class="w-12 h-12 text-orange-300 mx-auto"></i>
+            <h3 class="text-base font-black text-slate-700">No Official Notices Yet</h3>
+            <p class="text-xs text-slate-500 max-w-md mx-auto">
+              ${isAdmin
+                ? 'Use the composer above to write a message, select target trainers, and publish an official notice.'
+                : 'No official notices have been issued to your trainer account by Master Admin HQ yet.'}
+            </p>
+          </div>
+        `;
+        if (window.lucide) lucide.createIcons();
+        return;
+      }
+
+      container.innerHTML = visibleNotices.map(n => {
+        const nid = String(n.id);
+        const safeId = escapeNoticeHtml(nid);
+        const safeTitle = escapeNoticeHtml(n.title || 'Official Notice');
+        const safeMsgHtml = escapeNoticeHtml(n.message || '').replace(/\r?\n/g, '<br>');
+        const isFresh = window._lastOpenedUnreadNoticeIds && window._lastOpenedUnreadNoticeIds.has(nid);
+
+        const createdDate = n.createdAt ? new Date(n.createdAt) : null;
+        const dateStr = (createdDate && !isNaN(createdDate.getTime()))
+          ? createdDate.toLocaleString('en-IN', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })
+          : '';
+        const isEdited = Boolean(n.updatedAt && n.createdAt && n.updatedAt !== n.createdAt);
+
+        const targets = Array.isArray(n.assignedTrainers) ? n.assignedTrainers.map(x => String(x || '').trim().toUpperCase()).filter(Boolean) : [];
+        const isAll = targets.includes('ALL');
+        let targetBadgesHtml = '';
+        if (isAdmin) {
+          if (isAll) {
+            targetBadgesHtml = '<span class="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-red-50 text-[#89110f] border border-red-200">Sent To: All Trainers</span>';
+          } else {
+            targetBadgesHtml = targets.map(tid => {
+              const tr = trainerMap.get(tid);
+              const label = tr ? `${tr.fullName || tr.name} (${tid})` : tid;
+              return `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-orange-50 text-orange-900 border border-orange-200">${escapeNoticeHtml(label)}</span>`;
+            }).join('');
+          }
+        } else {
+          targetBadgesHtml = isAll
+            ? '<span class="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-red-50 text-[#89110f] border border-red-200">Broadcast: All Trainers</span>'
+            : '<span class="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-emerald-50 text-emerald-800 border border-emerald-200">Assigned to Your Branch</span>';
+        }
+
+        const adminActionsHtml = isAdmin ? `
+          <div class="flex items-center gap-1.5 flex-shrink-0">
+            <button type="button" data-notice-edit="${safeId}" onclick="editAcademyNotice('${safeId}')" class="px-2.5 py-1.5 bg-orange-50 hover:bg-orange-100 border border-orange-300 text-orange-900 rounded-xl font-black text-xs flex items-center gap-1 transition cursor-pointer">
+              <i data-lucide="edit-3" class="w-3.5 h-3.5 text-orange-600"></i>
+              <span>Edit</span>
+            </button>
+            <button type="button" data-notice-delete="${safeId}" onclick="deleteAcademyNotice('${safeId}')" class="px-2.5 py-1.5 bg-red-50 hover:bg-red-100 border border-red-200 text-red-700 rounded-xl font-black text-xs flex items-center gap-1 transition cursor-pointer">
+              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+              <span>Delete</span>
+            </button>
+          </div>
+        ` : `
+          <span class="px-2.5 py-1 rounded-xl bg-slate-100 text-slate-600 text-[10px] font-black uppercase border border-slate-200 flex-shrink-0">Read Only</span>
+        `;
+
+        return `
+          <div class="bg-white border-2 ${isFresh ? 'border-[#89110f] shadow-lg' : 'border-orange-100 shadow-sm'} rounded-3xl p-4 sm:p-5 space-y-3 transition hover:border-orange-300" data-notice-card="${safeId}">
+            <div class="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-3">
+              <div class="min-w-0 flex-1 space-y-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="p-1.5 bg-red-50 text-[#89110f] rounded-lg border border-red-200">
+                    <i data-lucide="megaphone" class="w-4 h-4"></i>
+                  </span>
+                  <h3 class="text-base font-black text-slate-900">${safeTitle}</h3>
+                  ${isFresh ? '<span class="px-2 py-0.5 rounded-full text-[9px] font-black uppercase bg-red-600 text-white">New</span>' : ''}
+                  ${isEdited ? '<span class="px-2 py-0.5 rounded-full text-[9px] font-bold uppercase bg-amber-100 text-amber-800 border border-amber-300">Updated</span>' : ''}
+                </div>
+                <p class="text-[11px] font-semibold text-slate-400">Issued by Master Admin HQ ${dateStr ? '• ' + escapeNoticeHtml(dateStr) : ''}</p>
+              </div>
+              ${adminActionsHtml}
+            </div>
+
+            <div class="bg-orange-50/40 border border-orange-100 rounded-2xl p-3.5 text-sm font-semibold text-slate-800 leading-relaxed">
+              ${safeMsgHtml}
+            </div>
+
+            <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
+              ${targetBadgesHtml}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function processRealtimeNoticeAlerts(prevNotices, nextNotices) {
+      if (!adminState.currentUser || !Array.isArray(nextNotices)) return;
+      const isTrainer = String(adminState.currentUser.role || '').trim().toLowerCase() === 'trainer';
+      if (!isTrainer) return;
+      const prevTokens = new Map((Array.isArray(prevNotices) ? prevNotices : []).map(n => [String(n.id), getNoticeRevisionToken(n)]));
+      const seenMap = readNoticeSeenMap();
+      const visibleNow = getVisibleNoticesForCurrentUser();
+      const notifiedKey = getNoticeSeenStorageKey() + '_toast';
+      let toastedMap = {};
+      try { toastedMap = JSON.parse(localStorage.getItem(notifiedKey) || '{}') || {}; } catch (e) { toastedMap = {}; }
+
+      let newlyArrived = null;
+      visibleNow.forEach(n => {
+        const nid = String(n.id);
+        const tok = getNoticeRevisionToken(n);
+        if (seenMap[nid] !== tok && prevTokens.get(nid) !== tok && toastedMap[nid] !== tok) {
+          toastedMap[nid] = tok;
+          if (!newlyArrived) newlyArrived = n;
+        }
+      });
+
+      try { localStorage.setItem(notifiedKey, JSON.stringify(toastedMap)); } catch (e) {}
+      if (newlyArrived && adminState.currentPage !== 'notices') {
+        if (typeof window.showRealtimePortalToast === 'function') {
+          window.showRealtimePortalToast({
+            id: 'notice_' + newlyArrived.id,
+            kind: 'approved',
+            title: newlyArrived.title || 'New Notice from Admin HQ',
+            body: String(newlyArrived.message || '').slice(0, 140),
+            targetPage: 'notices'
+          });
+        }
+      }
+    }
+
     function handleAdminCreateCourse(e) {
       e.preventDefault();
       try {
@@ -18857,6 +19521,43 @@ const iconBox = document.getElementById('exam-banner-icon-box');
             localStorage.setItem('yoddha_admin_courses_v2', JSON.stringify(adminState.courses));
           }
 
+          // 5B. Live Sync Official Notices from Google Sheet (preserving local writes for 10s while server commits)
+          if (Array.isArray(data.notices)) {
+            const prevNoticesSnapshot = Array.isArray(adminState.notices) ? adminState.notices.slice() : [];
+            const ops = window._recentNoticeLocalOps || {};
+            const nowMs = Date.now();
+            const mergedMap = new Map();
+            data.notices.forEach(n => {
+              if (!n || !n.id) return;
+              const oid = String(n.id);
+              const recent = ops[oid];
+              if (recent && (nowMs - recent.ts) < 10000) {
+                if (recent.op === 'delete') return;
+                if (recent.op === 'upsert' && recent.notice) {
+                  mergedMap.set(oid, recent.notice);
+                  return;
+                }
+              }
+              mergedMap.set(oid, n);
+            });
+            Object.keys(ops).forEach(oid => {
+              const recent = ops[oid];
+              if ((nowMs - recent.ts) >= 10000) {
+                delete ops[oid];
+              } else if (recent.op === 'upsert' && recent.notice && !mergedMap.has(oid)) {
+                mergedMap.set(oid, recent.notice);
+              }
+            });
+            adminState.notices = Array.from(mergedMap.values());
+            localStorage.setItem('yoddha_admin_notices_v1', JSON.stringify(adminState.notices));
+            if (typeof processRealtimeNoticeAlerts === 'function') {
+              try { processRealtimeNoticeAlerts(prevNoticesSnapshot, adminState.notices); } catch (nErr) {}
+            }
+            if (adminState.currentPage === 'notices' && typeof markVisibleNoticesAsRead === 'function') {
+              markVisibleNoticesAsRead(false);
+            }
+          }
+
           // 6. Live Sync Competitions & Tournament Athletes from Google Sheet
           if (Array.isArray(data.tournamentEntries)) {
             adminState.tournamentEntries = data.tournamentEntries;
@@ -18983,6 +19684,8 @@ const iconBox = document.getElementById('exam-banner-icon-box');
           renderAdminStudents();
           renderAdminTrainers();
           renderAdminCourses();
+          renderAdminNotices();
+          updateNoticeUnreadBadge();
           renderAdminCompetitions();
           renderVerificationQueue();
           if (typeof updatePortalNotifUI === 'function') updatePortalNotifUI();
@@ -19466,7 +20169,7 @@ const iconBox = document.getElementById('exam-banner-icon-box');
             </div>
             <p class="text-[11px] font-semibold text-slate-700 mt-0.5 leading-snug">${item.body}</p>
             <div class="mt-2 flex items-center gap-2">
-              <button type="button" class="px-2.5 py-1 rounded-lg ${isApproved ? 'bg-emerald-600 hover:bg-emerald-700' : 'bg-[#89110f] hover:bg-red-900'} text-white text-[10px] font-black uppercase cursor-pointer" data-notif-action>${isApproved ? 'Open Students' : 'Verify &amp; Approve'}</button>
+              <button type="button" class="px-2.5 py-1 rounded-lg ${isApproved ? 'bg-emerald-600 hover:bg-emerald-700' : 'bg-[#89110f] hover:bg-red-900'} text-white text-[10px] font-black uppercase cursor-pointer" data-notif-action>${item.targetPage === 'notices' ? 'Open Notice' : (isApproved ? 'Open Students' : 'Verify &amp; Approve')}</button>
             </div>
           </div>
         `;
@@ -19483,6 +20186,7 @@ const iconBox = document.getElementById('exam-banner-icon-box');
         if (window.lucide) window.lucide.createIcons();
         setTimeout(() => { try { card.remove(); } catch (e) {} }, 12000);
       }
+      window.showRealtimePortalToast = showRealtimePortalToast;
 
       window.requestPortalNotificationPermission = async function () {
         if (typeof Notification === 'undefined') {
