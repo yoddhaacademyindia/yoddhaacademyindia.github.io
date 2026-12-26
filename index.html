@@ -6051,7 +6051,7 @@ function setupAllAcademySheets() {
           </div>
           <div class="min-w-0">
             <h3 class="text-sm sm:text-lg font-black font-rajdhani uppercase tracking-wide truncate">
-              PRACTICAL LEVEL EXAM & 2-MIN AI LATHI ASSESSMENT
+              PRACTICAL LEVEL EXAM & 2:30-MIN HQ VIDEO ASSESSMENT
             </h3>
             <p class="text-[10px] sm:text-xs text-orange-100 font-medium truncate" id="exam-modal-subtitle">
               Yoddha Academy India • 100 Marks Level Promotion Evaluation
@@ -6088,9 +6088,9 @@ function setupAllAcademySheets() {
               <div class="w-14 h-14 rounded-full bg-orange-500/20 text-orange-400 flex items-center justify-center border border-orange-500/30 animate-pulse">
                 <i data-lucide="video-off" class="w-7 h-7"></i>
               </div>
-              <h4 class="text-sm font-bold text-orange-300">Live AI Simulation Mode Active</h4>
+              <h4 class="text-sm font-bold text-orange-300">Live HQ Video Backup Mode Active</h4>
               <p class="text-[11px] text-slate-400 max-w-xs leading-relaxed">
-                Webcam stream simulated. The AI Motion Engine is actively tracking simulated Lathi rotation & strike form.
+                Camera preview unavailable. Retry camera to record &amp; send your practical Lathi video to Headquarters for 72-Hour review.
               </p>
               <button onclick="startExamCamera()" class="mt-2 px-3 py-1 bg-orange-600 hover:bg-orange-700 text-white rounded-xl text-xs font-bold transition flex items-center gap-1">
                 <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Retry Webcam
@@ -6101,7 +6101,7 @@ function setupAllAcademySheets() {
             <div class="absolute top-2 inset-x-2 sm:top-3 sm:inset-x-3 flex justify-between items-center pointer-events-none z-10">
               <span class="inline-flex items-center gap-1.5 bg-black/80 backdrop-blur-md text-emerald-400 text-[9.5px] sm:text-xs font-black px-2.5 sm:px-3 py-1 rounded-full border border-emerald-500/50 shadow-lg">
                 <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-                <span>AI VISION ENGINE ON</span>
+                <span>HQ VIDEO RECORDING ON</span>
               </span>
 
               <!-- Big 2:30-Minute Timer Pill -->
@@ -6142,7 +6142,7 @@ function setupAllAcademySheets() {
             <!-- Bottom HUD Overlay: Telemetry & Scanner Status (Clean, no fluctuating numbers!) -->
             <div class="absolute bottom-2 sm:bottom-3 inset-x-2 sm:inset-x-3 bg-black/85 backdrop-blur-md rounded-xl p-2 sm:p-2.5 border border-white/15 flex justify-around text-center text-white pointer-events-none z-10 shadow-lg">
               <div>
-                <p class="text-[8.5px] sm:text-[9px] uppercase tracking-wider text-slate-400 font-bold">AI Motion Scanner</p>
+                <p class="text-[8.5px] sm:text-[9px] uppercase tracking-wider text-slate-400 font-bold">HQ Video Upload</p>
                 <p class="text-xs sm:text-sm font-black font-mono text-emerald-400 flex items-center justify-center gap-1">
                   <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
                   <span id="ai-scanner-status">ACTIVE RECORDING</span>
@@ -6183,25 +6183,25 @@ function setupAllAcademySheets() {
           <div class="space-y-3">
             <div class="border-b border-slate-200 pb-2">
               <h4 class="text-xs sm:text-sm font-black text-slate-900 uppercase">Dual Evaluation (100 Marks Total)</h4>
-              <p class="text-[11px] text-slate-500 font-medium">AI Motion Engine (50 Marks) + Certified Trainer (50 Marks)</p>
+              <p class="text-[11px] text-slate-500 font-medium">Headquarters Video Review (50 Marks) + Certified Trainer (50 Marks)</p>
             </div>
 
-            <!-- 1. AI AUTOMATED SILENT MOTION ENGINE (50 MARKS - SILENT DURING TEST) -->
+            <!-- 1. HEADQUARTERS VIDEO ASSESSMENT (50 MARKS - AWARDED AFTER 72-HOUR REVIEW) -->
             <div class="bg-white border-2 border-orange-200 rounded-xl p-3 shadow-xs space-y-1.5">
               <div class="flex justify-between items-center">
                 <span class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
-                  <i data-lucide="activity" class="w-4 h-4 text-orange-600"></i>
-                  <span>1. AI Practical Movement Engine:</span>
+                  <i data-lucide="video" class="w-4 h-4 text-orange-600"></i>
+                  <span>1. Headquarters Video Assessment:</span>
                 </span>
                 <span id="ai-score-number" class="hidden">--</span>
               </div>
               <div class="p-2.5 bg-orange-50/70 border border-orange-200/80 rounded-xl space-y-1">
                 <p class="text-[11px] font-bold text-orange-950 flex items-center gap-1.5">
                   <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
-                  <span id="ai-live-tier-desc">AI Vision Scanner: Active (Offscreen 5 FPS)</span>
+                  <span id="ai-live-tier-desc">Video Recording Active • Upload to Central HQ</span>
                 </p>
                 <p class="text-[10px] text-slate-600 leading-relaxed" id="ai-score-status-desc">
-                  Candidate weapon velocity, body posture balance and rotation continuity are recorded silently in background.
+                  Record and send the practical performance video. This video will upload to Central Headquarters, and marks out of 50 will be awarded after 72 Hours of HQ video review.
                 </p>
               </div>
             </div>
@@ -6228,14 +6228,14 @@ function setupAllAcademySheets() {
               </div>
             </div>
 
-            <!-- 3. CENTRAL HQ 24-HOUR REVIEW NOTE -->
+            <!-- 3. CENTRAL HQ 72-HOUR VIDEO REVIEW NOTE -->
             <div class="bg-gradient-to-tr from-amber-50 to-orange-50 border-2 border-amber-300 rounded-xl p-3 text-center space-y-1 shadow-sm">
               <span class="text-[11px] font-bold uppercase tracking-wider text-amber-950 flex items-center justify-center gap-1.5">
                 <i data-lucide="shield-check" class="w-4 h-4 text-orange-600"></i>
-                <span>Central HQ 24-Hour Review Protocol</span>
+                <span>Central HQ 72-Hour Video Review Protocol</span>
               </span>
               <p class="text-[10px] text-slate-600 font-medium leading-relaxed">
-                Clicking <strong>Export to Headquarter</strong> submits the evaluation. The <strong>Level Up</strong> application unlocks immediately. Certified marks & official certificate unlock after 24 hours.
+                Record the practical video and click <strong>Export to Headquarter</strong>. Your video is sent to Headquarters for inspection—HQ awards marks out of 50 after <strong>72 Hours</strong> and your Certified Trainer gives marks out of 50.
               </p>
             </div>
           </div>
@@ -10020,7 +10020,7 @@ lucide.createIcons();
         if (histEntry) {
           const h = histEntry;
           submittedAt = h.submittedAt || null;
-          expiresAt = h.expiresAt || (submittedAt ? submittedAt + 86400000 : null);
+          expiresAt = h.expiresAt || (submittedAt ? submittedAt + (72 * 60 * 60 * 1000) : null);
 
           if (h.status === 'UNDER_HQ_REVIEW') {
             if (expiresAt && Date.now() >= expiresAt) {
@@ -11250,7 +11250,7 @@ lucide.createIcons();
         if (!expiresAt) return;
         const diff = expiresAt - Date.now();
         if (diff <= 0) {
-          el.innerHTML = '<span class="text-emerald-700 font-bold">✅ 24h Review Period Complete (Approved)</span>';
+          el.innerHTML = '<span class="text-emerald-700 font-bold">✅ 72h HQ Video Review Complete (Approved)</span>';
           const studentId = el.getAttribute('data-student-id');
           const lvlNum = parseInt(el.getAttribute('data-level-num'));
           if (studentId && lvlNum) {
@@ -11258,7 +11258,7 @@ lucide.createIcons();
           }
         } else {
           const timeStr = formatRemainingTime(diff);
-          el.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-500 animate-ping"></span><span>⏳ Under HQ Verification (${timeStr} remaining)</span>`;
+          el.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-500 animate-ping"></span><span>⏳ Under HQ Video Review (${timeStr} remaining)</span>`;
         }
       });
     }
@@ -11375,7 +11375,7 @@ lucide.createIcons();
             marksHtml = `
               <div id="marks-display-${s.studentId}-${lvl.num}" class="flex flex-wrap items-center gap-2 sm:gap-2.5 text-xs">
                 <span class="px-2.5 py-0.5 bg-white border border-emerald-300 rounded-lg font-mono font-bold text-emerald-900 shadow-2xs">
-                  🤖 Live AI Camera: <strong id="val-ai-${s.studentId}-${lvl.num}" class="text-emerald-700">${lvl.aiScore ?? 45}/50</strong>
+                  🎥 HQ Video Mark: <strong id="val-ai-${s.studentId}-${lvl.num}" class="text-emerald-700">${lvl.aiScore ?? 45}/50</strong>
                 </span>
                 <span class="px-2.5 py-0.5 bg-white border border-emerald-300 rounded-lg font-mono font-bold text-emerald-900 shadow-2xs">
                   🥋 Trainer Mark: <strong id="val-tr-${s.studentId}-${lvl.num}" class="text-emerald-700">${lvl.trainerScore ?? 46}/50</strong>
@@ -11394,7 +11394,7 @@ lucide.createIcons();
               </div>
               <!-- Hidden Admin Inline Edit Box -->
               <div id="marks-edit-box-${s.studentId}-${lvl.num}" class="hidden flex flex-wrap items-center gap-2 p-2 bg-amber-50 border border-amber-300 rounded-xl mt-1 text-xs">
-                <span class="font-bold text-slate-700">AI /50:</span>
+                <span class="font-bold text-slate-700">HQ Video /50:</span>
                 <input type="number" id="input-ai-${s.studentId}-${lvl.num}" min="0" max="50" value="${lvl.aiScore || 45}" class="w-14 bg-white border border-amber-400 rounded px-1.5 py-0.5 font-mono font-bold text-xs">
                 <span class="font-bold text-slate-700">Trainer /50:</span>
                 <input type="number" id="input-tr-${s.studentId}-${lvl.num}" min="0" max="50" value="${lvl.trainerScore || 46}" class="w-14 bg-white border border-amber-400 rounded px-1.5 py-0.5 font-mono font-bold text-xs">
@@ -11411,7 +11411,7 @@ lucide.createIcons();
             `;
           } else if (lvl.status === 'UNDER_HQ_REVIEW') {
             borderClass = 'border-amber-400 bg-amber-50/70 shadow-xs ring-1 ring-amber-300';
-            const expTime = lvl.expiresAt || (lvl.submittedAt ? lvl.submittedAt + 86400000 : Date.now() + 86400000);
+            const expTime = lvl.expiresAt || (lvl.submittedAt ? lvl.submittedAt + 259200000 : Date.now() + 259200000);
             const diff = Math.max(0, expTime - Date.now());
             const timeStr = formatRemainingTime(diff);
 
@@ -11422,9 +11422,9 @@ lucide.createIcons();
                       data-level-num="${lvl.num}"
                       data-expires-at="${expTime}">
                   <span class="w-2 h-2 rounded-full bg-amber-500 animate-ping"></span>
-                  <span>⏳ Under HQ Verification (${timeStr} remaining)</span>
+                  <span>⏳ Under HQ Video Review (${timeStr} remaining)</span>
                 </span>
-                <span class="text-[10.5px] text-amber-800 font-semibold italic">Certified marks and certificate unlock after 24h</span>
+                <span class="text-[10.5px] text-amber-800 font-semibold italic">HQ video marks (out of 50) and certificate unlock after 72 Hours</span>
                 ${isAdmin ? `
                   <button type="button" onclick="instantApproveLevelExam('${s.studentId}', ${lvl.num})" class="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[10px] rounded-lg shadow-xs flex items-center gap-1 transition active:scale-95 cursor-pointer" title="Master Admin: Override & Instant Approve">
                     <i data-lucide="zap" class="w-3 h-3 text-yellow-300"></i>
@@ -11437,7 +11437,7 @@ lucide.createIcons();
               <div class="flex items-center gap-2">
                 <span class="px-3 py-1.5 bg-amber-100 border border-amber-300 text-amber-900 font-extrabold text-xs rounded-xl flex items-center gap-1.5 shadow-2xs">
                   <i data-lucide="clock" class="w-3.5 h-3.5 text-amber-600"></i>
-                  <span>24h Review Active</span>
+                  <span>72h HQ Review</span>
                 </span>
                 ${(s.examStatus === 'PASSED_PENDING_LEVELUP') ? `
                   <button type="button" onclick="closeModal('modal-student-record'); openLevelUpFormModal('${s.studentId}')" class="px-3.5 py-1.5 bg-gradient-to-r from-emerald-500 via-teal-500 to-emerald-600 hover:from-emerald-600 text-white font-black text-xs rounded-xl shadow-xs animate-bounce flex items-center gap-1 whitespace-nowrap cursor-pointer">
@@ -12726,7 +12726,7 @@ const iconBox = document.getElementById('exam-banner-icon-box');
         if (barEl) barEl.style.width = '0%';
 
         const aiDescEl = document.getElementById('ai-score-status-desc');
-        if (aiDescEl) aiDescEl.innerText = "⏳ AI will calculate the candidate's practical performance score out of 50 when the 2:30 timer finishes.";
+        if (aiDescEl) aiDescEl.innerText = "Record and send the practical performance video. This video will upload to Central Headquarters, and HQ will review the video to award marks out of 50 after 72 Hours.";
 
         const rpmEl = document.getElementById('ai-live-rpm');
         if (rpmEl) rpmEl.innerText = "0";
@@ -13051,7 +13051,7 @@ const iconBox = document.getElementById('exam-banner-icon-box');
 
       const aiDescEl = document.getElementById('ai-score-status-desc');
       if (aiDescEl) {
-        aiDescEl.innerHTML = '✅ <strong class="text-emerald-700">Motion Evaluation Complete:</strong> Movement recorded & calibrated silently for Central HQ export.';
+        aiDescEl.innerHTML = '✅ <strong class="text-emerald-700">Video Recorded &amp; Ready:</strong> Practical video will upload to Central Headquarters. HQ will review the video and award marks out of 50 after 72 Hours.';
       }
 
       const trCard = document.getElementById('trainer-eval-card');
@@ -13061,7 +13061,7 @@ const iconBox = document.getElementById('exam-banner-icon-box');
 
       lucide.createIcons();
 
-      alert("✅ 2:30-Minute Practical Examination Complete!\n\nCandidate motion has been evaluated.\n\n🥋 Certified Trainer: Please enter your score out of 50 in the box below, then click '[ 📤 Export to Headquarter ]'.");
+      alert("✅ 2:30-Minute Practical Video Recorded!\n\nThis video will upload to Central Headquarters, and HQ will inspect the video to give marks out of 50 after 72 Hours.\n\n🥋 Certified Trainer: Please enter your practical score out of 50, then click '[ 📤 Export to Headquarter ]'.");
     }
 
     function setTrainerScorePreset(val) {
@@ -13105,7 +13105,7 @@ const iconBox = document.getElementById('exam-banner-icon-box');
       const user = adminState.currentUser || { name: 'Certified Trainer', id: 'YAI-TR-001' };
 
       const submittedAt = Date.now();
-      const expiresAt = submittedAt + (24 * 60 * 60 * 1000); // 24 hours
+      const expiresAt = submittedAt + (72 * 60 * 60 * 1000); // 72 hours HQ video review
 
       s.lastExam = {
         examDate: new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }),
@@ -13242,7 +13242,7 @@ const iconBox = document.getElementById('exam-banner-icon-box');
         timestamp: new Date().toISOString()
       });
 
-      alert(`✅ Official Level ${levelNum} Marks Updated by Admin:\n\nAI Vision: ${newAi} / 50\nTrainer Mark: ${newTr} / 50\nGrand Total: ${newTotal} / 100`);
+      alert(`✅ Official Level ${levelNum} Marks Updated by Admin:\n\nHQ Video Mark: ${newAi} / 50\nTrainer Mark: ${newTr} / 50\nGrand Total: ${newTotal} / 100`);
       openStudentCompetitionRecord(studentId);
     }
 
