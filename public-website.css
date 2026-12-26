@@ -165,13 +165,26 @@ html {
   100% { transform: translateX(-50%); }
 }
 
-/* Hero Ambient Orbs */
+/* Top Scroll Progress Bar */
+#pub-scroll-progress {
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 0.08s linear;
+}
+
+/* Subtle Ambient Floating Orbs */
+@keyframes yaiOrbFloat {
+  0%, 100% { transform: translate(0px, 0px) scale(1); }
+  50% { transform: translate(18px, -16px) scale(1.06); }
+}
+
 .yai-orb {
   position: absolute;
   border-radius: 9999px;
   filter: blur(70px);
   pointer-events: none;
   z-index: 0;
+  animation: yaiOrbFloat 9s ease-in-out infinite;
 }
 
 /* Perched 3D Lion Mascots on Website Boxes (Small, crisp, natural aspect, strictly on top of boxes) */
@@ -221,14 +234,63 @@ html {
   50% { box-shadow: 0 14px 32px rgba(37, 211, 102, 0.55), 0 0 0 12px rgba(37, 211, 102, 0); }
 }
 
-/* Subtle Mascot Idle Breath */
+/* Subtle Varied Lion Mascot Animations Across Sections */
 @keyframes yaiLionGentleBob {
   0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-5px); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes yaiLionSway {
+  0%, 100% { transform: rotate(-2.5deg) translateY(0px); }
+  50% { transform: rotate(2.5deg) translateY(-4px); }
+}
+
+@keyframes yaiLionPlayfulHop {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  35% { transform: translateY(-8px) scale(1.03); }
+  65% { transform: translateY(-2px) scale(0.99); }
+}
+
+@keyframes yaiLionCelebrate {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  25% { transform: translateY(-7px) rotate(-3deg); }
+  75% { transform: translateY(-5px) rotate(3deg); }
 }
 
 .yai-box-lion-hero {
-  animation: yaiLionGentleBob 3.6s ease-in-out infinite;
+  animation: yaiLionGentleBob 3.2s ease-in-out infinite;
+}
+
+#sec-about .yai-box-lion,
+#sec-contact .yai-box-lion,
+#sec-join .yai-box-lion {
+  animation: yaiLionSway 3.8s ease-in-out infinite;
+}
+
+#pub-programs-grid .yai-box-lion {
+  animation: yaiLionPlayfulHop 3.2s ease-in-out infinite;
+}
+
+#pub-schools-grid .yai-box-lion {
+  animation: yaiLionSway 3.6s ease-in-out infinite;
+}
+
+#sec-achievements .yai-box-lion {
+  animation: yaiLionCelebrate 2.8s ease-in-out infinite;
+}
+
+.yai-lion-delay-1 { animation-delay: 0.35s !important; }
+.yai-lion-delay-2 { animation-delay: 0.7s !important; }
+.yai-lion-delay-3 { animation-delay: 1.05s !important; }
+
+/* Why Choose Us Gentle Icon Glow Pulse */
+@keyframes yaiIconFloat {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  50% { transform: scale(1.07) rotate(3deg); }
+}
+
+#sec-why .yai-glass-card:hover .yai-gold-gradient {
+  animation: yaiIconFloat 1.2s ease-in-out infinite;
 }
 
 /* Reduced Motion Accessibility */
@@ -239,8 +301,15 @@ html {
   .yai-cta-glow::after,
   .yai-marquee-track,
   .yai-whatsapp-fab,
-  .yai-box-lion-hero {
-    animation: none;
+  .yai-orb,
+  .yai-box-lion-hero,
+  #sec-about .yai-box-lion,
+  #sec-contact .yai-box-lion,
+  #sec-join .yai-box-lion,
+  #pub-programs-grid .yai-box-lion,
+  #pub-schools-grid .yai-box-lion,
+  #sec-achievements .yai-box-lion {
+    animation: none !important;
   }
   .yai-glass-card,
   .yai-box-lion,

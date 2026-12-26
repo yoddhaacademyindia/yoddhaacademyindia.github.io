@@ -463,7 +463,7 @@
     if (!grid) return;
     grid.innerHTML = TRAINING_PROGRAMS.map((p, idx) => `
       <div class="yai-lion-box-wrap relative">
-        <img src="${PROGRAM_BOX_LIONS[p.id]}" alt="Yoddha Lion - ${escapeHtml(p.title)}" loading="lazy" class="yai-box-lion right-5">
+        <img src="${PROGRAM_BOX_LIONS[p.id]}" alt="Yoddha Lion - ${escapeHtml(p.title)}" loading="lazy" class="yai-box-lion right-5 yai-lion-delay-${idx % 4}">
         <article data-jump-target="program-${idx}" class="pub-reveal yai-glass-card rounded-3xl overflow-hidden flex flex-col justify-between group h-full">
           <div class="relative aspect-[16/10] overflow-hidden bg-red-50">
             <img src="${p.img}" alt="${escapeHtml(p.title)}" loading="lazy" class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105">
@@ -638,7 +638,7 @@
     const list = publicState.schools.slice(0, 6);
     grid.innerHTML = list.map((sch, idx) => `
       <div class="yai-lion-box-wrap relative">
-        <img src="${SCHOOL_BOX_LIONS[idx]}" alt="Yoddha Lion - ${escapeHtml(sch.name)}" loading="lazy" class="yai-box-lion left-5">
+        <img src="${SCHOOL_BOX_LIONS[idx]}" alt="Yoddha Lion - ${escapeHtml(sch.name)}" loading="lazy" class="yai-box-lion left-5 yai-lion-delay-${idx % 4}">
         <article data-jump-target="school-${idx}" class="pub-reveal yai-glass-card rounded-3xl overflow-hidden flex flex-col justify-between group h-full">
           <div class="relative aspect-[16/9] overflow-hidden bg-red-50">
             <img src="${SCHOOL_CAMPUS_PHOTOS[idx % SCHOOL_CAMPUS_PHOTOS.length]}" alt="${escapeHtml(sch.name)}" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
@@ -922,12 +922,28 @@
   }
 
   // =========================================================================
-  // 6. VARIED SECTION-BY-SECTION GSAP & SCROLLTRIGGER ANIMATIONS (TOP TO BOTTOM)
+  // 6. VARIED SECTION-BY-SECTION GSAP & SCROLLTRIGGER ANIMATIONS (A TO Z)
   // =========================================================================
   let sectionAnimationsBound = false;
+  function initScrollProgressBar() {
+    const bar = document.getElementById('pub-scroll-progress');
+    if (!bar) return;
+    const updateBar = () => {
+      const pub = document.getElementById('yoddha-public-website');
+      if (!pub || pub.classList.contains('hidden')) return;
+      const docEl = document.documentElement;
+      const maxScroll = Math.max(1, docEl.scrollHeight - window.innerHeight);
+      const pct = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+      bar.style.transform = `scaleX(${pct.toFixed(4)})`;
+    };
+    window.addEventListener('scroll', updateBar, { passive: true });
+    updateBar();
+  }
+
   function setupVariedSectionAnimations() {
     if (sectionAnimationsBound) return;
     sectionAnimationsBound = true;
+    initScrollProgressBar();
     if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
     const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduced) return;
@@ -935,25 +951,48 @@
     try {
       gsap.registerPlugin(ScrollTrigger);
 
-      // 1. Hero (#sec-home): Staggered upward reveal + Card Scale-Rise + Lion Bounce Drop
+      const st = (triggerEl, startPct = 'top 92%') => ({ trigger: triggerEl, start: startPct, once: true });
+
+      // Animate every section heading uniquely as user scrolls down A -> Z
+      document.querySelectorAll('#yoddha-public-website section h2.yai-title-gradient').forEach((h2, idx) => {
+        const mode = idx % 3;
+        const cfg = mode === 0
+          ? { y: 30, scale: 0.94, opacity: 0, duration: 0.75, ease: 'power3.out' }
+          : (mode === 1
+            ? { x: -38, opacity: 0, duration: 0.75, ease: 'power2.out' }
+            : { x: 38, opacity: 0, duration: 0.75, ease: 'power2.out' });
+        gsap.from(h2, { ...cfg, clearProps: 'transform,opacity', scrollTrigger: st(h2, 'top 94%') });
+      });
+
+      // 1. Hero (#sec-home): Staggered upward reveal + Card Scale-Rise + Smooth Scroll Parallax
       gsap.from('.pub-hero-enter', { y: 32, opacity: 0, duration: 0.85, stagger: 0.1, ease: 'power3.out', clearProps: 'transform,opacity' });
       const heroBox = document.querySelector('#sec-home .yai-lion-box-wrap');
       if (heroBox) {
-        gsap.from(heroBox, { scale: 0.9, y: 28, opacity: 0, duration: 0.95, delay: 0.25, ease: 'back.out(1.4)', clearProps: 'transform,opacity' });
+        gsap.from(heroBox, { scale: 0.88, y: 32, opacity: 0, duration: 0.95, delay: 0.25, ease: 'back.out(1.4)', clearProps: 'transform,opacity' });
+        gsap.to(heroBox, {
+          y: -26,
+          ease: 'none',
+          scrollTrigger: { trigger: '#sec-home', start: 'top top', end: 'bottom top', scrub: 1 }
+        });
       }
 
-      const st = (triggerEl, startPct = 'top 88%') => ({ trigger: triggerEl, start: startPct, once: true });
-
-      // 2. About (#sec-about): Left Photo glides from Left, Right 4 Cards cascade diagonally from Right
+      // 2. About (#sec-about): Left Photo glides from Left + Parallax Scrub, Right 4 Cards cascade diagonally
       const aboutSec = document.getElementById('sec-about');
       if (aboutSec) {
         const aboutPhoto = aboutSec.querySelector('.lg\\:col-span-5');
         const aboutCards = aboutSec.querySelectorAll('.lg\\:col-span-7 > div');
-        if (aboutPhoto) gsap.from(aboutPhoto, { x: -56, rotate: -1.5, opacity: 0, duration: 0.85, ease: 'power3.out', clearProps: 'transform,opacity', scrollTrigger: st(aboutSec) });
+        if (aboutPhoto) {
+          gsap.from(aboutPhoto, { x: -56, rotate: -1.5, opacity: 0, duration: 0.85, ease: 'power3.out', clearProps: 'transform,opacity', scrollTrigger: st(aboutSec) });
+          gsap.to(aboutPhoto.querySelector('img:not(.yai-box-lion)'), {
+            scale: 1.06,
+            ease: 'none',
+            scrollTrigger: { trigger: aboutSec, start: 'top bottom', end: 'bottom top', scrub: 1.2 }
+          });
+        }
         if (aboutCards.length) gsap.from(aboutCards, { x: 42, y: 24, opacity: 0, duration: 0.7, stagger: 0.12, ease: 'power2.out', clearProps: 'transform,opacity', scrollTrigger: st(aboutSec) });
       }
 
-      // 3. Training Programs (#sec-programs): Pop-Scale 3D Rise + Staggered Lion Pop
+      // 3. Training Programs (#sec-programs): Pop-Scale 3D Rise
       const progGrid = document.getElementById('pub-programs-grid');
       if (progGrid && progGrid.children.length) {
         gsap.from(progGrid.children, { scale: 0.86, y: 40, opacity: 0, duration: 0.75, stagger: 0.1, ease: 'back.out(1.35)', clearProps: 'transform,opacity', scrollTrigger: st(progGrid) });
@@ -1021,11 +1060,15 @@
         if (rightMap) gsap.from(rightMap, { x: 50, opacity: 0, duration: 0.85, ease: 'power3.out', clearProps: 'transform,opacity', scrollTrigger: st(contactSec) });
       }
 
-      // 12. Final Join CTA (#sec-join): Grand Center Scale-Bloom
+      // 12. Final Join CTA (#sec-join) & Footer: Grand Center Scale-Bloom + Footer Upward Glide
       const joinSec = document.getElementById('sec-join');
       if (joinSec) {
         const joinCard = joinSec.querySelector('.yai-glass-card');
         if (joinCard) gsap.from(joinCard, { scale: 0.88, y: 36, opacity: 0, duration: 0.9, ease: 'back.out(1.4)', clearProps: 'transform,opacity', scrollTrigger: st(joinSec) });
+      }
+      const footerEl = document.querySelector('#yoddha-public-website footer');
+      if (footerEl) {
+        gsap.from(footerEl, { y: 24, opacity: 0, duration: 0.7, ease: 'power2.out', clearProps: 'transform,opacity', scrollTrigger: st(footerEl, 'top 98%') });
       }
     } catch (e) {}
   }
