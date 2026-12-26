@@ -593,7 +593,7 @@
     const grid = document.getElementById('pub-insta-reels-grid');
     if (!grid) return;
     const reelsHtml = INSTAGRAM_REELS.map((reel) => `
-      <div class="yai-glass-card rounded-3xl overflow-hidden flex flex-col justify-between shadow-md border border-red-200 bg-white">
+      <div class="yai-glass-card rounded-3xl overflow-hidden flex flex-col justify-between shadow-md border border-red-200 bg-white flex-shrink-0 w-[265px] sm:w-[290px] md:w-auto snap-start">
         <div class="flex items-center justify-between px-3.5 py-2.5 bg-red-50/70 border-b border-red-200">
           <span class="px-2.5 py-0.5 rounded-full bg-white text-[#89110f] border border-red-200 text-[10px] font-black uppercase tracking-wider flex items-center gap-1 shadow-sm">
             <i data-lucide="flame" class="w-3 h-3 text-[#89110f]"></i> ${escapeHtml(reel.tag)}
@@ -614,7 +614,7 @@
     `).join('');
 
     const seeMoreCard = `
-      <a href="${VERIFIED_CONTACT.instagramUrl}" target="_blank" rel="noopener noreferrer" data-insta-link="see-more" class="rounded-3xl overflow-hidden min-h-[460px] yai-gold-gradient text-white border-2 border-red-300 shadow-xl hover:scale-[1.02] transition flex flex-col items-center justify-center p-6 text-center cursor-pointer group">
+      <a href="${VERIFIED_CONTACT.instagramUrl}" target="_blank" rel="noopener noreferrer" data-insta-link="see-more" class="rounded-3xl overflow-hidden min-h-[460px] yai-gold-gradient text-white border-2 border-red-300 shadow-xl hover:scale-[1.02] transition flex flex-col items-center justify-center p-6 text-center cursor-pointer group flex-shrink-0 w-[240px] sm:w-[265px] md:w-auto snap-start">
         <span class="w-16 h-16 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center mb-4 shadow-md group-hover:scale-110 transition-transform">
           <i data-lucide="instagram" class="w-8 h-8 text-white"></i>
         </span>

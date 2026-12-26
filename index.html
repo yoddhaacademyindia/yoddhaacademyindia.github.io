@@ -32,7 +32,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Rajdhani:wght@500;600;700;800&display=swap" rel="stylesheet">
   <!-- Public 1-Page Animated Website Styles & Animation Libraries (GSAP + ScrollTrigger + Three.js) -->
-  <link rel="stylesheet" href="public-website.css?v=2026122610">
+  <link rel="stylesheet" href="public-website.css?v=2026122611">
   <style>
     .yai-box-lion{position:absolute;bottom:calc(100% - 5px);width:auto;height:66px;max-width:none;object-fit:contain;pointer-events:none;z-index:20;}
     @media (min-width:640px){.yai-box-lion{height:78px;}}
@@ -545,14 +545,20 @@
                 <h3 class="text-xl sm:text-2xl font-black font-rajdhani uppercase text-slate-900 leading-none">OFFICIAL INSTAGRAM REELS</h3>
               </div>
             </div>
-            <a href="https://www.instagram.com/yoddhaacademy.india/" target="_blank" rel="noopener noreferrer" data-insta-link="header" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl yai-gold-gradient text-white text-xs font-black uppercase tracking-wider shadow-md hover:scale-105 transition w-fit">
-              <i data-lucide="instagram" class="w-4 h-4"></i>
-              <span>@yoddhaacademy.india</span>
-              <i data-lucide="arrow-right" class="w-4 h-4"></i>
-            </a>
+            <div class="flex items-center gap-2">
+              <div class="flex items-center gap-1.5 md:hidden">
+                <button type="button" onclick="slideHorizontalTrack('pub-insta-reels-grid', -1)" aria-label="Previous Reels" class="p-2 rounded-xl bg-white hover:bg-red-50 border border-red-200 text-[#89110f] shadow-sm cursor-pointer"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
+                <button type="button" onclick="slideHorizontalTrack('pub-insta-reels-grid', 1)" aria-label="Next Reels" class="p-2 rounded-xl bg-white hover:bg-red-50 border border-red-200 text-[#89110f] shadow-sm cursor-pointer"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
+              </div>
+              <a href="https://www.instagram.com/yoddhaacademy.india/" target="_blank" rel="noopener noreferrer" data-insta-link="header" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl yai-gold-gradient text-white text-xs font-black uppercase tracking-wider shadow-md hover:scale-105 transition w-fit">
+                <i data-lucide="instagram" class="w-4 h-4"></i>
+                <span>@yoddhaacademy.india</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </a>
+            </div>
           </div>
 
-          <div id="pub-insta-reels-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div id="pub-insta-reels-grid" class="yai-reels-track flex flex-nowrap overflow-x-auto gap-4 pb-3 snap-x snap-mandatory md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-5 md:overflow-visible md:pb-0">
             <!-- Populated with 5 Official @yoddhaacademy.india Instagram Reel Embeds + See More card -->
           </div>
         </div>
@@ -19330,6 +19336,6 @@ const iconBox = document.getElementById('exam-banner-icon-box');
     </div>
   </div>
 
-  <script src="public-website.js?v=2026122610"></script>
+  <script src="public-website.js?v=2026122611"></script>
 </body>
 </html>
