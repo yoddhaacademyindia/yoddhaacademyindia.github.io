@@ -174,6 +174,9 @@ function doGet(e) {
                   branch: trnBranch,
                   state: trnState,
                   district: trnDistrict,
+                  taluka: String(row[15] || "").trim(),
+                  signature: String(row[16] || "").trim(),
+                  agreementDate: String(row[17] || "").trim(),
                   photo: trnPhoto,
                   message: "Trainer authentication successful"
                 };
@@ -234,7 +237,10 @@ function doGet(e) {
             password: String(tr[12] || "").trim(),
             pin: String(tr[12] || "").trim(),
             photo: String(tr[13] || "").trim(),
-            aadharPhoto: String(tr[14] || "").trim()
+            aadharPhoto: String(tr[14] || "").trim(),
+            taluka: String(tr[15] || "").trim(),
+            signature: String(tr[16] || "").trim(),
+            agreementDate: String(tr[17] || "").trim()
           });
         }
       }
@@ -584,8 +590,13 @@ function doPost(e) {
         "Timestamp", "Trainer ID", "Full Name", "Position", "Status",
         "Calling Mobile", "WhatsApp Mobile", "Official Email", "State",
         "District", "Branch", "Full Address", "Login PIN / Password",
-        "Trainer Photo", "Aadhaar Photo"
+        "Trainer Photo", "Aadhaar Photo", "Taluka", "Trainer Signature", "Agreement Signed Date"
       ]);
+      try {
+        if (!String(sheet.getRange(1, 16).getValue() || "").trim()) sheet.getRange(1, 16).setValue("Taluka");
+        if (!String(sheet.getRange(1, 17).getValue() || "").trim()) sheet.getRange(1, 17).setValue("Trainer Signature");
+        if (!String(sheet.getRange(1, 18).getValue() || "").trim()) sheet.getRange(1, 18).setValue("Agreement Signed Date");
+      } catch(hdrErr) {}
 
       var trainerId = data.trainerId || data.id || "";
       var trainerPass = data.password || data.pin || "1234";
@@ -595,6 +606,10 @@ function doPost(e) {
       if (trnPhoto.length > 45000) trnPhoto = trnPhoto.substring(0, 45000);
       var trnAadhar = String(data.aadharPhoto || "").trim();
       if (trnAadhar.length > 45000) trnAadhar = trnAadhar.substring(0, 45000);
+      var trnTaluka = String(data.taluka || "").trim();
+      var trnSignature = String(data.signature || "").trim();
+      if (trnSignature.length > 45000) trnSignature = trnSignature.substring(0, 45000);
+      var trnAgreementDate = String(data.agreementDate || (trnSignature ? formatStandardDateString(new Date()) : "")).trim();
 
       var rowData = [
         formatStandardTimestamp(new Date()),
@@ -611,7 +626,10 @@ function doPost(e) {
         data.address || "",
         trainerPass,
         trnPhoto,
-        trnAadhar
+        trnAadhar,
+        trnTaluka,
+        trnSignature,
+        trnAgreementDate
       ];
 
       var updated = updateRowIfExistsOrMerge(sheet, 2, trainerId, rowData);
@@ -1445,7 +1463,7 @@ function setupAllAcademySheets() {
     "Timestamp", "Trainer ID", "Full Name", "Position", "Status",
     "Calling Mobile", "WhatsApp Mobile", "Official Email", "State",
     "District", "Branch", "Full Address", "Login PIN / Password",
-    "Trainer Photo", "Aadhaar Photo"
+    "Trainer Photo", "Aadhaar Photo", "Taluka", "Trainer Signature", "Agreement Signed Date"
   ]);
 
   // 2. Students
