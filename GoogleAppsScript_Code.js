@@ -647,6 +647,9 @@ function doPost(e) {
         "Trainer Photo", "Aadhaar Photo", "Taluka", "Trainer Signature", "Agreement Signed Date"
       ]);
       try {
+        if (sheet.getMaxColumns() < 18) {
+          sheet.insertColumnsAfter(sheet.getMaxColumns(), 18 - sheet.getMaxColumns());
+        }
         if (!String(sheet.getRange(1, 16).getValue() || "").trim()) sheet.getRange(1, 16).setValue("Taluka");
         if (!String(sheet.getRange(1, 17).getValue() || "").trim()) sheet.getRange(1, 17).setValue("Trainer Signature");
         if (!String(sheet.getRange(1, 18).getValue() || "").trim()) sheet.getRange(1, 18).setValue("Agreement Signed Date");

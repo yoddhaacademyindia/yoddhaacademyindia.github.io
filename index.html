@@ -922,24 +922,24 @@
     <!-- White Header with Kesari Accents -->
     <header class="bg-white sticky top-0 z-40 border-b border-orange-100 shadow-sm overflow-hidden">
       <div class="max-w-7xl mx-auto px-2.5 sm:px-6 lg:px-8">
-        <div class="flex justify-between items-center h-14 sm:h-20 gap-2">
+        <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center min-h-[56px] sm:h-20 py-2 sm:py-0 gap-1.5 sm:gap-2">
           
-          <div class="flex items-center space-x-2 sm:space-x-4 min-w-0">
-            <div onclick="navigateToPage('dashboard')" class="w-10 h-10 sm:w-14 sm:h-14 p-0.5 rounded-xl sm:rounded-2xl bg-gradient-to-tr from-orange-500 via-amber-500 to-orange-600 shadow-md flex-shrink-0 cursor-pointer flex items-center justify-center hover:scale-105 transition-transform overflow-hidden" style="width: 40px; height: 40px; min-width: 40px; min-height: 40px; max-width: 40px; max-height: 40px;">
+          <div class="flex items-center space-x-2.5 sm:space-x-4 min-w-0 w-full sm:w-auto">
+            <div onclick="navigateToPage('dashboard')" class="w-9 h-9 sm:w-14 sm:h-14 p-0.5 rounded-xl sm:rounded-2xl bg-gradient-to-tr from-orange-500 via-amber-500 to-orange-600 shadow-md flex-shrink-0 cursor-pointer flex items-center justify-center hover:scale-105 transition-transform overflow-hidden" style="width: 38px; height: 38px; min-width: 38px; min-height: 38px; max-width: 38px; max-height: 38px;">
               <div class="w-full h-full bg-white rounded-[10px] sm:rounded-[14px] flex items-center justify-center overflow-hidden p-0.5">
-                <img src="logo.png" alt="Yoddha Academy Logo" class="w-full h-full object-contain filter drop-shadow-xs" style="width: 36px; height: 36px; max-width: 36px; max-height: 36px; object-fit: contain;">
+                <img src="logo.png" alt="Yoddha Academy Logo" class="w-full h-full object-contain filter drop-shadow-xs" style="width: 34px; height: 34px; max-width: 34px; max-height: 34px; object-fit: contain;">
               </div>
             </div>
-            <div class="min-w-0">
-              <div class="flex items-center gap-1 sm:gap-2">
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
                 <h1 onclick="navigateToPage('dashboard')" class="text-sm sm:text-2xl font-black text-slate-900 font-rajdhani uppercase tracking-wide cursor-pointer truncate">
                   Yoddha Academy
                 </h1>
-                <span id="portal-role-badge" class="bg-orange-500 text-white text-[8px] sm:text-[10px] font-black px-1.5 sm:px-2 py-0.5 rounded-full uppercase shadow-sm flex-shrink-0">
+                <span id="portal-role-badge" class="bg-orange-500 text-white text-[9px] sm:text-[10px] font-black px-2 py-0.5 rounded-full uppercase shadow-sm flex-shrink-0">
                   Academy Portal
                 </span>
               </div>
-              <p id="portal-subtitle-text" class="text-[9px] sm:text-xs text-slate-500 font-semibold flex items-center gap-1 truncate">
+              <p id="portal-subtitle-text" class="text-[10px] sm:text-xs text-slate-500 font-semibold flex items-center gap-1 truncate">
                 <span>All India HQ</span>
                 <span class="text-slate-300 hidden sm:inline">•</span>
                 <span class="text-orange-600 font-bold hidden sm:inline">Official Management</span>
@@ -947,8 +947,8 @@
             </div>
           </div>
 
-          <!-- Controls -->
-          <div class="flex items-center space-x-1.5 sm:space-x-3 flex-shrink-0">
+          <!-- Controls (Clean second strip on mobile so zero overlap with Brand Title; single bar on desktop) -->
+          <div class="flex items-center justify-between sm:justify-end gap-1.5 sm:gap-3 w-full sm:w-auto pt-1.5 sm:pt-0 border-t border-red-100/80 sm:border-t-0 flex-shrink-0">
             <!-- User Profile Avatar Pill (Shows real Trainer photo or Admin avatar) -->
             <div id="portal-user-avatar-wrap" onclick="handleUserAvatarClick()" class="w-8 h-8 sm:w-9 sm:h-9 rounded-full overflow-hidden border-2 border-orange-400 bg-orange-100 flex items-center justify-center flex-shrink-0 shadow-xs cursor-pointer hover:ring-2 hover:ring-orange-300 transition" title="Click to view Profile & Credentials">
               <img id="portal-user-avatar-img" src="" class="w-full h-full object-cover hidden" alt="User Avatar">
@@ -15278,11 +15278,14 @@ const iconBox = document.getElementById('exam-banner-icon-box');
       }
 
       // Read or retain trainer agreement signature
-      let signature = uploadedTrainerEditSigData || adminState.trainers[trnIndex].signature || null;
+      const normEditTrnId = String(trainerId || '').trim().toUpperCase();
+      let cachedEditSig = null;
+      try { cachedEditSig = localStorage.getItem('yoddha_sig_' + normEditTrnId); } catch(e) {}
+      let signature = uploadedTrainerEditSigData || adminState.trainers[trnIndex].signature || (cachedEditSig && cachedEditSig.length > 20 ? cachedEditSig : null);
       const editSigFile = document.getElementById('edit-trn-signature')?.files?.[0];
       if (editSigFile) {
         try {
-          signature = await compressSignatureFile(editSigFile, 420);
+          signature = await compressSignatureFile(editSigFile, 320);
         } catch(e) {}
       }
       const agreementDate = signature
@@ -15982,12 +15985,12 @@ const iconBox = document.getElementById('exam-banner-icon-box');
             const cropW = maxX > minX ? Math.min(w - cropX, (maxX - minX + 1) + pad * 2) : w;
             const cropH = maxY > minY ? Math.min(h - cropY, (maxY - minY + 1) + pad * 2) : h;
 
-            // Always export as transparent PNG (image/png), stepping dimensions down cleanly if needed for Google Sheet cell limits
-            let targetW = Math.max(80, Math.min(maxWidth, cropW));
+            // Always export as transparent PNG (image/png), stepping dimensions down cleanly so base64 never exceeds Google Sheet cell limits
+            let targetW = Math.max(60, Math.min(maxWidth, cropW));
             let dataUrl = '';
             while (true) {
               const scale = targetW / cropW;
-              const targetH = Math.max(32, Math.round(cropH * scale));
+              const targetH = Math.max(24, Math.round(cropH * scale));
               const outCanvas = document.createElement('canvas');
               outCanvas.width = targetW;
               outCanvas.height = targetH;
@@ -15995,8 +15998,8 @@ const iconBox = document.getElementById('exam-banner-icon-box');
               outCtx.clearRect(0, 0, targetW, targetH);
               outCtx.drawImage(workCanvas, cropX, cropY, cropW, cropH, 0, 0, targetW, targetH);
               dataUrl = outCanvas.toDataURL('image/png');
-              if (dataUrl.length <= 42000 || targetW <= 90) break;
-              targetW = Math.round(targetW * 0.8);
+              if (dataUrl.length <= 38000 || targetW <= 56) break;
+              targetW = Math.round(targetW * 0.78);
             }
             resolve(dataUrl);
           };
@@ -16139,7 +16142,7 @@ const iconBox = document.getElementById('exam-banner-icon-box');
       saveAdminState();
 
       if (typeof syncToCloudServer === 'function') {
-        syncToCloudServer({
+        await syncToCloudServer({
           type: "TRAINER_UPDATE_IN_PLACE",
           trainerId: tId,
           id: tId,
@@ -19888,6 +19891,36 @@ const iconBox = document.getElementById('exam-banner-icon-box');
               } else {
                 const cachedSig = localStorage.getItem('yoddha_sig_' + trnId);
                 if (cachedSig && cachedSig.length > 20) freshTrn.signature = cachedSig;
+              }
+
+              // Auto-repair: if cloud Google Sheet still lacks signature (e.g. uploaded before Apps Script vNew deploy) while local device has it, push it to cloud once!
+              if ((!trn.signature || trn.signature.length <= 20) && freshTrn.signature && freshTrn.signature.length > 20) {
+                window._repairedSigSyncSet = window._repairedSigSyncSet || new Set();
+                if (!window._repairedSigSyncSet.has(trnId) && typeof syncToCloudServer === 'function') {
+                  window._repairedSigSyncSet.add(trnId);
+                  syncToCloudServer({
+                    type: "TRAINER_UPDATE_IN_PLACE",
+                    trainerId: trnId,
+                    id: trnId,
+                    fullName: freshTrn.fullName || freshTrn.name || '',
+                    name: freshTrn.fullName || freshTrn.name || '',
+                    position: freshTrn.position || 'Instructor',
+                    status: freshTrn.status || 'Active',
+                    mobile: freshTrn.mobile || freshTrn.phone || '',
+                    phone: freshTrn.mobile || freshTrn.phone || '',
+                    whatsapp: freshTrn.whatsapp || freshTrn.mobile || '',
+                    email: freshTrn.email || '',
+                    state: freshTrn.state || 'Maharashtra',
+                    district: freshTrn.district || '',
+                    branch: freshTrn.branch || '',
+                    address: freshTrn.address || '',
+                    password: freshTrn.password || freshTrn.pin || '',
+                    photo: freshTrn.photo || null,
+                    taluka: freshTrn.taluka || freshTrn.district || '',
+                    signature: freshTrn.signature,
+                    agreementDate: freshTrn.agreementDate || new Date().toISOString().slice(0, 10)
+                  }, false);
+                }
               }
 
               cloudTrainerList.push(freshTrn);
