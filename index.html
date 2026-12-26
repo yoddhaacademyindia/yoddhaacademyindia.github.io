@@ -6581,7 +6581,7 @@ function setupAllAcademySheets() {
             <i data-lucide="user-check" class="w-5 h-5 text-amber-200"></i>
           </div>
           <div>
-            <h3 class="font-extrabold text-sm sm:text-lg font-rajdhani leading-tight tracking-wide">Trainer Profile & Official Affiliation</h3>
+            <h3 id="tr-prof-modal-title" class="font-extrabold text-sm sm:text-lg font-rajdhani leading-tight tracking-wide">Trainer Profile & Official Affiliation</h3>
             <p class="text-[10px] sm:text-xs text-orange-100 font-medium">Yoddha Academy India • Central Directorate of Martial Arts</p>
           </div>
         </div>
@@ -6594,7 +6594,7 @@ function setupAllAcademySheets() {
       <div class="p-4 sm:p-6 overflow-y-auto space-y-6">
         
         <!-- SECTION 1: TRAINER DETAILS & EDITABLE FORM -->
-        <div class="bg-gradient-to-br from-amber-50/60 via-white to-orange-50/60 border-2 border-orange-200 rounded-2xl p-4 sm:p-6 shadow-sm">
+        <div id="tr-prof-section-form" class="bg-gradient-to-br from-amber-50/60 via-white to-orange-50/60 border-2 border-orange-200 rounded-2xl p-4 sm:p-6 shadow-sm">
           
           <!-- Trainer Overview Banner -->
           <div class="flex flex-col sm:flex-row items-center gap-4 pb-5 border-b border-orange-200/80">
@@ -6705,7 +6705,7 @@ function setupAllAcademySheets() {
         </div>
 
         <!-- SECTION 2: OFFICIAL A4 AFFILIATION CERTIFICATE (MANYATA PRAMANPATRA) -->
-        <div class="border-t-2 border-orange-200 pt-6 space-y-4">
+        <div id="tr-prof-section-cert" class="border-t-2 border-orange-200 pt-6 space-y-4">
           
           <div class="flex flex-col sm:flex-row justify-between sm:items-center gap-3 bg-amber-50/70 p-3.5 rounded-2xl border border-amber-200">
             <div>
@@ -14877,16 +14877,22 @@ const iconBox = document.getElementById('exam-banner-icon-box');
             </div>
           </div>
 
-          <div class="flex items-center gap-2 pt-4 border-t border-slate-100 mt-4">
-            <button onclick="viewFullTrainerProfile('${trnId}')" class="flex-1 py-2 bg-white hover:bg-orange-50 border border-orange-300 text-orange-800 rounded-xl font-bold transition flex items-center justify-center gap-1.5 text-xs cursor-pointer shadow-2xs">
-              <i data-lucide="file-text" class="w-3.5 h-3.5 text-orange-600"></i>
-              <span>View Profile</span>
+          ${String((adminState.currentUser || {}).role || 'Admin').trim().toLowerCase() !== 'trainer' ? `
+          <div class="grid grid-cols-3 gap-1.5 pt-4 border-t border-slate-100 mt-4">
+            <button onclick="viewFullTrainerProfile('${trnId}')" class="py-2 px-1.5 bg-white hover:bg-orange-50 border border-orange-300 text-orange-800 rounded-xl font-bold transition flex items-center justify-center gap-1 text-[11px] cursor-pointer shadow-2xs" title="View Profile">
+              <i data-lucide="file-text" class="w-3.5 h-3.5 text-orange-600 flex-shrink-0"></i>
+              <span class="truncate">View Profile</span>
             </button>
-            <button onclick="openEditTrainerModal('${trnId}')" class="flex-1 py-2 bg-gradient-to-r from-orange-500 to-amber-600 hover:from-orange-600 hover:to-amber-700 text-white rounded-xl font-bold transition flex items-center justify-center gap-1.5 text-xs cursor-pointer shadow-md shadow-orange-500/20">
-              <i data-lucide="edit-3" class="w-3.5 h-3.5"></i>
-              <span>Edit Details</span>
+            <button onclick="viewTrainerAgreementModal('${trnId}')" class="py-2 px-1.5 bg-red-50 hover:bg-red-100 border border-red-200 text-[#89110f] rounded-xl font-bold transition flex items-center justify-center gap-1 text-[11px] cursor-pointer shadow-2xs" title="View Agreement">
+              <i data-lucide="file-signature" class="w-3.5 h-3.5 text-[#89110f] flex-shrink-0"></i>
+              <span class="truncate">View Agreement</span>
+            </button>
+            <button onclick="openEditTrainerModal('${trnId}')" class="py-2 px-1.5 bg-gradient-to-r from-[#89110f] to-[#b81d18] hover:from-[#700c0b] hover:to-[#89110f] text-white rounded-xl font-bold transition flex items-center justify-center gap-1 text-[11px] cursor-pointer shadow-md" title="Edit Information">
+              <i data-lucide="edit-3" class="w-3.5 h-3.5 flex-shrink-0"></i>
+              <span class="truncate">Edit Information</span>
             </button>
           </div>
+          ` : ''}
         `;
         container.appendChild(div);
       });
@@ -15253,6 +15259,14 @@ const iconBox = document.getElementById('exam-banner-icon-box');
     // 🥋 TRAINER PROFILE & OFFICIAL AFFILIATION CERTIFICATE (MANYATA PRAMANPATRA)
     // =========================================================================
     function openTrainerProfileModal() {
+      window._agreementPreviewTrainerId = null;
+      const formSec = document.getElementById('tr-prof-section-form');
+      const certSec = document.getElementById('tr-prof-section-cert');
+      const titleEl = document.getElementById('tr-prof-modal-title');
+      if (formSec) formSec.classList.remove('hidden');
+      if (certSec) certSec.classList.remove('hidden');
+      if (titleEl) titleEl.innerText = 'Trainer Profile & Official Affiliation';
+
       const user = adminState.currentUser || { role: 'Trainer', id: 'YAI-TR-MH-KOP-001', name: 'Ustad Rahul Shinde' };
       const tId = (user.id || user.trainerId || '').trim().toUpperCase();
       const tr = adminState.trainers.find(t => (t.id || t.trainerId || '').trim().toUpperCase() === tId) || user;
@@ -15319,6 +15333,37 @@ const iconBox = document.getElementById('exam-banner-icon-box');
       }
 
       // 4. Populate Official Yoddha Academy India Trainer Agreement (Below Certificate)
+      if (typeof renderTrainerAgreementSection === 'function') {
+        renderTrainerAgreementSection(tr);
+      }
+
+      openModal('modal-trainer-profile');
+      const modalEl = document.getElementById('modal-trainer-profile');
+      if (modalEl) modalEl.classList.remove('hidden');
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function viewTrainerAgreementModal(trnId) {
+      const user = adminState.currentUser || { role: 'Admin' };
+      if (String(user.role || '').trim().toLowerCase() === 'trainer') {
+        alert('Access Restricted: Master Admin Only.');
+        return;
+      }
+      const targetId = String(trnId || '').trim().toUpperCase();
+      const tr = (adminState.trainers || []).find(t => (t.trainerId || t.id || '').trim().toUpperCase() === targetId);
+      if (!tr) {
+        alert('Trainer record not found.');
+        return;
+      }
+
+      window._agreementPreviewTrainerId = targetId;
+      const formSec = document.getElementById('tr-prof-section-form');
+      const certSec = document.getElementById('tr-prof-section-cert');
+      const titleEl = document.getElementById('tr-prof-modal-title');
+      if (formSec) formSec.classList.add('hidden');
+      if (certSec) certSec.classList.add('hidden');
+      if (titleEl) titleEl.innerText = `Trainer Agreement • ${tr.fullName || tr.name || targetId}`;
+
       if (typeof renderTrainerAgreementSection === 'function') {
         renderTrainerAgreementSection(tr);
       }
@@ -15944,7 +15989,10 @@ const iconBox = document.getElementById('exam-banner-icon-box');
           statusBadge.innerText = 'Signature Pending (Old Record)';
           statusBadge.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-black bg-amber-100 text-amber-800 border border-amber-300';
         }
-        if (legacyBox) legacyBox.classList.remove('hidden');
+        if (legacyBox) {
+          if (window._agreementPreviewTrainerId) legacyBox.classList.add('hidden');
+          else legacyBox.classList.remove('hidden');
+        }
         if (legacyTalukaInput && !legacyTalukaInput.value) legacyTalukaInput.value = taluka;
       }
       if (window.lucide) window.lucide.createIcons();
@@ -16036,7 +16084,7 @@ const iconBox = document.getElementById('exam-banner-icon-box');
 
     function downloadTrainerAgreementSignaturePng() {
       const user = adminState.currentUser || { role: 'Trainer', id: 'YAI-TR-001', name: 'Certified Trainer' };
-      const tId = (user.id || user.trainerId || 'YAI-TR-001').trim().toUpperCase();
+      const tId = (window._agreementPreviewTrainerId || user.id || user.trainerId || 'YAI-TR-001').trim().toUpperCase();
       const tr = adminState.trainers.find(t => (t.id || t.trainerId || '').trim().toUpperCase() === tId) || user;
       let sigUrl = tr.signature || '';
       if (!sigUrl && tId) {
