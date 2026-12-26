@@ -21,15 +21,31 @@
     instagramUrl: 'https://www.instagram.com/yoddhaacademy.india/'
   };
 
-  // Showcase students across states with full attractive martial arts photography
+  // Showcase students wearing official Yoddha Academy kit (Boys group, Girls group + unique distinct faces)
   const SHOWCASE_STUDENTS = [
+    {
+      name: 'Boys Lathi Squad',
+      level: 'Boys Division',
+      state: 'Maharashtra',
+      city: 'Pune • Kolhapur',
+      img: 'assets/boys-squad.jpg',
+      specialty: 'All Boys Squad in Official Yoddha Academy Kit'
+    },
+    {
+      name: 'Girls Lathi Squad',
+      level: 'Girls Division',
+      state: 'Maharashtra',
+      city: 'Satara • Washim',
+      img: 'assets/girls-squad.jpg',
+      specialty: 'All Girls Squad in Official Yoddha Academy Kit'
+    },
     {
       name: 'Aarav Deshmukh',
       level: 'Level 4 Warrior',
       state: 'Maharashtra',
       city: 'Pune',
       img: 'assets/student-1.jpg',
-      specialty: 'Single Stick Speed Spins & Stance Control'
+      specialty: 'Single Stick Guard & Speed Stances'
     },
     {
       name: 'Ananya Kulkarni',
@@ -37,7 +53,7 @@
       state: 'Maharashtra',
       city: 'Kolhapur',
       img: 'assets/student-2.jpg',
-      specialty: 'Defensive Blocks & Precision Footwork'
+      specialty: 'Traditional Lathi Discipline & Salute'
     },
     {
       name: 'Rohan Patil',
@@ -45,81 +61,70 @@
       state: 'Maharashtra',
       city: 'Satara',
       img: 'assets/student-3.jpg',
-      specialty: 'Dual Staff Form & Youth Mentorship'
+      specialty: 'Shoulder Staff Form & Youth Mentorship'
     },
     {
-      name: 'Kabir Solanki',
+      name: 'Sai Joshi',
       level: 'Level 6 Champion',
-      state: 'Gujarat',
-      city: 'Ahmedabad',
-      img: 'assets/program-weapons.jpg',
-      specialty: 'Double Lathi Crossed Strikes & Endurance'
+      state: 'Maharashtra',
+      city: 'Nashik',
+      img: 'assets/stu-girl-2.jpg',
+      specialty: 'Ceremonial Stick Salute & Balance'
     },
     {
-      name: 'Devika Nair',
+      name: 'Vihan Pawar',
       level: 'Level 3 Warrior',
-      state: 'Kerala',
-      city: 'Kochi',
-      img: 'assets/program-fitness.jpg',
-      specialty: 'Agility Conditioning & Team Drills'
+      state: 'Maharashtra',
+      city: 'Washim',
+      img: 'assets/stu-boy-3.jpg',
+      specialty: 'Two-Hand Block & Agility Conditioning'
     },
     {
-      name: 'Yuvraj Rathore',
-      level: 'Level 4 Warrior',
-      state: 'Rajasthan',
-      city: 'Jaipur',
-      img: 'assets/program-performance.jpg',
-      specialty: 'Synchronized Stage Demonstration'
-    },
-    {
-      name: 'Pranav Sharma',
+      name: 'Tanvi Shinde',
       level: 'Level 5 Warrior',
-      state: 'Madhya Pradesh',
-      city: 'Indore',
-      img: 'assets/about-heritage.jpg',
-      specialty: 'Traditional Akhada Formation Leader'
-    },
-    {
-      name: 'Ishaan Verma',
-      level: 'Level 4 Warrior',
-      state: 'Delhi',
-      city: 'New Delhi',
-      img: 'assets/school-campus.jpg',
-      specialty: 'School Batch Discipline & Stick Kata'
+      state: 'Maharashtra',
+      city: 'Sangli',
+      img: 'assets/stu-girl-3.jpg',
+      specialty: 'High-Speed Lathi Spin & Footwork'
     }
   ];
 
-  // Top 5 Viral Instagram Reels from @yoddhaacademy.india (sorted by real public view counts)
+  // Top 5 Confirmed Yoddha Academy Kit Lathi-Kathi Reels directly from @yoddhaacademy.india
   const INSTAGRAM_REELS = [
     {
-      title: 'Lathi Kathi Championship Star',
-      tag: '43.1K Views',
-      img: 'assets/reel-4.jpg',
-      url: 'https://www.instagram.com/reel/DOm50hdjLdN/'
-    },
-    {
-      title: 'Traditional Lathi Kathi Mastery',
+      code: 'DRcHOmTkbkg',
+      title: 'Yoddha Kit Lathi-Kathi Showcase',
       tag: '42.4K Views',
-      img: 'assets/reel-1.jpg',
-      url: 'https://www.instagram.com/reel/DRcHOmTkbkg/'
+      embedUrl: 'https://www.instagram.com/reel/DRcHOmTkbkg/embed/',
+      url: 'https://www.instagram.com/yoddhaacademy.india/reel/DRcHOmTkbkg/'
     },
     {
-      title: 'Maratha Martial Arts Drills',
-      tag: '40.4K Views',
-      img: 'assets/reel-2.jpg',
-      url: 'https://www.instagram.com/reel/DRW57SnDKvZ/'
+      code: 'DXmDuYsAe8g',
+      title: 'Courtyard Lathi-Kathi Practice',
+      tag: '4,906 Views',
+      embedUrl: 'https://www.instagram.com/reel/DXmDuYsAe8g/embed/',
+      url: 'https://www.instagram.com/yoddhaacademy.india/reel/DXmDuYsAe8g/'
     },
     {
-      title: 'Join Yoddha Academy Admissions',
-      tag: '32.4K Views',
-      img: 'assets/reel-3.jpg',
-      url: 'https://www.instagram.com/reel/DU18_rSCP0F/'
+      code: 'DJLWbfMvOZG',
+      title: 'Live Evening Crowd Demonstration',
+      tag: '3,140 Views',
+      embedUrl: 'https://www.instagram.com/reel/DJLWbfMvOZG/embed/',
+      url: 'https://www.instagram.com/yoddhaacademy.india/reel/DJLWbfMvOZG/'
     },
     {
-      title: 'Discipline & Power Showcase',
-      tag: '13.5K Views',
-      img: 'assets/program-weapons.jpg',
-      url: 'https://www.instagram.com/reel/DdN6hO4BNhu/'
+      code: 'DZ400-ihvWg',
+      title: 'Synchronized Team Lathi Drills',
+      tag: '2,195 Views',
+      embedUrl: 'https://www.instagram.com/reel/DZ400-ihvWg/embed/',
+      url: 'https://www.instagram.com/yoddhaacademy.india/reel/DZ400-ihvWg/'
+    },
+    {
+      code: 'DRHctQIAQmg',
+      title: 'Outdoor Lathi-Kathi Stance',
+      tag: '2,004 Views',
+      embedUrl: 'https://www.instagram.com/reel/DRHctQIAQmg/embed/',
+      url: 'https://www.instagram.com/yoddhaacademy.india/reel/DRHctQIAQmg/'
     }
   ];
 
@@ -127,9 +132,9 @@
     'assets/school-campus.jpg',
     'assets/about-heritage.jpg',
     'assets/program-fitness.jpg',
-    'assets/program-performance.jpg',
-    'assets/student-3.jpg',
-    'assets/student-1.jpg'
+    'assets/boys-squad.jpg',
+    'assets/girls-squad.jpg',
+    'assets/stu-girl-3.jpg'
   ];
 
   // Verified fallback list derived strictly from real student school enrollments
@@ -183,7 +188,7 @@
       id: 'traditional-weapon-arts',
       title: 'Traditional Weapon Arts',
       badge: 'Advanced Mastery',
-      img: 'assets/program-weapons.jpg',
+      img: 'assets/stu-girl-3.jpg',
       shortDesc: 'Advanced senior-level training in double lathi combos, shield coordination, and heritage forms.',
       fullDesc: 'For students advancing into Levels 5–6 and Senior Warrior Ranks, this track introduces velocity strikes, aerial transitions, and classical shield-and-weapon choreography.',
       highlights: ['Dual-Weapon Coordination', 'Speed Drills & Jump Spins', 'Senior Dan Rank Readiness']
@@ -192,7 +197,7 @@
       id: 'martial-arts-performance',
       title: 'Martial Arts Performance',
       badge: 'Stage & Arena',
-      img: 'assets/program-performance.jpg',
+      img: 'assets/boys-squad.jpg',
       shortDesc: 'Stage demonstrations, district & state championships, and synchronized cultural showcases.',
       fullDesc: 'Athletes represent their schools and districts in Single Event and General Event championships, cultural festivals, and live demonstration showcases.',
       highlights: ['Single & General Event Formats', 'District, State & National Scope', 'Official Medals & Track Records']
@@ -200,13 +205,13 @@
   ];
 
   const GALLERY_ITEMS = [
-    { title: 'Lathi Kathi Practice', category: 'Daily Drills', img: 'assets/student-1.jpg', desc: 'Students practicing foundational grips, forward strikes, and high-speed wrist spins.' },
-    { title: 'Students Training', category: 'Youth Warriors', img: 'assets/student-2.jpg', desc: 'Disciplined group stance formations building balance, poise, and focus.' },
-    { title: 'Group Activities', category: 'Team Spirit', img: 'assets/program-fitness.jpg', desc: 'Synchronized multi-student fitness circuits and traditional warm-up routines.' },
-    { title: 'School Events', category: 'Campus Programs', img: 'assets/school-campus.jpg', desc: 'On-campus Lathi-Kathi workshops and annual school martial arts showcases.' },
-    { title: 'Traditional Performances', category: 'Cultural Heritage', img: 'assets/program-performance.jpg', desc: 'Ceremonial cultural programs celebrating India’s living martial heritage.' },
-    { title: 'Warrior Formations', category: 'Akhada Heritage', img: 'assets/about-heritage.jpg', desc: 'Young warriors demonstrating synchronized spinning combos and traditional stance precision.' },
-    { title: 'Academy Programs', category: '10-Level Exams', img: 'assets/program-weapons.jpg', desc: 'Practical examinations, AI vision scoring, and official belt promotion ceremonies.' }
+    { title: 'Boys Squad Training', category: 'Boys Division', img: 'assets/boys-squad.jpg', desc: 'Boys squad practicing foundational grips, strikes, and stances in official Yoddha Academy kit.' },
+    { title: 'Girls Squad Training', category: 'Girls Division', img: 'assets/girls-squad.jpg', desc: 'Girls squad demonstrating synchronized Lathi-Kathi formations in official Yoddha Academy kit.' },
+    { title: 'Group Fitness Drills', category: 'Team Spirit', img: 'assets/program-fitness.jpg', desc: 'Synchronized multi-student agility ladders and endurance conditioning.' },
+    { title: 'School Campus Batches', category: 'Campus Programs', img: 'assets/school-campus.jpg', desc: 'On-campus Lathi-Kathi workshops and annual school martial arts rows.' },
+    { title: 'Courtyard Heritage', category: 'Cultural Heritage', img: 'assets/about-heritage.jpg', desc: 'Traditional Indian akhada Lathi-Kathi practice celebrating India’s living martial heritage.' },
+    { title: 'High-Speed Stick Spin', category: 'Skill Mastery', img: 'assets/stu-girl-3.jpg', desc: 'Students demonstrating rapid wrist spins and kinetic staff control.' },
+    { title: 'Guard & Block Practice', category: '10-Level Syllabus', img: 'assets/stu-boy-3.jpg', desc: 'Young warriors mastering two-hand defense blocks for practical exams.' }
   ];
 
   let publicState = {
@@ -564,39 +569,37 @@
   function renderInstaReels() {
     const grid = document.getElementById('pub-insta-reels-grid');
     if (!grid) return;
-    const reelsHtml = INSTAGRAM_REELS.map((reel, idx) => `
-      <a href="${reel.url}" target="_blank" rel="noopener noreferrer" ${idx === 0 ? 'data-jump-target="insta-reels"' : ''} class="relative rounded-3xl overflow-hidden aspect-[9/14] yai-glass-card group cursor-pointer block shadow-md">
-        <img src="${reel.img}" alt="${escapeHtml(reel.title)}" loading="lazy" class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105">
-        <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent flex flex-col justify-between p-3">
-          <div class="flex items-center justify-between gap-1">
-            <span class="px-2 py-0.5 rounded-full bg-white/95 text-orange-700 text-[9px] font-black uppercase tracking-wider shadow-sm flex items-center gap-1">
-              <i data-lucide="flame" class="w-2.5 h-2.5 text-orange-600"></i> ${escapeHtml(reel.tag)}
-            </span>
-            <span class="w-6 h-6 rounded-full bg-gradient-to-tr from-amber-500 via-pink-600 to-purple-600 text-white flex items-center justify-center shadow flex-shrink-0">
-              <i data-lucide="instagram" class="w-3 h-3"></i>
-            </span>
-          </div>
-          <div class="flex items-center justify-center my-auto">
-            <span class="w-10 h-10 rounded-full bg-white/90 text-orange-600 flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform">
-              <i data-lucide="play" class="w-4 h-4 fill-current ml-0.5"></i>
-            </span>
-          </div>
-          <div>
-            <h4 class="text-xs sm:text-sm font-black text-white font-rajdhani uppercase leading-tight">${escapeHtml(reel.title)}</h4>
-            <span class="text-[10px] font-bold text-orange-200 flex items-center gap-1 mt-0.5">Watch Reel <i data-lucide="arrow-up-right" class="w-3 h-3"></i></span>
-          </div>
+    const reelsHtml = INSTAGRAM_REELS.map((reel) => `
+      <div class="yai-glass-card rounded-3xl overflow-hidden flex flex-col justify-between shadow-md border border-orange-200 bg-white">
+        <div class="flex items-center justify-between px-3.5 py-2.5 bg-orange-50 border-b border-orange-200">
+          <span class="px-2.5 py-0.5 rounded-full bg-white text-orange-700 border border-orange-300 text-[10px] font-black uppercase tracking-wider flex items-center gap-1 shadow-sm">
+            <i data-lucide="flame" class="w-3 h-3 text-orange-600"></i> ${escapeHtml(reel.tag)}
+          </span>
+          <a href="${reel.url}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-black text-orange-700 hover:text-orange-900 flex items-center gap-1">
+            <span>Open Reel</span>
+            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+          </a>
         </div>
-      </a>
+        <div class="w-full h-[460px] bg-white overflow-hidden">
+          <iframe src="${reel.embedUrl}" title="${escapeHtml(reel.title)}" class="w-full h-full border-0" loading="lazy" allowtransparency="true" allowfullscreen="true" scrolling="no"></iframe>
+        </div>
+        <a href="${reel.url}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2.5 bg-white hover:bg-orange-50 border-t border-orange-200 flex items-center justify-between text-xs font-bold text-slate-900 transition">
+          <span class="truncate">${escapeHtml(reel.title)}</span>
+          <span class="text-orange-600 font-black flex items-center gap-1 flex-shrink-0">Instagram <i data-lucide="external-link" class="w-3.5 h-3.5"></i></span>
+        </a>
+      </div>
     `).join('');
 
     const seeMoreCard = `
-      <a href="${VERIFIED_CONTACT.instagramUrl}" target="_blank" rel="noopener noreferrer" data-insta-link="see-more" class="relative rounded-3xl overflow-hidden aspect-[9/14] bg-gradient-to-b from-orange-500 via-pink-600 to-purple-700 text-white border-2 border-orange-300 shadow-lg hover:scale-[1.03] transition flex flex-col items-center justify-center p-4 text-center cursor-pointer group">
-        <span class="w-12 h-12 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center mb-3 shadow-md group-hover:scale-110 transition-transform">
-          <i data-lucide="instagram" class="w-6 h-6 text-white"></i>
+      <a href="${VERIFIED_CONTACT.instagramUrl}" target="_blank" rel="noopener noreferrer" data-insta-link="see-more" class="rounded-3xl overflow-hidden min-h-[460px] bg-gradient-to-b from-orange-500 via-pink-600 to-purple-700 text-white border-2 border-orange-300 shadow-xl hover:scale-[1.02] transition flex flex-col items-center justify-center p-6 text-center cursor-pointer group">
+        <span class="w-16 h-16 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center mb-4 shadow-md group-hover:scale-110 transition-transform">
+          <i data-lucide="instagram" class="w-8 h-8 text-white"></i>
         </span>
-        <span class="text-base sm:text-lg font-black font-rajdhani uppercase tracking-wider leading-tight">See More</span>
-        <span class="text-[10px] text-orange-100 font-semibold mt-1">@yoddhaacademy.india</span>
-        <span class="mt-3 w-9 h-9 rounded-full bg-white text-pink-600 flex items-center justify-center shadow-md group-hover:translate-x-1 transition-transform">
+        <span class="text-2xl font-black font-rajdhani uppercase tracking-wider leading-tight">See More</span>
+        <span class="text-xs text-orange-100 font-semibold mt-1.5">@yoddhaacademy.india</span>
+        <p class="text-[11px] text-white/85 mt-2 max-w-[200px]">Watch all official Lathi-Kathi training videos &amp; competitions on Instagram</p>
+        <span class="mt-5 px-5 py-2.5 rounded-full bg-white text-pink-600 text-xs font-black uppercase tracking-wider flex items-center gap-2 shadow-md group-hover:translate-x-1 transition-transform">
+          <span>Visit Page</span>
           <i data-lucide="arrow-right" class="w-4 h-4"></i>
         </span>
       </a>
@@ -847,259 +850,10 @@
   }
 
   // =========================================================================
-  // 5. 3D CARTOON MARTIAL ARTS BOY MASCOT + SCROLL JUMP & AUTO STICK SPIN
-  //    State Machine: IDLE | JUMP | FALL | LAND | STICK_SPIN | CELEBRATE
+  // 5. STATIC HERO SHOWCASE (FLOATING OVERLAY REMOVED PER USER REQUEST)
   // =========================================================================
   function createYodhaMascotEngine() {
-    const stage = document.getElementById('yodha-mascot-stage');
-    const statePill = document.getElementById('yodha-mascot-state-pill');
-    if (!stage) return null;
-
-    const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let isPaused = false;
-    let currentState = 'IDLE'; // IDLE | JUMP | FALL | LAND | STICK_SPIN | CELEBRATE
-    let platforms = [];
-    let currentTargetIdx = 0;
-    let scrollStopTimer = null;
-    let lastScrollY = window.scrollY;
-    let scrollVelocity = 0;
-
-    // Position state in viewport coordinates (x = center of mascot, y = feet bottom Y)
-    const pos = {
-      x: window.innerWidth < 768 ? window.innerWidth - 78 : window.innerWidth * 0.74,
-      y: window.innerWidth < 768 ? window.innerHeight * 0.72 : window.innerHeight * 0.68,
-      arcOffset: 0,
-      scaleX: 1,
-      scaleY: 1,
-      leanZ: 0
-    };
-
-    const setState = (next) => {
-      if (currentState === next) return;
-      currentState = next;
-      if (statePill) {
-        const labels = {
-          IDLE: 'Ready • Yoddha Boy',
-          JUMP: 'Leaping...',
-          FALL: 'Landing...',
-          LAND: 'Landed!',
-          STICK_SPIN: 'Stick Spin ✨',
-          CELEBRATE: 'Jai Bhavani! 🏆'
-        };
-        statePill.textContent = labels[next] || 'Yoddha Boy';
-      }
-    };
-
-    const spawnLandingRipple = (x, y) => {
-      if (reducedMotion) return;
-      const ring = document.createElement('div');
-      ring.className = 'yai-landing-ripple';
-      ring.style.left = `${x}px`;
-      ring.style.top = `${y}px`;
-      document.body.appendChild(ring);
-      setTimeout(() => ring.remove(), 580);
-    };
-
-    // Bind Continuous Transparent Animated Cartoon Mascot (zero background box, loops forever)
-    let mascotImg = document.getElementById('yodha-mascot-img');
-    if (!mascotImg) {
-      mascotImg = document.createElement('img');
-      mascotImg.id = 'yodha-mascot-img';
-      mascotImg.src = 'assets/yodha-mascot.webp';
-      mascotImg.alt = 'Yoddha Academy Cartoon Mascot';
-      stage.insertBefore(mascotImg, stage.firstChild);
-    }
-
-    // Collect designated jump landing cards in document order
-    const refreshPlatforms = () => {
-      const nodes = Array.from(document.querySelectorAll('#yoddha-public-website [data-jump-target]'));
-      platforms = nodes.filter(el => el.offsetParent !== null);
-    };
-    refreshPlatforms();
-
-    const getPlatformScreenTarget = (el) => {
-      const rect = el.getBoundingClientRect();
-      const stageW = stage.offsetWidth || 196;
-      const stageH = stage.offsetHeight || 348;
-      const safeMargin = stageW * 0.48;
-      // Place shoes cleanly on top edge of the card (clamped below fixed 64px header)
-      let x = rect.left + rect.width * 0.5;
-      if (el.dataset.jumpTarget === 'hero-pad') {
-        x = window.innerWidth < 768 ? rect.left + rect.width * 0.5 : rect.left + rect.width * 0.52;
-      }
-      x = Math.max(safeMargin, Math.min(window.innerWidth - safeMargin, x));
-      let y = rect.top + 10;
-      y = Math.max(Math.round(stageH * 0.78) + 64, Math.min(window.innerHeight - 16, y));
-      return { x, y, el };
-    };
-
-    const pickNearestPlatformIndex = () => {
-      if (!platforms.length) return 0;
-      const vh = window.innerHeight;
-      // If near very bottom, target last platform (Final CTA celebratory pose)
-      if ((window.scrollY + vh) >= (document.documentElement.scrollHeight - 140)) {
-        return platforms.length - 1;
-      }
-      if (window.scrollY < 100) return 0;
-
-      const anchorY = vh * 0.54;
-      let bestIdx = 0;
-      let bestDist = Infinity;
-      platforms.forEach((el, idx) => {
-        const r = el.getBoundingClientRect();
-        if (r.bottom < 70 || r.top > vh + 60) return;
-        const dist = Math.abs(r.top - anchorY);
-        if (dist < bestDist) {
-          bestDist = dist;
-          bestIdx = idx;
-        }
-      });
-      return bestIdx;
-    };
-
-    // Place initially on Hero pad
-    if (platforms[0]) {
-      const p0 = getPlatformScreenTarget(platforms[0]);
-      pos.x = p0.x;
-      pos.y = p0.y;
-      platforms[0].classList.add('is-mascot-landed');
-    }
-
-    const landOnCurrentPlatform = (withSpin) => {
-      if (!platforms.length) return;
-      platforms.forEach(p => p.classList.remove('is-mascot-landed'));
-      const activeEl = platforms[currentTargetIdx] || platforms[0];
-      activeEl.classList.add('is-mascot-landed');
-      const target = getPlatformScreenTarget(activeEl);
-
-      setState('LAND');
-      spawnLandingRipple(target.x, target.y);
-
-      if (typeof gsap !== 'undefined' && !reducedMotion) {
-        gsap.killTweensOf(pos);
-        gsap.to(pos, {
-          x: target.x,
-          y: target.y,
-          arcOffset: 0,
-          leanZ: 0,
-          duration: 0.28,
-          ease: 'power2.out'
-        });
-        gsap.fromTo(pos, { scaleX: 1.14, scaleY: 0.84 }, {
-          scaleX: 1,
-          scaleY: 1,
-          duration: 0.42,
-          ease: 'elastic.out(1.2, 0.45)',
-          onComplete: () => {
-            if (currentTargetIdx === platforms.length - 1) {
-              setState('CELEBRATE');
-            } else if (withSpin) {
-              setState('STICK_SPIN');
-            } else {
-              setState('IDLE');
-            }
-          }
-        });
-      } else {
-        pos.x = target.x;
-        pos.y = target.y;
-        pos.arcOffset = 0;
-        setState(currentTargetIdx === platforms.length - 1 ? 'CELEBRATE' : (withSpin ? 'STICK_SPIN' : 'IDLE'));
-      }
-    };
-
-    const onScrollHandler = () => {
-      if (isPaused || !platforms.length) return;
-      const nowY = window.scrollY;
-      scrollVelocity = nowY - lastScrollY;
-      lastScrollY = nowY;
-
-      const nextIdx = pickNearestPlatformIndex();
-      const targetEl = platforms[nextIdx] || platforms[0];
-      const target = getPlatformScreenTarget(targetEl);
-
-      if (nextIdx !== currentTargetIdx) {
-        platforms.forEach(p => p.classList.remove('is-mascot-landed'));
-        currentTargetIdx = nextIdx;
-      }
-
-      // Immediately stop stick spinning when scrolling resumes and jump along arc
-      if (currentState === 'STICK_SPIN' || currentState === 'IDLE' || currentState === 'CELEBRATE') {
-        setState('JUMP');
-      } else if (pos.arcOffset < -30 && scrollVelocity > 0) {
-        setState('FALL');
-      } else {
-        setState('JUMP');
-      }
-
-      const jumpApex = reducedMotion ? 0 : -Math.min(72, 26 + Math.abs(scrollVelocity) * 0.45);
-      const dx = target.x - pos.x;
-      const targetLean = Math.max(-0.18, Math.min(0.18, -dx * 0.0012));
-
-      if (typeof gsap !== 'undefined' && !reducedMotion) {
-        gsap.to(pos, {
-          x: target.x,
-          y: target.y,
-          arcOffset: jumpApex,
-          leanZ: targetLean,
-          scaleX: 0.94,
-          scaleY: 1.07,
-          duration: 0.24,
-          ease: 'power2.out',
-          overwrite: 'auto'
-        });
-      } else {
-        pos.x = target.x;
-        pos.y = target.y;
-        pos.arcOffset = 0;
-      }
-
-      // Scroll-stop detection debounce -> finish jump, land & start continuous STICK_SPIN!
-      if (scrollStopTimer) clearTimeout(scrollStopTimer);
-      scrollStopTimer = setTimeout(() => {
-        if (!isPaused) landOnCurrentPlatform(true);
-      }, 175);
-    };
-
-    window.addEventListener('scroll', onScrollHandler, { passive: true });
-    window.addEventListener('resize', () => {
-      refreshPlatforms();
-      if (!isPaused && platforms[currentTargetIdx]) {
-        const t = getPlatformScreenTarget(platforms[currentTargetIdx]);
-        pos.x = t.x;
-        pos.y = t.y;
-      }
-    });
-
-    // Main 60FPS Scroll-Jump Positioning Loop (cartoon animation loops continuously inside mascotImg)
-    function animateLoop() {
-      if (!isPaused) {
-        const stageW = stage.offsetWidth || 196;
-        const stageH = stage.offsetHeight || 348;
-        const tx = Math.round(pos.x - stageW / 2);
-        // Align shoe soles (~88.5% height of transparent frame) with target card top edge; keep hair clear of navbar
-        const ty = Math.max(22, Math.round(pos.y - stageH * 0.885 + pos.arcOffset));
-        const tiltDeg = Math.round((pos.leanZ || 0) * 57.3 * 10) / 10;
-        stage.style.transform = `translate3d(${tx}px, ${ty}px, 0) scale(${pos.scaleX}, ${pos.scaleY}) rotate(${tiltDeg}deg)`;
-      }
-      requestAnimationFrame(animateLoop);
-    }
-    requestAnimationFrame(animateLoop);
-
-    // Start initial gentle stick spin right after hero entrance!
-    setTimeout(() => {
-      if (!isPaused && window.scrollY < 40) {
-        setState('STICK_SPIN');
-      }
-    }, 1100);
-
-    return {
-      setPaused: (val) => {
-        isPaused = Boolean(val);
-        stage.style.display = isPaused ? 'none' : 'block';
-      },
-      refreshPlatforms
-    };
+    return null;
   }
 
   // =========================================================================

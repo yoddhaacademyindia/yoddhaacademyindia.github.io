@@ -118,57 +118,7 @@ html {
   z-index: 1;
 }
 
-/* Persistent Transparent Continuous Cartoon Mascot Viewport Stage */
-#yodha-mascot-stage {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 196px;
-  height: 348px;
-  pointer-events: none;
-  z-index: 39;
-  transform-origin: center bottom;
-  will-change: transform;
-  filter: drop-shadow(0 14px 22px rgba(124, 45, 18, 0.28));
-}
-
-#yodha-mascot-stage img {
-  width: 100% !important;
-  height: 100% !important;
-  display: block;
-  object-fit: contain;
-  background: transparent !important;
-}
-
-#yodha-mascot-state-pill {
-  position: absolute;
-  bottom: 18px;
-  left: 50%;
-  transform: translateX(-50%);
-  background: linear-gradient(135deg, #ea580c, #f97316);
-  border: 1.5px solid #ffffff;
-  color: #ffffff;
-  font-size: 9px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  padding: 2px 10px;
-  border-radius: 999px;
-  white-space: nowrap;
-  box-shadow: 0 4px 14px rgba(234, 88, 12, 0.38);
-}
-
-@media (max-width: 768px) {
-  #yodha-mascot-stage {
-    width: 128px;
-    height: 228px;
-  }
-  #yodha-mascot-state-pill {
-    bottom: 8px;
-    font-size: 8px;
-    padding: 1px 7px;
-  }
-}
+/* Clean layout styling without floating mascot overlay */
 
 /* Animated Glowing CTA Button */
 .yai-cta-glow {
