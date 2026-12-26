@@ -134,7 +134,7 @@
     'assets/stu-girl-3.jpg'
   ];
 
-  // Exact 6 Partner Schools: 2 Maharashtra, 2 Goa, 1 Tamil Nadu, 1 Karnataka (each with dedicated school details)
+  // Exact 6 Partner Schools: 2 Maharashtra, 2 Goa, 1 Tamil Nadu, 1 Karnataka (each with dedicated school details + unique Lion pose)
   const PARTNER_SCHOOLS_SHOWCASE = [
     {
       name: 'Shri Shivaji Vidyalaya',
@@ -431,33 +431,58 @@
     renderPublicEvents();
     renderFeedbackMarquee();
     renderVerifiedStats();
+    if (typeof ScrollTrigger !== 'undefined') {
+      try { ScrollTrigger.refresh(); } catch (e) {}
+    }
   }
 
   // =========================================================================
   // 3. DYNAMIC SECTION RENDERERS
   // =========================================================================
+  // Clean list of 6 Unique School Lions paired 1-to-1 with Partner Schools
+  const SCHOOL_BOX_LIONS = [
+    'assets/lion/lion-step-01-crossed-leg-thumbs-up.png',
+    'assets/lion/lion-step-14-pointing-forward.png',
+    'assets/lion/lion-step-15-pointing-up.png',
+    'assets/lion/lion-step-12-sitting-on-box.png',
+    'assets/lion/lion-step-07-defence-block.png',
+    'assets/lion/lion-step-08-jumping.png'
+  ];
+
+  const PROGRAM_BOX_LIONS = {
+    'lathi-kathi': 'assets/lion/lion-step-03-lathi-spinning.png',
+    'traditional-martial-arts': 'assets/lion/lion-step-04-ready-stance.png',
+    'physical-fitness': 'assets/lion/lion-step-10-running-with-lathi.png',
+    'self-discipline': 'assets/lion/lion-step-02-standing-lathi-vertical.png',
+    'traditional-weapon-arts': 'assets/lion/lion-step-05-side-strike.png',
+    'martial-arts-performance': 'assets/lion/lion-step-06-overhead-strike.png'
+  };
+
   function renderPrograms() {
     const grid = document.getElementById('pub-programs-grid');
     if (!grid) return;
     grid.innerHTML = TRAINING_PROGRAMS.map((p, idx) => `
-      <article data-jump-target="program-${idx}" class="pub-reveal yai-glass-card rounded-3xl overflow-hidden flex flex-col justify-between group">
-        <div class="relative aspect-[16/10] overflow-hidden bg-red-50">
-          <img src="${p.img}" alt="${escapeHtml(p.title)}" loading="lazy" class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105">
-          <span class="absolute top-3 left-3 bg-white/95 backdrop-blur-md text-[#89110f] border border-red-200 shadow-sm text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-full">
-            ${escapeHtml(p.badge)}
-          </span>
-        </div>
-        <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-4">
-          <div>
-            <h3 class="text-xl font-black text-slate-900 font-rajdhani uppercase tracking-wide group-hover:text-[#89110f] transition">${escapeHtml(p.title)}</h3>
-            <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">${escapeHtml(p.shortDesc)}</p>
+      <div class="yai-lion-box-wrap relative">
+        <img src="${PROGRAM_BOX_LIONS[p.id]}" alt="Yoddha Lion - ${escapeHtml(p.title)}" loading="lazy" class="yai-box-lion right-5">
+        <article data-jump-target="program-${idx}" class="pub-reveal yai-glass-card rounded-3xl overflow-hidden flex flex-col justify-between group h-full">
+          <div class="relative aspect-[16/10] overflow-hidden bg-red-50">
+            <img src="${p.img}" alt="${escapeHtml(p.title)}" loading="lazy" class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105">
+            <span class="absolute top-3 left-3 bg-white/95 backdrop-blur-md text-[#89110f] border border-red-200 shadow-sm text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-full">
+              ${escapeHtml(p.badge)}
+            </span>
           </div>
-          <button type="button" onclick="openPublicProgramModal('${p.id}')" class="w-fit inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-[#89110f] hover:text-red-700 transition cursor-pointer group/btn">
-            <span>Explore More</span>
-            <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover/btn:translate-x-1"></i>
-          </button>
-        </div>
-      </article>
+          <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-4">
+            <div>
+              <h3 class="text-xl font-black text-slate-900 font-rajdhani uppercase tracking-wide group-hover:text-[#89110f] transition">${escapeHtml(p.title)}</h3>
+              <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">${escapeHtml(p.shortDesc)}</p>
+            </div>
+            <button type="button" onclick="openPublicProgramModal('${p.id}')" class="w-fit inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-[#89110f] hover:text-red-700 transition cursor-pointer group/btn">
+              <span>Explore More</span>
+              <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover/btn:translate-x-1"></i>
+            </button>
+          </div>
+        </article>
+      </div>
     `).join('');
     if (window.lucide) window.lucide.createIcons();
   }
@@ -612,28 +637,31 @@
     if (!grid) return;
     const list = publicState.schools.slice(0, 6);
     grid.innerHTML = list.map((sch, idx) => `
-      <article data-jump-target="school-${idx}" class="pub-reveal yai-glass-card rounded-3xl overflow-hidden flex flex-col justify-between group">
-        <div class="relative aspect-[16/9] overflow-hidden bg-red-50">
-          <img src="${SCHOOL_CAMPUS_PHOTOS[idx % SCHOOL_CAMPUS_PHOTOS.length]}" alt="${escapeHtml(sch.name)}" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
-          <span class="absolute top-3 right-3 bg-white/95 text-[#89110f] border border-red-200 shadow-sm text-[10px] font-black px-2.5 py-1 rounded-full">
-            ${escapeHtml(sch.city)}, ${escapeHtml(sch.state)}
-          </span>
-        </div>
-        <div class="p-5 flex-1 flex flex-col justify-between space-y-3">
-          <div>
-            <h3 class="text-lg font-black text-slate-900 font-rajdhani uppercase leading-snug">${escapeHtml(sch.name)}</h3>
-            <p class="text-xs text-[#89110f] font-semibold mt-1 flex items-center gap-1.5">
-              <i data-lucide="map-pin" class="w-3.5 h-3.5 text-[#89110f]"></i>
-              <span>${escapeHtml(sch.district || sch.city)}, ${escapeHtml(sch.state)}</span>
-            </p>
-            <p class="text-xs text-slate-600 mt-2 leading-relaxed">${escapeHtml(sch.summary || '')}</p>
+      <div class="yai-lion-box-wrap relative">
+        <img src="${SCHOOL_BOX_LIONS[idx]}" alt="Yoddha Lion - ${escapeHtml(sch.name)}" loading="lazy" class="yai-box-lion left-5">
+        <article data-jump-target="school-${idx}" class="pub-reveal yai-glass-card rounded-3xl overflow-hidden flex flex-col justify-between group h-full">
+          <div class="relative aspect-[16/9] overflow-hidden bg-red-50">
+            <img src="${SCHOOL_CAMPUS_PHOTOS[idx % SCHOOL_CAMPUS_PHOTOS.length]}" alt="${escapeHtml(sch.name)}" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+            <span class="absolute top-3 right-3 bg-white/95 text-[#89110f] border border-red-200 shadow-sm text-[10px] font-black px-2.5 py-1 rounded-full">
+              ${escapeHtml(sch.city)}, ${escapeHtml(sch.state)}
+            </span>
           </div>
-          <button type="button" onclick="openPublicSchoolModal(${idx})" class="w-full py-2 px-3 bg-red-50 hover:bg-red-100 border border-red-200 text-[#89110f] rounded-xl text-xs font-black uppercase tracking-wider transition cursor-pointer flex items-center justify-center gap-1.5">
-            <span>Explore School</span>
-            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-          </button>
-        </div>
-      </article>
+          <div class="p-5 flex-1 flex flex-col justify-between space-y-3">
+            <div>
+              <h3 class="text-lg font-black text-slate-900 font-rajdhani uppercase leading-snug">${escapeHtml(sch.name)}</h3>
+              <p class="text-xs text-[#89110f] font-semibold mt-1 flex items-center gap-1.5">
+                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-[#89110f]"></i>
+                <span>${escapeHtml(sch.district || sch.city)}, ${escapeHtml(sch.state)}</span>
+              </p>
+              <p class="text-xs text-slate-600 mt-2 leading-relaxed">${escapeHtml(sch.summary || '')}</p>
+            </div>
+            <button type="button" onclick="openPublicSchoolModal(${idx})" class="w-full py-2 px-3 bg-red-50 hover:bg-red-100 border border-red-200 text-[#89110f] rounded-xl text-xs font-black uppercase tracking-wider transition cursor-pointer flex items-center justify-center gap-1.5">
+              <span>Explore School</span>
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </article>
+      </div>
     `).join('');
     if (window.lucide) window.lucide.createIcons();
   }
@@ -894,8 +922,114 @@
   }
 
   // =========================================================================
-  // 6. INITIALIZE PUBLIC WEBSITE & GSAP SCROLL REVEALS
+  // 6. VARIED SECTION-BY-SECTION GSAP & SCROLLTRIGGER ANIMATIONS (TOP TO BOTTOM)
   // =========================================================================
+  let sectionAnimationsBound = false;
+  function setupVariedSectionAnimations() {
+    if (sectionAnimationsBound) return;
+    sectionAnimationsBound = true;
+    if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
+    const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) return;
+
+    try {
+      gsap.registerPlugin(ScrollTrigger);
+
+      // 1. Hero (#sec-home): Staggered upward reveal + Card Scale-Rise + Lion Bounce Drop
+      gsap.from('.pub-hero-enter', { y: 32, opacity: 0, duration: 0.85, stagger: 0.1, ease: 'power3.out', clearProps: 'transform,opacity' });
+      const heroBox = document.querySelector('#sec-home .yai-lion-box-wrap');
+      if (heroBox) {
+        gsap.from(heroBox, { scale: 0.9, y: 28, opacity: 0, duration: 0.95, delay: 0.25, ease: 'back.out(1.4)', clearProps: 'transform,opacity' });
+      }
+
+      const st = (triggerEl, startPct = 'top 88%') => ({ trigger: triggerEl, start: startPct, once: true });
+
+      // 2. About (#sec-about): Left Photo glides from Left, Right 4 Cards cascade diagonally from Right
+      const aboutSec = document.getElementById('sec-about');
+      if (aboutSec) {
+        const aboutPhoto = aboutSec.querySelector('.lg\\:col-span-5');
+        const aboutCards = aboutSec.querySelectorAll('.lg\\:col-span-7 > div');
+        if (aboutPhoto) gsap.from(aboutPhoto, { x: -56, rotate: -1.5, opacity: 0, duration: 0.85, ease: 'power3.out', clearProps: 'transform,opacity', scrollTrigger: st(aboutSec) });
+        if (aboutCards.length) gsap.from(aboutCards, { x: 42, y: 24, opacity: 0, duration: 0.7, stagger: 0.12, ease: 'power2.out', clearProps: 'transform,opacity', scrollTrigger: st(aboutSec) });
+      }
+
+      // 3. Training Programs (#sec-programs): Pop-Scale 3D Rise + Staggered Lion Pop
+      const progGrid = document.getElementById('pub-programs-grid');
+      if (progGrid && progGrid.children.length) {
+        gsap.from(progGrid.children, { scale: 0.86, y: 40, opacity: 0, duration: 0.75, stagger: 0.1, ease: 'back.out(1.35)', clearProps: 'transform,opacity', scrollTrigger: st(progGrid) });
+      }
+
+      // 4. Our Students & Reels (#sec-students): Horizontal Slide-In Cascade + Zoom Reels
+      const stuSlider = document.getElementById('pub-students-slider');
+      if (stuSlider && stuSlider.children.length) {
+        gsap.from(stuSlider.children, { x: 64, opacity: 0, duration: 0.7, stagger: 0.08, ease: 'power3.out', clearProps: 'transform,opacity', scrollTrigger: st(stuSlider) });
+      }
+      const reelsGrid = document.getElementById('pub-insta-reels-grid');
+      if (reelsGrid && reelsGrid.children.length) {
+        gsap.from(reelsGrid.children, { scale: 0.9, y: 36, opacity: 0, duration: 0.75, stagger: 0.09, ease: 'power2.out', clearProps: 'transform,opacity', scrollTrigger: st(reelsGrid) });
+      }
+
+      // 5. Our Schools (#sec-schools): Alternating Left/Center/Right Convergence
+      const schoolsGrid = document.getElementById('pub-schools-grid');
+      if (schoolsGrid && schoolsGrid.children.length) {
+        Array.from(schoolsGrid.children).forEach((card, i) => {
+          const mod = i % 3;
+          const xStart = mod === 0 ? -42 : (mod === 2 ? 42 : 0);
+          const yStart = mod === 1 ? 44 : 18;
+          gsap.from(card, { x: xStart, y: yStart, opacity: 0, duration: 0.8, delay: i * 0.07, ease: 'power3.out', clearProps: 'transform,opacity', scrollTrigger: st(schoolsGrid) });
+        });
+      }
+
+      // 6. Why Choose Us (#sec-why): Crisp Scale-Rotate Icon Pop & Card Lift
+      const whySec = document.getElementById('sec-why');
+      if (whySec) {
+        const whyCards = whySec.querySelectorAll('.yai-glass-card');
+        if (whyCards.length) gsap.from(whyCards, { y: 34, scale: 0.92, rotate: -1.5, opacity: 0, duration: 0.65, stagger: 0.09, ease: 'back.out(1.4)', clearProps: 'transform,opacity', scrollTrigger: st(whySec) });
+      }
+
+      // 7. Gallery (#sec-gallery): Skew-Slide Entrance
+      const galSlider = document.getElementById('pub-gallery-slider');
+      if (galSlider && galSlider.children.length) {
+        gsap.from(galSlider.children, { x: 48, skewX: -4, opacity: 0, duration: 0.75, stagger: 0.08, ease: 'power3.out', clearProps: 'transform,opacity', scrollTrigger: st(galSlider) });
+      }
+
+      // 8. Achievements (#sec-achievements): Elastic Trophy Spring Bounce
+      const achSec = document.getElementById('sec-achievements');
+      if (achSec) {
+        const statCards = achSec.querySelectorAll('.yai-glass-card');
+        if (statCards.length) gsap.from(statCards, { scale: 0.75, y: 28, opacity: 0, duration: 0.9, stagger: 0.12, ease: 'elastic.out(1, 0.72)', clearProps: 'transform,opacity', scrollTrigger: st(achSec) });
+      }
+
+      // 9. Events (#sec-events): Step-Stair Upward Sweep
+      const eventsGrid = document.getElementById('pub-events-grid');
+      if (eventsGrid && eventsGrid.children.length) {
+        gsap.from(eventsGrid.children, { y: 48, opacity: 0, duration: 0.75, stagger: 0.14, ease: 'power4.out', clearProps: 'transform,opacity', scrollTrigger: st(eventsGrid) });
+      }
+
+      // 10. Feedback (#sec-feedback): Smooth Zoom-Fade Reveal (Continuous marquee inside)
+      const fbSec = document.getElementById('sec-feedback');
+      if (fbSec) {
+        gsap.from(fbSec.querySelector('.yai-marquee-viewport') || fbSec, { scale: 0.95, y: 24, opacity: 0, duration: 0.85, ease: 'power2.out', clearProps: 'transform,opacity', scrollTrigger: st(fbSec) });
+      }
+
+      // 11. Contact (#sec-contact): Split Curtain Left Card + Right Map
+      const contactSec = document.getElementById('sec-contact');
+      if (contactSec) {
+        const leftCard = contactSec.querySelector('.lg\\:col-span-5');
+        const rightMap = contactSec.querySelector('.lg\\:col-span-7');
+        if (leftCard) gsap.from(leftCard, { x: -50, opacity: 0, duration: 0.85, ease: 'power3.out', clearProps: 'transform,opacity', scrollTrigger: st(contactSec) });
+        if (rightMap) gsap.from(rightMap, { x: 50, opacity: 0, duration: 0.85, ease: 'power3.out', clearProps: 'transform,opacity', scrollTrigger: st(contactSec) });
+      }
+
+      // 12. Final Join CTA (#sec-join): Grand Center Scale-Bloom
+      const joinSec = document.getElementById('sec-join');
+      if (joinSec) {
+        const joinCard = joinSec.querySelector('.yai-glass-card');
+        if (joinCard) gsap.from(joinCard, { scale: 0.88, y: 36, opacity: 0, duration: 0.9, ease: 'back.out(1.4)', clearProps: 'transform,opacity', scrollTrigger: st(joinSec) });
+      }
+    } catch (e) {}
+  }
+
   function initPublicWebsite() {
     if (publicState.initialized) return;
     publicState.initialized = true;
@@ -910,22 +1044,7 @@
     renderVerifiedStats();
     initHeroParticles();
     setupCounterObservers();
-
-    if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
-      try {
-        gsap.registerPlugin(ScrollTrigger);
-        const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (!reduced) {
-          gsap.from('.pub-hero-enter', {
-            y: 28,
-            opacity: 0,
-            duration: 0.85,
-            stagger: 0.1,
-            ease: 'power3.out'
-          });
-        }
-      } catch (e) {}
-    }
+    setupVariedSectionAnimations();
 
     mascotEngine = createYodhaMascotEngine();
     syncPublicDataWithCloud();
