@@ -174,34 +174,34 @@ html {
   z-index: 0;
 }
 
-/* Perched 3D Lion Mascots on Website Boxes (Each unique, 1-to-1, crisp natural aspect) */
+/* Perched 3D Lion Mascots on Website Boxes (Small, crisp, natural aspect, strictly on top of boxes) */
 .yai-box-lion {
   position: absolute;
-  bottom: calc(100% - 8px);
+  bottom: calc(100% - 5px);
   width: auto;
-  height: 92px;
+  height: 66px;
   max-width: none;
   object-fit: contain;
   pointer-events: none;
   z-index: 20;
-  filter: drop-shadow(0 8px 14px rgba(69, 10, 10, 0.22));
+  filter: drop-shadow(0 6px 10px rgba(69, 10, 10, 0.2));
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @media (min-width: 640px) {
   .yai-box-lion {
-    height: 112px;
+    height: 78px;
   }
 }
 
 .yai-box-lion-hero {
-  height: 116px;
-  bottom: calc(100% - 10px);
+  height: 78px;
+  bottom: calc(100% - 6px);
 }
 
 @media (min-width: 640px) {
   .yai-box-lion-hero {
-    height: 142px;
+    height: 94px;
   }
 }
 
