@@ -463,7 +463,7 @@
     if (!grid) return;
     grid.innerHTML = TRAINING_PROGRAMS.map((p, idx) => `
       <div class="yai-lion-box-wrap relative">
-        <img src="${PROGRAM_BOX_LIONS[p.id]}" alt="Yoddha Lion - ${escapeHtml(p.title)}" loading="lazy" class="yai-box-lion right-5 yai-lion-delay-${idx % 4}">
+        <img src="${PROGRAM_BOX_LIONS[p.id]}" alt="Yoddha Lion - ${escapeHtml(p.title)}" loading="lazy" class="yai-box-lion right-5">
         <article data-jump-target="program-${idx}" class="pub-reveal yai-glass-card rounded-3xl overflow-hidden flex flex-col justify-between group h-full">
           <div class="relative aspect-[16/10] overflow-hidden bg-red-50">
             <img src="${p.img}" alt="${escapeHtml(p.title)}" loading="lazy" class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105">
@@ -638,7 +638,7 @@
     const list = publicState.schools.slice(0, 6);
     grid.innerHTML = list.map((sch, idx) => `
       <div class="yai-lion-box-wrap relative">
-        <img src="${SCHOOL_BOX_LIONS[idx]}" alt="Yoddha Lion - ${escapeHtml(sch.name)}" loading="lazy" class="yai-box-lion left-5 yai-lion-delay-${idx % 4}">
+        <img src="${SCHOOL_BOX_LIONS[idx]}" alt="Yoddha Lion - ${escapeHtml(sch.name)}" loading="lazy" class="yai-box-lion left-5">
         <article data-jump-target="school-${idx}" class="pub-reveal yai-glass-card rounded-3xl overflow-hidden flex flex-col justify-between group h-full">
           <div class="relative aspect-[16/9] overflow-hidden bg-red-50">
             <img src="${SCHOOL_CAMPUS_PHOTOS[idx % SCHOOL_CAMPUS_PHOTOS.length]}" alt="${escapeHtml(sch.name)}" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
@@ -964,26 +964,21 @@
         gsap.from(h2, { ...cfg, clearProps: 'transform,opacity', scrollTrigger: st(h2, 'top 94%') });
       });
 
-      // 1. Hero (#sec-home): Staggered upward reveal + Card Scale-Rise + Smooth Scroll Parallax
+      // 1. Hero (#sec-home): Staggered upward reveal + Rectangular Card Scale-Rise (Lion stays static)
       gsap.from('.pub-hero-enter', { y: 32, opacity: 0, duration: 0.85, stagger: 0.1, ease: 'power3.out', clearProps: 'transform,opacity' });
-      const heroBox = document.querySelector('#sec-home .yai-lion-box-wrap');
-      if (heroBox) {
-        gsap.from(heroBox, { scale: 0.88, y: 32, opacity: 0, duration: 0.95, delay: 0.25, ease: 'back.out(1.4)', clearProps: 'transform,opacity' });
-        gsap.to(heroBox, {
-          y: -26,
-          ease: 'none',
-          scrollTrigger: { trigger: '#sec-home', start: 'top top', end: 'bottom top', scrub: 1 }
-        });
+      const heroCard = document.querySelector('#sec-home .yai-glass-card');
+      if (heroCard) {
+        gsap.from(heroCard, { scale: 0.88, y: 32, opacity: 0, duration: 0.95, delay: 0.25, ease: 'back.out(1.4)', clearProps: 'transform,opacity' });
       }
 
-      // 2. About (#sec-about): Left Photo glides from Left + Parallax Scrub, Right 4 Cards cascade diagonally
+      // 2. About (#sec-about): Left Photo Box glides from Left, Right 4 Rectangular Boxes cascade diagonally
       const aboutSec = document.getElementById('sec-about');
       if (aboutSec) {
-        const aboutPhoto = aboutSec.querySelector('.lg\\:col-span-5');
-        const aboutCards = aboutSec.querySelectorAll('.lg\\:col-span-7 > div');
-        if (aboutPhoto) {
-          gsap.from(aboutPhoto, { x: -56, rotate: -1.5, opacity: 0, duration: 0.85, ease: 'power3.out', clearProps: 'transform,opacity', scrollTrigger: st(aboutSec) });
-          gsap.to(aboutPhoto.querySelector('img:not(.yai-box-lion)'), {
+        const aboutPhotoCard = aboutSec.querySelector('.lg\\:col-span-5 .yai-glass-card');
+        const aboutCards = aboutSec.querySelectorAll('.lg\\:col-span-7 .yai-glass-card');
+        if (aboutPhotoCard) {
+          gsap.from(aboutPhotoCard, { x: -56, rotate: -1.5, opacity: 0, duration: 0.85, ease: 'power3.out', clearProps: 'transform,opacity', scrollTrigger: st(aboutSec) });
+          gsap.to(aboutPhotoCard.querySelector('img'), {
             scale: 1.06,
             ease: 'none',
             scrollTrigger: { trigger: aboutSec, start: 'top bottom', end: 'bottom top', scrub: 1.2 }
@@ -992,10 +987,11 @@
         if (aboutCards.length) gsap.from(aboutCards, { x: 42, y: 24, opacity: 0, duration: 0.7, stagger: 0.12, ease: 'power2.out', clearProps: 'transform,opacity', scrollTrigger: st(aboutSec) });
       }
 
-      // 3. Training Programs (#sec-programs): Pop-Scale 3D Rise
+      // 3. Training Programs (#sec-programs): Pop-Scale 3D Rise ONLY on rectangular program boxes (Lions stay static)
       const progGrid = document.getElementById('pub-programs-grid');
-      if (progGrid && progGrid.children.length) {
-        gsap.from(progGrid.children, { scale: 0.86, y: 40, opacity: 0, duration: 0.75, stagger: 0.1, ease: 'back.out(1.35)', clearProps: 'transform,opacity', scrollTrigger: st(progGrid) });
+      if (progGrid) {
+        const progCards = progGrid.querySelectorAll('article.yai-glass-card');
+        if (progCards.length) gsap.from(progCards, { scale: 0.86, y: 40, opacity: 0, duration: 0.75, stagger: 0.1, ease: 'back.out(1.35)', clearProps: 'transform,opacity', scrollTrigger: st(progGrid) });
       }
 
       // 4. Our Students & Reels (#sec-students): Horizontal Slide-In Cascade + Zoom Reels
@@ -1008,10 +1004,11 @@
         gsap.from(reelsGrid.children, { scale: 0.9, y: 36, opacity: 0, duration: 0.75, stagger: 0.09, ease: 'power2.out', clearProps: 'transform,opacity', scrollTrigger: st(reelsGrid) });
       }
 
-      // 5. Our Schools (#sec-schools): Alternating Left/Center/Right Convergence
+      // 5. Our Schools (#sec-schools): Alternating Left/Center/Right Convergence ONLY on school boxes (Lions stay static)
       const schoolsGrid = document.getElementById('pub-schools-grid');
-      if (schoolsGrid && schoolsGrid.children.length) {
-        Array.from(schoolsGrid.children).forEach((card, i) => {
+      if (schoolsGrid) {
+        const schoolCards = schoolsGrid.querySelectorAll('article.yai-glass-card');
+        schoolCards.forEach((card, i) => {
           const mod = i % 3;
           const xStart = mod === 0 ? -42 : (mod === 2 ? 42 : 0);
           const yStart = mod === 1 ? 44 : 18;
@@ -1051,10 +1048,10 @@
         gsap.from(fbSec.querySelector('.yai-marquee-viewport') || fbSec, { scale: 0.95, y: 24, opacity: 0, duration: 0.85, ease: 'power2.out', clearProps: 'transform,opacity', scrollTrigger: st(fbSec) });
       }
 
-      // 11. Contact (#sec-contact): Split Curtain Left Card + Right Map
+      // 11. Contact (#sec-contact): Split Curtain Rectangular Address Card (Left) + Map Card (Right)
       const contactSec = document.getElementById('sec-contact');
       if (contactSec) {
-        const leftCard = contactSec.querySelector('.lg\\:col-span-5');
+        const leftCard = contactSec.querySelector('.lg\\:col-span-5 .yai-glass-card');
         const rightMap = contactSec.querySelector('.lg\\:col-span-7');
         if (leftCard) gsap.from(leftCard, { x: -50, opacity: 0, duration: 0.85, ease: 'power3.out', clearProps: 'transform,opacity', scrollTrigger: st(contactSec) });
         if (rightMap) gsap.from(rightMap, { x: 50, opacity: 0, duration: 0.85, ease: 'power3.out', clearProps: 'transform,opacity', scrollTrigger: st(contactSec) });

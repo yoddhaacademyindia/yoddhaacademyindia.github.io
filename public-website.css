@@ -187,7 +187,7 @@ html {
   animation: yaiOrbFloat 9s ease-in-out infinite;
 }
 
-/* Perched 3D Lion Mascots on Website Boxes (Small, crisp, natural aspect, strictly on top of boxes) */
+/* Perched 3D Lion Mascots on Website Boxes (Strictly Static / Non-Animated, perched above boxes) */
 .yai-box-lion {
   position: absolute;
   bottom: calc(100% - 5px);
@@ -198,7 +198,9 @@ html {
   pointer-events: none;
   z-index: 20;
   filter: drop-shadow(0 6px 10px rgba(69, 10, 10, 0.2));
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: none !important;
+  transition: none !important;
+  transform: none !important;
 }
 
 @media (min-width: 640px) {
@@ -218,11 +220,6 @@ html {
   }
 }
 
-.yai-glass-card:hover .yai-box-lion,
-.yai-lion-box-wrap:hover .yai-box-lion {
-  transform: translateY(-6px) scale(1.03);
-}
-
 /* Floating WhatsApp Bottom-Right Button */
 .yai-whatsapp-fab {
   box-shadow: 0 12px 30px rgba(37, 211, 102, 0.45);
@@ -234,55 +231,6 @@ html {
   50% { box-shadow: 0 14px 32px rgba(37, 211, 102, 0.55), 0 0 0 12px rgba(37, 211, 102, 0); }
 }
 
-/* Subtle Varied Lion Mascot Animations Across Sections */
-@keyframes yaiLionGentleBob {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-6px); }
-}
-
-@keyframes yaiLionSway {
-  0%, 100% { transform: rotate(-2.5deg) translateY(0px); }
-  50% { transform: rotate(2.5deg) translateY(-4px); }
-}
-
-@keyframes yaiLionPlayfulHop {
-  0%, 100% { transform: translateY(0px) scale(1); }
-  35% { transform: translateY(-8px) scale(1.03); }
-  65% { transform: translateY(-2px) scale(0.99); }
-}
-
-@keyframes yaiLionCelebrate {
-  0%, 100% { transform: translateY(0px) rotate(0deg); }
-  25% { transform: translateY(-7px) rotate(-3deg); }
-  75% { transform: translateY(-5px) rotate(3deg); }
-}
-
-.yai-box-lion-hero {
-  animation: yaiLionGentleBob 3.2s ease-in-out infinite;
-}
-
-#sec-about .yai-box-lion,
-#sec-contact .yai-box-lion,
-#sec-join .yai-box-lion {
-  animation: yaiLionSway 3.8s ease-in-out infinite;
-}
-
-#pub-programs-grid .yai-box-lion {
-  animation: yaiLionPlayfulHop 3.2s ease-in-out infinite;
-}
-
-#pub-schools-grid .yai-box-lion {
-  animation: yaiLionSway 3.6s ease-in-out infinite;
-}
-
-#sec-achievements .yai-box-lion {
-  animation: yaiLionCelebrate 2.8s ease-in-out infinite;
-}
-
-.yai-lion-delay-1 { animation-delay: 0.35s !important; }
-.yai-lion-delay-2 { animation-delay: 0.7s !important; }
-.yai-lion-delay-3 { animation-delay: 1.05s !important; }
-
 /* Why Choose Us Gentle Icon Glow Pulse */
 @keyframes yaiIconFloat {
   0%, 100% { transform: scale(1) rotate(0deg); }
@@ -291,6 +239,16 @@ html {
 
 #sec-why .yai-glass-card:hover .yai-gold-gradient {
   animation: yaiIconFloat 1.2s ease-in-out infinite;
+}
+
+/* Continuous Subtle Glow Shimmer on Rectangular Boxes (Never affects Lions) */
+@keyframes yaiCardGlowPulse {
+  0%, 100% { box-shadow: 0 14px 36px rgba(137, 17, 15, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.95); }
+  50% { box-shadow: 0 18px 42px rgba(137, 17, 15, 0.16), inset 0 1px 0 rgba(255, 255, 255, 1); }
+}
+
+.yai-glass-card {
+  animation: yaiCardGlowPulse 4.6s ease-in-out infinite;
 }
 
 /* Reduced Motion Accessibility */
@@ -302,17 +260,10 @@ html {
   .yai-marquee-track,
   .yai-whatsapp-fab,
   .yai-orb,
-  .yai-box-lion-hero,
-  #sec-about .yai-box-lion,
-  #sec-contact .yai-box-lion,
-  #sec-join .yai-box-lion,
-  #pub-programs-grid .yai-box-lion,
-  #pub-schools-grid .yai-box-lion,
-  #sec-achievements .yai-box-lion {
+  .yai-glass-card {
     animation: none !important;
   }
   .yai-glass-card,
-  .yai-box-lion,
   #pub-sidebar {
     transition: none;
   }
