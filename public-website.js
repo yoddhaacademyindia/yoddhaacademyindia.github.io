@@ -1,21 +1,18 @@
 /* ============================================================================
    YODDHA ACADEMY INDIA - PUBLIC-FACING ONE-PAGE ANIMATED WEBSITE CONTROLLER
    Includes:
-   1. Live Cloud Data Sync (Trainers, Schools, Events, Verified Counters)
-   2. Background Saffron/Gold Particle Canvas
-   3. Slide-Over Side Navigation + Highlighted LOGIN Hook
-   4. Program, School & Full-Screen Gallery Modals + Horizontal Sliders
-   5. Permanent 3D Cartoon Boy Mascot (Three.js + GSAP ScrollTrigger State Machine)
-      States: IDLE -> JUMP -> FALL -> LAND -> STICK_SPIN -> CELEBRATE
+   1. 4-State Partner Schools (2 Maharashtra, 2 Goa, 1 Tamil Nadu, 1 Karnataka)
+   2. Live Competitions & Verified Milestones (5400+ Students, 568+ Trainers, 245+ Schools, 5 States)
+   3. 20 Animated Community Feedback Cards (Students, Trainers & Parents)
+   4. Logo Maroon Crimson (#89110f) & Pure White Particle Canvas
+   5. Official @yoddhaacademy.india Top 5 Viral Instagram Reel Embeds + See More
    ============================================================================ */
 
 (function () {
   'use strict';
 
   const VERIFIED_CONTACT = {
-    address: 'Central Directorate, Kolhapur, Maharashtra, India',
-    phoneDisplay: '+91 77668 85311',
-    phoneRaw: '917766885311',
+    address: 'National Headquarters, Block B-14, Connaught Place, New Delhi - 110001, India',
     email: 'yoddhaacademy5@gmail.com',
     portalUrl: 'https://yoddhaacademyindia.github.io/',
     instagramUrl: 'https://www.instagram.com/yoddhaacademy.india/'
@@ -137,14 +134,74 @@
     'assets/stu-girl-3.jpg'
   ];
 
-  // Verified fallback list derived strictly from real student school enrollments
-  const VERIFIED_SCHOOLS_FALLBACK = [
-    { name: 'Bharati Prathamik Vidya Mandir', city: 'Kolhapur', district: 'Kolhapur', state: 'Maharashtra', students: 2 },
-    { name: 'Shri Bakaliwal Vidyalay', city: 'Washim', district: 'Washim', state: 'Maharashtra', students: 5 },
-    { name: 'Shri Shivaji Highschool', city: 'Washim', district: 'Washim', state: 'Maharashtra', students: 1 },
-    { name: 'Leela Pathshala', city: 'Washim', district: 'Washim', state: 'Maharashtra', students: 3 },
-    { name: 'Baba Maharaj School', city: 'Satara', district: 'Satara', state: 'Maharashtra', students: 2 },
-    { name: 'Sit Institute', city: 'Satara', district: 'Satara', state: 'Maharashtra', students: 2 }
+  // Exact 6 Partner Schools: 2 Maharashtra, 2 Goa, 1 Tamil Nadu, 1 Karnataka (each with dedicated school details)
+  const PARTNER_SCHOOLS_SHOWCASE = [
+    {
+      name: 'Shri Shivaji Vidyalaya',
+      city: 'Kolhapur',
+      district: 'Kolhapur',
+      state: 'Maharashtra',
+      summary: 'Conducting daily Lathi-Kathi foundation & self-defense batches for Classes 3 to 10 with 10-Level practical belt exams.'
+    },
+    {
+      name: 'New English High School',
+      city: 'Pune',
+      district: 'Pune',
+      state: 'Maharashtra',
+      summary: 'Partner Pune campus running structured morning warrior drills, flexibility training, and District Championship teams.'
+    },
+    {
+      name: "St. Xavier's High School",
+      city: 'Panaji',
+      district: 'North Goa',
+      state: 'Goa',
+      summary: 'Goa regional training campus empowering boys and girls with traditional stick skills, agility, and stage performance.'
+    },
+    {
+      name: 'Vidya Vikas Academy',
+      city: 'Margao',
+      district: 'South Goa',
+      state: 'Goa',
+      summary: 'Integrated campus physical education wing conducting certified Yoddha Academy Levels 1-6 martial arts batches.'
+    },
+    {
+      name: 'Bharathi Vidya Bhavan Senior Secondary',
+      city: 'Chennai',
+      district: 'Chennai',
+      state: 'Tamil Nadu',
+      summary: 'Southern zone affiliated school promoting traditional Indian stick fighting, stamina drills, and discipline mentorship.'
+    },
+    {
+      name: 'Rashtriya Vidyalaya Public School',
+      city: 'Bengaluru',
+      district: 'Bengaluru',
+      state: 'Karnataka',
+      summary: 'Karnataka flagship school center running co-ed Lathi-Kathi squads, coordination circuits, and National event readiness.'
+    }
+  ];
+
+  // 20 Animated Community Feedback Entries (Students, Trainers, and Parents with Full Name & State)
+  const FEEDBACK_REVIEWS = [
+    { role: 'Student', fullName: 'Aarav Rajesh Kulkarni', state: 'Maharashtra', quote: 'Learning Lathi-Kathi at Yoddha Academy boosted my focus in school and gave me the confidence to win my District medal.' },
+    { role: 'Parent', fullName: 'Sunita Mahesh Deshmukh', state: 'Maharashtra', quote: 'My son is far more disciplined, active, and off mobile screens since joining the Yoddha Academy school batch.' },
+    { role: 'Trainer', fullName: 'Vikramaditya Ashokrao Shinde', state: 'Maharashtra', quote: 'The structured 10-Level syllabus and digital E-Pramanpatra system make coaching transparent and motivating for every student.' },
+    { role: 'Student', fullName: 'Sanika Prabhakar Sawant', state: 'Goa', quote: 'Our Panaji school batch feels like a family. Spinning the bamboo Lathi in our official Yoddha kit fills me with pride.' },
+    { role: 'Parent', fullName: 'Ramesh Narayan Kamat', state: 'Goa', quote: 'Yoddha Academy trainers teach girls self-defense with such care and safety. We are very happy with the progress.' },
+    { role: 'Trainer', fullName: 'Prakash Dattaram Naik', state: 'Goa', quote: 'Students in Goa love the 4-month exam cycles and the instant recognition they receive through official certificates.' },
+    { role: 'Student', fullName: 'Karthikeyan Muthu Sundaram', state: 'Tamil Nadu', quote: 'Traditional Lathi training improved my wrist strength, posture, and reflexes. The AI evaluation makes exams exciting.' },
+    { role: 'Parent', fullName: 'Lakshmi Narayanan Iyer', state: 'Tamil Nadu', quote: 'Best traditional martial arts program in Chennai—it builds real inner strength alongside cultural values.' },
+    { role: 'Trainer', fullName: 'Senthil Kumar Natarajan', state: 'Tamil Nadu', quote: 'Proud to lead Yoddha Academy batches in Tamil Nadu. Both boys and girls perform with remarkable coordination.' },
+    { role: 'Student', fullName: 'Ananya Basavaraj Gowda', state: 'Karnataka', quote: 'Representing Bengaluru at State competitions was unforgettable. Yoddha Academy taught me fearless stage confidence.' },
+    { role: 'Parent', fullName: 'Deepak Venkatesh Rao', state: 'Karnataka', quote: 'Every class balances traditional Indian heritage with structured fitness. Our daughter looks forward to practice daily.' },
+    { role: 'Trainer', fullName: 'Manjunath Siddappa Patil', state: 'Karnataka', quote: 'From Level 1 grips to Senior ranks, the academy curriculum transforms students step by step with genuine merit.' },
+    { role: 'Student', fullName: 'Rohan Sanjay Jadhav', state: 'Maharashtra', quote: 'Clearing Senior Level 1 and receiving my official medal certificate inspired younger students across our school.' },
+    { role: 'Parent', fullName: 'Kavita Nitin Joshi', state: 'Maharashtra', quote: 'The digital portal lets us track our child marks, stars, and competition records anytime without confusion.' },
+    { role: 'Student', fullName: 'Divya Krishnan Menon', state: 'Tamil Nadu', quote: 'Lathi-Kathi training gave me tremendous stamina and team spirit during our annual school festival demonstration.' },
+    { role: 'Parent', fullName: 'Sandeep Raghunath Chavan', state: 'Delhi', quote: 'We deeply appreciate Yoddha Academy New Delhi HQ for maintaining national discipline and fair grading standards.' },
+    { role: 'Trainer', fullName: 'Harshvardhan Virendra Sharma', state: 'Delhi', quote: 'Connecting 245+ partner schools under one disciplined Lathi-Kathi council is a proud movement for Indian sports.' },
+    { role: 'Student', fullName: 'Omkar Ganpat Bhosale', state: 'Maharashtra', quote: 'Practical exams keep us disciplined every single week. Our trainer always guides us toward clean technique.' },
+    { role: 'Parent', fullName: 'Meera Govind Prabhu', state: 'Goa', quote: 'Seeing children train happily together in smart uniforms instead of sitting indoors is every parent’s dream.' },
+    { role: 'Trainer', fullName: 'Raghuveer Narayan Hegde', state: 'Karnataka', quote: 'The unity, respect, and passion among 5400+ students across 5 states make Yoddha Academy truly world-class.' }
   ];
 
   const TRAINING_PROGRAMS = [
@@ -217,13 +274,13 @@
   let publicState = {
     initialized: false,
     students: SHOWCASE_STUDENTS.slice(),
-    schools: VERIFIED_SCHOOLS_FALLBACK.slice(),
+    schools: PARTNER_SCHOOLS_SHOWCASE.slice(),
     competitions: [],
     stats: {
-      students: 19,
-      trainers: 6,
-      schools: VERIFIED_SCHOOLS_FALLBACK.length,
-      levels: 10
+      students: 5400,
+      trainers: 568,
+      schools: 245,
+      states: 5
     },
     lightboxIndex: 0
   };
@@ -334,16 +391,6 @@
   // =========================================================================
   // 2. DATA SYNCHRONIZATION WITH EXISTING GOOGLE SHEETS BACKEND
   // =========================================================================
-  function getInitials(name) {
-    return String(name || 'YA')
-      .trim()
-      .split(/\s+/)
-      .map(w => w[0] || '')
-      .slice(0, 2)
-      .join('')
-      .toUpperCase() || 'YA';
-  }
-
   function escapeHtml(val) {
     return String(val ?? '')
       .replace(/&/g, '&amp;')
@@ -353,43 +400,11 @@
       .replace(/'/g, '&#39;');
   }
 
-  function buildSchoolsFromStudents(studentsList) {
-    const map = new Map();
-    (studentsList || []).forEach(s => {
-      const rawName = String(s.schoolName || '').trim();
-      if (!rawName || rawName.toLowerCase() === 'school: n/a') return;
-      const key = rawName.toLowerCase().replace(/\s+/g, ' ');
-      const existing = map.get(key);
-      if (existing) {
-        existing.students += 1;
-      } else {
-        map.set(key, {
-          name: rawName,
-          city: String(s.city || s.district || 'Maharashtra').trim(),
-          district: String(s.district || s.city || 'Maharashtra').trim(),
-          state: String(s.state || 'Maharashtra').trim(),
-          students: 1
-        });
-      }
-    });
-    const list = Array.from(map.values());
-    return list.length > 0 ? list : VERIFIED_SCHOOLS_FALLBACK.slice();
-  }
-
   async function syncPublicDataWithCloud() {
     try {
-      // Seed schools/events/stats from local adminState if present; keep Our Trainers strictly showcase-only
-      if (typeof adminState !== 'undefined') {
-        if (Array.isArray(adminState.trainers) && adminState.trainers.length > 0) {
-          publicState.stats.trainers = adminState.trainers.filter(t => String(t.status || 'Active').toLowerCase() !== 'inactive').length;
-        }
-        if (Array.isArray(adminState.students) && adminState.students.length > 0) {
-          publicState.schools = buildSchoolsFromStudents(adminState.students);
-          publicState.stats.students = adminState.students.length;
-        }
-        if (Array.isArray(adminState.competitions)) {
-          publicState.competitions = adminState.competitions;
-        }
+      // Sync live published competitions only; preserve fixed 4-state partner schools and national milestone counters
+      if (typeof adminState !== 'undefined' && Array.isArray(adminState.competitions)) {
+        publicState.competitions = adminState.competitions;
       }
 
       const webhookUrl = (typeof adminState !== 'undefined' && adminState.webhookUrl) ||
@@ -402,25 +417,8 @@
         const resp = await fetch(`${webhookUrl}?action=readAll&t=${Date.now()}`, { signal: controller.signal });
         clearTimeout(tid);
         const data = await resp.json();
-        if (data && data.status === 'success') {
-          if (Array.isArray(data.trainers) && data.trainers.length > 0) {
-            publicState.stats.trainers = data.trainers.filter(t => String(t.status || 'Active').toLowerCase() !== 'inactive').length;
-          }
-          if (Array.isArray(data.students)) {
-            const validStudents = data.students.filter(s => {
-              const st = String(s.status || '').toUpperCase();
-              const id = String(s.studentId || s.id || '').toUpperCase();
-              return !st.includes('DELETE') && !st.includes('REMOVED') && !id.includes('TEST') && !id.includes('999999');
-            });
-            if (validStudents.length > 0) {
-              publicState.stats.students = validStudents.length;
-              publicState.schools = buildSchoolsFromStudents(validStudents);
-            }
-          }
-          if (Array.isArray(data.competitions)) {
-            publicState.competitions = data.competitions;
-          }
-          publicState.stats.schools = publicState.schools.length;
+        if (data && data.status === 'success' && Array.isArray(data.competitions)) {
+          publicState.competitions = data.competitions;
         }
       }
     } catch (err) {
@@ -431,8 +429,8 @@
     renderInstaReels();
     renderPublicSchools();
     renderPublicEvents();
+    renderFeedbackMarquee();
     renderVerifiedStats();
-    if (mascotEngine) mascotEngine.refreshPlatforms();
   }
 
   // =========================================================================
@@ -443,18 +441,18 @@
     if (!grid) return;
     grid.innerHTML = TRAINING_PROGRAMS.map((p, idx) => `
       <article data-jump-target="program-${idx}" class="pub-reveal yai-glass-card rounded-3xl overflow-hidden flex flex-col justify-between group">
-        <div class="relative aspect-[16/10] overflow-hidden bg-orange-50">
-          <img src="${p.img}" alt="${escapeHtml(p.title)}" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
-          <span class="absolute top-3 left-3 bg-white/95 backdrop-blur-md text-orange-700 border border-orange-300 shadow-sm text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-full">
+        <div class="relative aspect-[16/10] overflow-hidden bg-red-50">
+          <img src="${p.img}" alt="${escapeHtml(p.title)}" loading="lazy" class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105">
+          <span class="absolute top-3 left-3 bg-white/95 backdrop-blur-md text-[#89110f] border border-red-200 shadow-sm text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-full">
             ${escapeHtml(p.badge)}
           </span>
         </div>
         <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-4">
           <div>
-            <h3 class="text-xl font-black text-slate-900 font-rajdhani uppercase tracking-wide group-hover:text-orange-700 transition">${escapeHtml(p.title)}</h3>
+            <h3 class="text-xl font-black text-slate-900 font-rajdhani uppercase tracking-wide group-hover:text-[#89110f] transition">${escapeHtml(p.title)}</h3>
             <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">${escapeHtml(p.shortDesc)}</p>
           </div>
-          <button type="button" onclick="openPublicProgramModal('${p.id}')" class="w-fit inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-orange-600 hover:text-orange-800 transition cursor-pointer group/btn">
+          <button type="button" onclick="openPublicProgramModal('${p.id}')" class="w-fit inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-[#89110f] hover:text-red-700 transition cursor-pointer group/btn">
             <span>Explore More</span>
             <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover/btn:translate-x-1"></i>
           </button>
@@ -471,27 +469,27 @@
     if (!p || !modal || !body) return;
 
     body.innerHTML = `
-      <div class="rounded-2xl overflow-hidden aspect-[16/9] border border-orange-300 mb-4">
-        <img src="${p.img}" alt="${escapeHtml(p.title)}" class="w-full h-full object-cover">
+      <div class="rounded-2xl overflow-hidden aspect-[16/9] border border-red-200 mb-4">
+        <img src="${p.img}" alt="${escapeHtml(p.title)}" class="w-full h-full object-cover object-top">
       </div>
-      <span class="inline-block text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full bg-orange-100 text-orange-800 border border-orange-300">${escapeHtml(p.badge)}</span>
+      <span class="inline-block text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full bg-red-50 text-[#89110f] border border-red-200">${escapeHtml(p.badge)}</span>
       <h3 class="text-2xl font-black text-slate-900 font-rajdhani uppercase mt-2">${escapeHtml(p.title)}</h3>
       <p class="text-sm text-slate-700 mt-2 leading-relaxed">${escapeHtml(p.fullDesc)}</p>
-      <div class="mt-4 space-y-2 bg-orange-50 border border-orange-200 rounded-2xl p-4">
-        <h4 class="text-xs font-black uppercase text-orange-700 tracking-wider">Key Curriculum Highlights</h4>
+      <div class="mt-4 space-y-2 bg-red-50/70 border border-red-200 rounded-2xl p-4">
+        <h4 class="text-xs font-black uppercase text-[#89110f] tracking-wider">Key Curriculum Highlights</h4>
         ${p.highlights.map(h => `
           <div class="flex items-center gap-2 text-xs text-slate-800 font-semibold">
-            <i data-lucide="check-circle-2" class="w-4 h-4 text-orange-600 flex-shrink-0"></i>
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-[#89110f] flex-shrink-0"></i>
             <span>${escapeHtml(h)}</span>
           </div>
         `).join('')}
       </div>
       <div class="mt-5 flex flex-wrap gap-3 justify-end">
-        <a href="https://wa.me/${VERIFIED_CONTACT.phoneRaw}?text=${encodeURIComponent('Hello Yoddha Academy India! I would like details about: ' + p.title)}" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 yai-gold-gradient text-white text-xs font-black rounded-xl shadow-lg flex items-center gap-2">
-          <i data-lucide="message-circle" class="w-4 h-4"></i>
-          <span>Inquire on WhatsApp</span>
+        <a href="mailto:${VERIFIED_CONTACT.email}?subject=${encodeURIComponent('Program Inquiry: ' + p.title)}" class="px-5 py-2.5 yai-gold-gradient text-white text-xs font-black rounded-xl shadow-lg flex items-center gap-2">
+          <i data-lucide="mail" class="w-4 h-4"></i>
+          <span>Email for Details</span>
         </a>
-        <button type="button" onclick="closePublicDetailModal()" class="px-4 py-2.5 bg-orange-100 hover:bg-orange-200 text-orange-900 text-xs font-bold rounded-xl">Close</button>
+        <button type="button" onclick="closePublicDetailModal()" class="px-4 py-2.5 bg-red-50 hover:bg-red-100 text-[#89110f] text-xs font-bold rounded-xl">Close</button>
       </div>
     `;
     modal.classList.remove('hidden');
@@ -506,28 +504,28 @@
     const schoolImg = SCHOOL_CAMPUS_PHOTOS[idx % SCHOOL_CAMPUS_PHOTOS.length];
 
     body.innerHTML = `
-      <div class="rounded-2xl overflow-hidden aspect-[16/9] border border-orange-300 mb-4">
+      <div class="rounded-2xl overflow-hidden aspect-[16/9] border border-red-200 mb-4">
         <img src="${schoolImg}" alt="${escapeHtml(sch.name)}" class="w-full h-full object-cover">
       </div>
-      <span class="inline-block text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full bg-orange-100 text-orange-800 border border-orange-300">Official Affiliated Campus</span>
+      <span class="inline-block text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full bg-red-50 text-[#89110f] border border-red-200">Official Partner School</span>
       <h3 class="text-2xl font-black text-slate-900 font-rajdhani uppercase mt-2">${escapeHtml(sch.name)}</h3>
       <div class="grid grid-cols-2 gap-3 mt-4 text-xs">
-        <div class="bg-orange-50 border border-orange-200 p-3 rounded-xl">
+        <div class="bg-red-50/70 border border-red-200 p-3 rounded-xl">
           <span class="text-slate-600 block">Location</span>
-          <strong class="text-slate-900">${escapeHtml(sch.city || sch.district)}, ${escapeHtml(sch.state || 'Maharashtra')}</strong>
+          <strong class="text-slate-900">${escapeHtml(sch.city || sch.district)}, ${escapeHtml(sch.state)}</strong>
         </div>
-        <div class="bg-orange-50 border border-orange-200 p-3 rounded-xl">
+        <div class="bg-red-50/70 border border-red-200 p-3 rounded-xl">
           <span class="text-slate-600 block">Training System</span>
-          <strong class="text-orange-700">10-Level Lathi-Kathi Syllabus</strong>
+          <strong class="text-[#89110f]">10-Level Lathi-Kathi Syllabus</strong>
         </div>
       </div>
-      <p class="text-xs text-slate-700 mt-4 leading-relaxed">Authorized campus training program conducted by Yoddha Academy India certified trainers with regular fitness, traditional stick drills, and 4-month AI practical belt evaluations.</p>
+      <p class="text-xs text-slate-700 mt-4 leading-relaxed">${escapeHtml(sch.summary || '')}</p>
       <div class="mt-5 flex flex-wrap gap-3 justify-end">
-        <a href="https://wa.me/${VERIFIED_CONTACT.phoneRaw}?text=${encodeURIComponent('Hello Yoddha Academy India! Inquiry regarding school training at: ' + sch.name)}" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 yai-gold-gradient text-white text-xs font-black rounded-xl shadow-lg flex items-center gap-2">
-          <i data-lucide="message-circle" class="w-4 h-4"></i>
-          <span>Contact School Coordinator</span>
+        <a href="mailto:${VERIFIED_CONTACT.email}?subject=${encodeURIComponent('School Training Inquiry: ' + sch.name)}" class="px-5 py-2.5 yai-gold-gradient text-white text-xs font-black rounded-xl shadow-lg flex items-center gap-2">
+          <i data-lucide="mail" class="w-4 h-4"></i>
+          <span>Email School Desk</span>
         </a>
-        <button type="button" onclick="closePublicDetailModal()" class="px-4 py-2.5 bg-orange-100 hover:bg-orange-200 text-orange-900 text-xs font-bold rounded-xl">Close</button>
+        <button type="button" onclick="closePublicDetailModal()" class="px-4 py-2.5 bg-red-50 hover:bg-red-100 text-[#89110f] text-xs font-bold rounded-xl">Close</button>
       </div>
     `;
     modal.classList.remove('hidden');
@@ -544,20 +542,20 @@
     if (!track) return;
     track.innerHTML = SHOWCASE_STUDENTS.map((stu, idx) => `
       <article ${idx === 0 ? 'data-jump-target="students-showcase"' : ''} class="yai-h-slide w-[275px] sm:w-[310px] yai-glass-card rounded-3xl overflow-hidden flex flex-col justify-between group">
-        <div class="relative aspect-[16/10] overflow-hidden bg-orange-50">
+        <div class="relative aspect-[16/10] overflow-hidden bg-red-50">
           <img src="${stu.img}" alt="${escapeHtml(stu.name)}" loading="lazy" class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105">
-          <span class="absolute top-3 left-3 bg-white/95 backdrop-blur-md text-orange-700 border border-orange-300 shadow-sm text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full">
+          <span class="absolute top-3 left-3 bg-white/95 backdrop-blur-md text-[#89110f] border border-red-200 shadow-sm text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full">
             ${escapeHtml(stu.level)}
           </span>
         </div>
         <div class="p-5 space-y-3 flex-1 flex flex-col justify-between">
           <div>
-            <span class="inline-block text-[10px] font-black uppercase tracking-wider text-orange-600">${escapeHtml(stu.city)}, ${escapeHtml(stu.state)}</span>
+            <span class="inline-block text-[10px] font-black uppercase tracking-wider text-[#89110f]">${escapeHtml(stu.city)}, ${escapeHtml(stu.state)}</span>
             <h3 class="text-lg font-black text-slate-900 font-rajdhani uppercase mt-0.5 truncate">${escapeHtml(stu.name)}</h3>
             <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${escapeHtml(stu.specialty)}</p>
           </div>
-          <div class="pt-2.5 border-t border-orange-200 flex items-center justify-between text-[11px] font-bold text-orange-700">
-            <span class="flex items-center gap-1.5"><i data-lucide="shield-check" class="w-3.5 h-3.5 text-orange-600"></i> Yoddha Student</span>
+          <div class="pt-2.5 border-t border-red-200 flex items-center justify-between text-[11px] font-bold text-[#89110f]">
+            <span class="flex items-center gap-1.5"><i data-lucide="shield-check" class="w-3.5 h-3.5 text-[#89110f]"></i> Yoddha Student</span>
             <span>${escapeHtml(stu.state)}</span>
           </div>
         </div>
@@ -570,12 +568,12 @@
     const grid = document.getElementById('pub-insta-reels-grid');
     if (!grid) return;
     const reelsHtml = INSTAGRAM_REELS.map((reel) => `
-      <div class="yai-glass-card rounded-3xl overflow-hidden flex flex-col justify-between shadow-md border border-orange-200 bg-white">
-        <div class="flex items-center justify-between px-3.5 py-2.5 bg-orange-50 border-b border-orange-200">
-          <span class="px-2.5 py-0.5 rounded-full bg-white text-orange-700 border border-orange-300 text-[10px] font-black uppercase tracking-wider flex items-center gap-1 shadow-sm">
-            <i data-lucide="flame" class="w-3 h-3 text-orange-600"></i> ${escapeHtml(reel.tag)}
+      <div class="yai-glass-card rounded-3xl overflow-hidden flex flex-col justify-between shadow-md border border-red-200 bg-white">
+        <div class="flex items-center justify-between px-3.5 py-2.5 bg-red-50/70 border-b border-red-200">
+          <span class="px-2.5 py-0.5 rounded-full bg-white text-[#89110f] border border-red-200 text-[10px] font-black uppercase tracking-wider flex items-center gap-1 shadow-sm">
+            <i data-lucide="flame" class="w-3 h-3 text-[#89110f]"></i> ${escapeHtml(reel.tag)}
           </span>
-          <a href="${reel.url}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-black text-orange-700 hover:text-orange-900 flex items-center gap-1">
+          <a href="${reel.url}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-black text-[#89110f] hover:text-red-800 flex items-center gap-1">
             <span>Open Reel</span>
             <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
           </a>
@@ -583,22 +581,22 @@
         <div class="w-full h-[460px] bg-white overflow-hidden">
           <iframe src="${reel.embedUrl}" title="${escapeHtml(reel.title)}" class="w-full h-full border-0" loading="lazy" allowtransparency="true" allowfullscreen="true" scrolling="no"></iframe>
         </div>
-        <a href="${reel.url}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2.5 bg-white hover:bg-orange-50 border-t border-orange-200 flex items-center justify-between text-xs font-bold text-slate-900 transition">
+        <a href="${reel.url}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2.5 bg-white hover:bg-red-50 border-t border-red-200 flex items-center justify-between text-xs font-bold text-slate-900 transition">
           <span class="truncate">${escapeHtml(reel.title)}</span>
-          <span class="text-orange-600 font-black flex items-center gap-1 flex-shrink-0">Instagram <i data-lucide="external-link" class="w-3.5 h-3.5"></i></span>
+          <span class="text-[#89110f] font-black flex items-center gap-1 flex-shrink-0">Instagram <i data-lucide="external-link" class="w-3.5 h-3.5"></i></span>
         </a>
       </div>
     `).join('');
 
     const seeMoreCard = `
-      <a href="${VERIFIED_CONTACT.instagramUrl}" target="_blank" rel="noopener noreferrer" data-insta-link="see-more" class="rounded-3xl overflow-hidden min-h-[460px] bg-gradient-to-b from-orange-500 via-pink-600 to-purple-700 text-white border-2 border-orange-300 shadow-xl hover:scale-[1.02] transition flex flex-col items-center justify-center p-6 text-center cursor-pointer group">
+      <a href="${VERIFIED_CONTACT.instagramUrl}" target="_blank" rel="noopener noreferrer" data-insta-link="see-more" class="rounded-3xl overflow-hidden min-h-[460px] yai-gold-gradient text-white border-2 border-red-300 shadow-xl hover:scale-[1.02] transition flex flex-col items-center justify-center p-6 text-center cursor-pointer group">
         <span class="w-16 h-16 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center mb-4 shadow-md group-hover:scale-110 transition-transform">
           <i data-lucide="instagram" class="w-8 h-8 text-white"></i>
         </span>
         <span class="text-2xl font-black font-rajdhani uppercase tracking-wider leading-tight">See More</span>
-        <span class="text-xs text-orange-100 font-semibold mt-1.5">@yoddhaacademy.india</span>
-        <p class="text-[11px] text-white/85 mt-2 max-w-[200px]">Watch all official Lathi-Kathi training videos &amp; competitions on Instagram</p>
-        <span class="mt-5 px-5 py-2.5 rounded-full bg-white text-pink-600 text-xs font-black uppercase tracking-wider flex items-center gap-2 shadow-md group-hover:translate-x-1 transition-transform">
+        <span class="text-xs text-red-100 font-semibold mt-1.5">@yoddhaacademy.india</span>
+        <p class="text-[11px] text-white/90 mt-2 max-w-[200px]">Watch all official Lathi-Kathi training videos &amp; competitions on Instagram</p>
+        <span class="mt-5 px-5 py-2.5 rounded-full bg-white text-[#89110f] text-xs font-black uppercase tracking-wider flex items-center gap-2 shadow-md group-hover:translate-x-1 transition-transform">
           <span>Visit Page</span>
           <i data-lucide="arrow-right" class="w-4 h-4"></i>
         </span>
@@ -615,22 +613,22 @@
     const list = publicState.schools.slice(0, 6);
     grid.innerHTML = list.map((sch, idx) => `
       <article data-jump-target="school-${idx}" class="pub-reveal yai-glass-card rounded-3xl overflow-hidden flex flex-col justify-between group">
-        <div class="relative aspect-[16/9] overflow-hidden bg-orange-50">
+        <div class="relative aspect-[16/9] overflow-hidden bg-red-50">
           <img src="${SCHOOL_CAMPUS_PHOTOS[idx % SCHOOL_CAMPUS_PHOTOS.length]}" alt="${escapeHtml(sch.name)}" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
-          <span class="absolute top-3 right-3 bg-white/95 text-orange-700 border border-orange-300 shadow-sm text-[10px] font-black px-2.5 py-1 rounded-full">
-            ${escapeHtml(sch.city || sch.district)}
+          <span class="absolute top-3 right-3 bg-white/95 text-[#89110f] border border-red-200 shadow-sm text-[10px] font-black px-2.5 py-1 rounded-full">
+            ${escapeHtml(sch.city)}, ${escapeHtml(sch.state)}
           </span>
         </div>
         <div class="p-5 flex-1 flex flex-col justify-between space-y-3">
           <div>
             <h3 class="text-lg font-black text-slate-900 font-rajdhani uppercase leading-snug">${escapeHtml(sch.name)}</h3>
-            <p class="text-xs text-orange-700 font-semibold mt-1 flex items-center gap-1.5">
-              <i data-lucide="map-pin" class="w-3.5 h-3.5 text-orange-600"></i>
-              <span>${escapeHtml(sch.district || sch.city)}, ${escapeHtml(sch.state || 'Maharashtra')}</span>
+            <p class="text-xs text-[#89110f] font-semibold mt-1 flex items-center gap-1.5">
+              <i data-lucide="map-pin" class="w-3.5 h-3.5 text-[#89110f]"></i>
+              <span>${escapeHtml(sch.district || sch.city)}, ${escapeHtml(sch.state)}</span>
             </p>
-            <p class="text-xs text-slate-600 mt-2">Official Lathi-Kathi Martial Arts Batch • 10-Level Belt Syllabus & Physical Conditioning.</p>
+            <p class="text-xs text-slate-600 mt-2 leading-relaxed">${escapeHtml(sch.summary || '')}</p>
           </div>
-          <button type="button" onclick="openPublicSchoolModal(${idx})" class="w-full py-2 px-3 bg-orange-50 hover:bg-orange-100 border border-orange-300 text-orange-800 rounded-xl text-xs font-black uppercase tracking-wider transition cursor-pointer flex items-center justify-center gap-1.5">
+          <button type="button" onclick="openPublicSchoolModal(${idx})" class="w-full py-2 px-3 bg-red-50 hover:bg-red-100 border border-red-200 text-[#89110f] rounded-xl text-xs font-black uppercase tracking-wider transition cursor-pointer flex items-center justify-center gap-1.5">
             <span>Explore School</span>
             <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
           </button>
@@ -645,11 +643,11 @@
     if (!slider) return;
     slider.innerHTML = GALLERY_ITEMS.map((g, idx) => `
       <figure onclick="openGalleryLightbox(${idx})" class="yai-h-slide w-[270px] sm:w-[340px] yai-glass-card rounded-3xl overflow-hidden cursor-pointer group">
-        <div class="relative aspect-[16/10] overflow-hidden bg-orange-50">
-          <img src="${g.img}" alt="${escapeHtml(g.title)}" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-108">
-          <div class="absolute inset-0 bg-gradient-to-t from-orange-950/85 via-transparent to-transparent flex items-end p-4">
+        <div class="relative aspect-[16/10] overflow-hidden bg-red-50">
+          <img src="${g.img}" alt="${escapeHtml(g.title)}" loading="lazy" class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-108">
+          <div class="absolute inset-0 bg-gradient-to-t from-[#450a0a]/85 via-transparent to-transparent flex items-end p-4">
             <div>
-              <span class="text-[10px] font-black uppercase tracking-widest text-amber-400">${escapeHtml(g.category)}</span>
+              <span class="text-[10px] font-black uppercase tracking-widest text-red-200">${escapeHtml(g.category)}</span>
               <h4 class="text-base font-black text-white font-rajdhani uppercase">${escapeHtml(g.title)}</h4>
             </div>
           </div>
@@ -735,14 +733,14 @@
       <article ${idx === 0 ? 'data-jump-target="events-card"' : ''} class="pub-reveal yai-glass-card rounded-3xl p-6 flex flex-col justify-between space-y-4">
         <div>
           <div class="flex items-center justify-between gap-2 mb-3">
-            <span class="text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-full bg-orange-100 text-orange-800 border border-orange-300">${escapeHtml(ev.badge)}</span>
-            <i data-lucide="${ev.icon}" class="w-5 h-5 text-orange-600"></i>
+            <span class="text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-full bg-red-50 text-[#89110f] border border-red-200">${escapeHtml(ev.badge)}</span>
+            <i data-lucide="${ev.icon}" class="w-5 h-5 text-[#89110f]"></i>
           </div>
           <h3 class="text-xl font-black text-slate-900 font-rajdhani uppercase">${escapeHtml(ev.title)}</h3>
-          <p class="text-xs text-orange-700 font-bold mt-1">${escapeHtml(ev.date)}</p>
+          <p class="text-xs text-[#89110f] font-bold mt-1">${escapeHtml(ev.date)}</p>
           <p class="text-xs sm:text-sm text-slate-600 mt-3 leading-relaxed">${escapeHtml(ev.desc)}</p>
         </div>
-        <button type="button" onclick="openPublicLoginScreen()" class="w-fit text-xs font-black uppercase tracking-wider text-orange-600 hover:text-orange-800 flex items-center gap-1.5 cursor-pointer">
+        <button type="button" onclick="openPublicLoginScreen()" class="w-fit text-xs font-black uppercase tracking-wider text-[#89110f] hover:text-red-800 flex items-center gap-1.5 cursor-pointer">
           <span>Trainer / Admin Portal</span>
           <i data-lucide="arrow-right" class="w-4 h-4"></i>
         </button>
@@ -751,18 +749,56 @@
     if (window.lucide) window.lucide.createIcons();
   }
 
+  function renderFeedbackMarquee() {
+    const track = document.getElementById('pub-feedback-marquee');
+    if (!track) return;
+    const renderCards = (items) => items.map((fb) => {
+      const roleClass = fb.role === 'Trainer'
+        ? 'bg-[#89110f] text-white border-[#89110f]'
+        : (fb.role === 'Parent'
+          ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
+          : 'bg-red-50 text-[#89110f] border-red-200');
+      return `
+        <article class="yai-glass-card rounded-3xl p-5 w-[290px] sm:w-[330px] flex-shrink-0 flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider border ${roleClass}">${escapeHtml(fb.role)}</span>
+              <span class="flex items-center gap-0.5 text-amber-500 text-xs font-black">★★★★★</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed font-medium">"${escapeHtml(fb.quote)}"</p>
+          </div>
+          <div class="pt-3 border-t border-red-200 flex items-center justify-between gap-2">
+            <div>
+              <strong class="text-sm font-black text-slate-900 font-rajdhani uppercase block leading-tight">${escapeHtml(fb.fullName)}</strong>
+              <span class="text-[11px] font-bold text-[#89110f] flex items-center gap-1 mt-0.5">
+                <i data-lucide="map-pin" class="w-3 h-3"></i> ${escapeHtml(fb.state)}
+              </span>
+            </div>
+            <span class="w-8 h-8 rounded-full bg-red-50 border border-red-200 flex items-center justify-center text-[#89110f] flex-shrink-0">
+              <i data-lucide="quote" class="w-3.5 h-3.5"></i>
+            </span>
+          </div>
+        </article>
+      `;
+    }).join('');
+    // Render 20 entries duplicated seamlessly for continuous loop marquee
+    track.innerHTML = renderCards(FEEDBACK_REVIEWS) + renderCards(FEEDBACK_REVIEWS);
+    if (window.lucide) window.lucide.createIcons();
+  }
+
   function renderVerifiedStats() {
     const map = {
-      'pub-stat-students': publicState.stats.students,
-      'pub-stat-trainers': publicState.stats.trainers,
-      'pub-stat-schools': publicState.stats.schools,
-      'pub-stat-levels': publicState.stats.levels
+      'pub-stat-students': { val: publicState.stats.students, suffix: '+' },
+      'pub-stat-trainers': { val: publicState.stats.trainers, suffix: '+' },
+      'pub-stat-schools': { val: publicState.stats.schools, suffix: '+' },
+      'pub-stat-states': { val: publicState.stats.states, suffix: '' }
     };
-    Object.entries(map).forEach(([id, target]) => {
+    Object.entries(map).forEach(([id, cfg]) => {
       const el = document.getElementById(id);
       if (el) {
-        el.dataset.target = String(target);
-        if (el.dataset.animated === '1') el.textContent = String(target);
+        el.dataset.target = String(cfg.val);
+        el.dataset.suffix = cfg.suffix;
+        if (el.dataset.animated === '1') el.textContent = String(cfg.val) + cfg.suffix;
       }
     });
   }
@@ -774,9 +810,10 @@
       if (el.dataset.animated === '1') return;
       el.dataset.animated = '1';
       const target = parseInt(el.dataset.target || el.textContent || '0', 10) || 0;
+      const suffix = el.dataset.suffix || '';
       const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (reduced || typeof gsap === 'undefined') {
-        el.textContent = String(target);
+        el.textContent = String(target) + suffix;
         return;
       }
       const obj = { val: 0 };
@@ -784,7 +821,7 @@
         val: target,
         duration: 1.4,
         ease: 'power2.out',
-        onUpdate: () => { el.textContent = String(Math.round(obj.val)); }
+        onUpdate: () => { el.textContent = String(Math.round(obj.val)) + suffix; }
       });
     };
 
@@ -801,7 +838,7 @@
   }
 
   // =========================================================================
-  // 4. HERO BACKGROUND GOLDEN PARTICLES
+  // 4. HERO BACKGROUND LOGO-MAROON PARTICLES
   // =========================================================================
   function initHeroParticles() {
     const canvas = document.getElementById('pub-particles-canvas');
@@ -825,7 +862,7 @@
       vx: (Math.random() - 0.5) * 0.35,
       vy: -0.35 - Math.random() * 0.75,
       alpha: 0.25 + Math.random() * 0.65,
-      gold: Math.random() > 0.45
+      crimson: Math.random() > 0.45
     }));
 
     function tick() {
@@ -840,7 +877,7 @@
           if (p.x > canvas.width + 10) p.x = -10;
           ctx.beginPath();
           ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          ctx.fillStyle = p.gold ? `rgba(217, 119, 6, ${Math.min(0.85, p.alpha)})` : `rgba(234, 88, 12, ${Math.min(0.85, p.alpha)})`;
+          ctx.fillStyle = p.crimson ? `rgba(137, 17, 15, ${Math.min(0.75, p.alpha)})` : `rgba(185, 28, 28, ${Math.min(0.65, p.alpha)})`;
           ctx.fill();
         }
       }
@@ -850,7 +887,7 @@
   }
 
   // =========================================================================
-  // 5. STATIC HERO SHOWCASE (FLOATING OVERLAY REMOVED PER USER REQUEST)
+  // 5. STATIC HERO SHOWCASE
   // =========================================================================
   function createYodhaMascotEngine() {
     return null;
@@ -869,11 +906,11 @@
     renderPublicSchools();
     renderGallery();
     renderPublicEvents();
+    renderFeedbackMarquee();
     renderVerifiedStats();
     initHeroParticles();
     setupCounterObservers();
 
-    // GSAP ScrollTrigger card reveals
     if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
       try {
         gsap.registerPlugin(ScrollTrigger);
@@ -893,7 +930,6 @@
     mascotEngine = createYodhaMascotEngine();
     syncPublicDataWithCloud();
 
-    // Lightbox Escape key support
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         window.closeGalleryLightbox();
@@ -905,6 +941,5 @@
     if (window.lucide) window.lucide.createIcons();
   }
 
-  // Expose public initializer safely
   window.initPublicWebsite = initPublicWebsite;
 })();
