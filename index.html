@@ -37,7 +37,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Rajdhani:wght@500;600;700;800&display=swap" rel="stylesheet">
   <!-- Public 1-Page Animated Website Styles & Animation Libraries (GSAP + ScrollTrigger + Three.js) -->
-  <link rel="stylesheet" href="public-website.css?v=2026122611">
+  <link rel="stylesheet" href="public-website.css?v=2026122701">
   <style>
     .yai-box-lion{position:absolute;bottom:calc(100% - 5px);width:auto;height:66px;max-width:none;object-fit:contain;pointer-events:none;z-index:20;}
     @media (min-width:640px){.yai-box-lion{height:78px;}}
@@ -310,10 +310,6 @@
         </a>
 
         <div class="flex items-center gap-2 sm:gap-3">
-          <button type="button" onclick="openPublicLoginScreen()" class="px-3.5 sm:px-4 py-2 yai-gold-gradient text-white text-xs font-black uppercase tracking-wider rounded-xl shadow-lg shadow-[#89110f]/30 hover:scale-105 transition flex items-center gap-1.5 cursor-pointer">
-            <i data-lucide="log-in" class="w-3.5 h-3.5"></i>
-            <span>Login</span>
-          </button>
           <button id="pub-hamburger-btn" type="button" onclick="togglePublicSidebar()" aria-label="Open Navigation Menu" class="p-2.5 bg-red-50 hover:bg-red-100 text-[#89110f] border border-red-200 rounded-xl transition cursor-pointer flex items-center gap-1.5">
             <i data-lucide="menu" class="w-5 h-5"></i>
             <span class="hidden sm:inline text-xs font-extrabold uppercase tracking-wider">Menu</span>
@@ -821,17 +817,16 @@
       <p class="mt-1 text-red-100">National Headquarters, Block B-14, Connaught Place, New Delhi - 110001 • yoddhaacademy5@gmail.com</p>
     </footer>
 
-    <!-- Floating Bottom-Right WhatsApp Inquiry Button -->
+    <!-- Floating Bottom-Right Lion Mascot (Holding Mobile + Waving Hi -> Opens WhatsApp on Click, Follows Scroll) -->
     <a id="pub-whatsapp-fab"
        href="https://wa.me/917766885311?text=Hello%20Yoddha%20Academy%20India%2C%20I%20would%20like%20to%20get%20information%20about%20Yoddha%20Academy%20India%2C%20training%20programs%2C%20and%20admissions."
        target="_blank"
        rel="noopener noreferrer"
-       aria-label="WhatsApp Inquiry - Yoddha Academy India"
-       title="Message on WhatsApp"
-       class="yai-whatsapp-fab fixed bottom-5 right-5 z-40 w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-[#25D366] hover:bg-[#1ebe5d] text-white border-2 border-white flex items-center justify-center transition-transform duration-300 hover:scale-110">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="currentColor" class="w-8 h-8 sm:w-9 sm:h-9" aria-hidden="true">
-        <path d="M16.04 2C8.32 2 2.04 8.27 2.04 16c0 2.47.65 4.88 1.88 7.01L2 30l7.18-1.88A13.94 13.94 0 0 0 16.04 30C23.76 30 30.04 23.73 30.04 16S23.76 2 16.04 2zm0 25.43c-2.19 0-4.33-.59-6.2-1.71l-.44-.26-4.26 1.12 1.14-4.15-.29-.46a11.38 11.38 0 0 1-1.75-6.01c0-6.31 5.14-11.45 11.45-11.45s11.45 5.14 11.45 11.45-5.14 11.45-11.45 11.45zm6.28-8.57c-.34-.17-2.04-1.01-2.36-1.12-.32-.12-.55-.17-.78.17-.23.34-.9 1.12-1.1 1.35-.2.23-.4.26-.74.09-.34-.17-1.45-.53-2.76-1.7-1.02-.91-1.71-2.03-1.91-2.37-.2-.34-.02-.53.15-.7.16-.15.34-.4.52-.6.17-.2.23-.34.34-.57.12-.23.06-.43-.03-.6-.09-.17-.78-1.88-1.07-2.57-.28-.68-.57-.58-.78-.59h-.66c-.23 0-.6.09-.91.43-.32.34-1.2 1.17-1.2 2.86s1.23 3.31 1.4 3.54c.17.23 2.42 3.7 5.87 5.19.82.35 1.46.57 1.96.73.82.26 1.57.22 2.16.13.66-.1 2.04-.83 2.33-1.64.29-.8.29-1.49.2-1.64-.09-.14-.32-.23-.66-.4z"/>
-      </svg>
+       aria-label="Chat on WhatsApp - Yoddha Academy India"
+       title="Hi! Tap to message Yoddha Academy on WhatsApp"
+       class="yai-whatsapp-fab fixed bottom-3 right-3 sm:bottom-5 sm:right-5 z-40 group flex flex-col items-center cursor-pointer transition-transform duration-300 hover:scale-105 select-none">
+      <span class="mb-0.5 px-2 py-0.5 rounded-full bg-white/95 text-[#89110f] border border-red-200 text-[10px] font-black shadow-sm leading-none">Hi!</span>
+      <img src="assets/lion-whatsapp-hi.png" alt="Yoddha Lion Waving Hi with WhatsApp Mobile" class="w-20 sm:w-24 h-auto object-contain">
     </a>
 
     <!-- Program / School Detail Modal -->
