@@ -603,8 +603,11 @@
             <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
           </a>
         </div>
-        <div class="w-full h-[460px] bg-white overflow-hidden">
+        <div class="relative w-full h-[460px] bg-white overflow-hidden">
           <iframe src="${reel.embedUrl}" title="${escapeHtml(reel.title)}" class="w-full h-full border-0" loading="lazy" allowtransparency="true" allowfullscreen="true" scrolling="no"></iframe>
+          <div onclick="this.style.display='none'" title="Tap to play Reel (swipe anywhere to scroll)" class="absolute inset-0 z-10 cursor-pointer flex items-end justify-center pb-3 bg-transparent" style="touch-action: pan-x pan-y;">
+            <span class="px-2.5 py-1 rounded-full bg-black/65 text-white text-[10px] font-bold backdrop-blur-xs pointer-events-none">Tap to interact • Swipe to scroll</span>
+          </div>
         </div>
         <a href="${reel.url}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2.5 bg-white hover:bg-red-50 border-t border-red-200 flex items-center justify-between text-xs font-bold text-slate-900 transition">
           <span class="truncate">${escapeHtml(reel.title)}</span>
@@ -950,6 +953,9 @@
 
     try {
       gsap.registerPlugin(ScrollTrigger);
+      if (typeof ScrollTrigger.config === 'function') {
+        ScrollTrigger.config({ ignoreMobileResize: true });
+      }
 
       const st = (triggerEl, startPct = 'top 92%') => ({ trigger: triggerEl, start: startPct, once: true });
 
@@ -978,11 +984,13 @@
         const aboutCards = aboutSec.querySelectorAll('.lg\\:col-span-7 .yai-glass-card');
         if (aboutPhotoCard) {
           gsap.from(aboutPhotoCard, { x: -56, rotate: -1.5, opacity: 0, duration: 0.85, ease: 'power3.out', clearProps: 'transform,opacity', scrollTrigger: st(aboutSec) });
-          gsap.to(aboutPhotoCard.querySelector('img'), {
-            scale: 1.06,
-            ease: 'none',
-            scrollTrigger: { trigger: aboutSec, start: 'top bottom', end: 'bottom top', scrub: 1.2 }
-          });
+          if (window.innerWidth >= 768) {
+            gsap.to(aboutPhotoCard.querySelector('img'), {
+              scale: 1.06,
+              ease: 'none',
+              scrollTrigger: { trigger: aboutSec, start: 'top bottom', end: 'bottom top', scrub: 1.2 }
+            });
+          }
         }
         if (aboutCards.length) gsap.from(aboutCards, { x: 42, y: 24, opacity: 0, duration: 0.7, stagger: 0.12, ease: 'power2.out', clearProps: 'transform,opacity', scrollTrigger: st(aboutSec) });
       }

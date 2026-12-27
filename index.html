@@ -37,7 +37,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Rajdhani:wght@500;600;700;800&display=swap" rel="stylesheet">
   <!-- Public 1-Page Animated Website Styles & Animation Libraries (GSAP + ScrollTrigger + Three.js) -->
-  <link rel="stylesheet" href="public-website.css?v=2026122702">
+  <link rel="stylesheet" href="public-website.css?v=2026122703">
   <style>
     .yai-box-lion{position:absolute;bottom:calc(100% - 5px);width:auto;height:66px;max-width:none;object-fit:contain;pointer-events:none;z-index:20;}
     @media (min-width:640px){.yai-box-lion{height:78px;}}
@@ -370,7 +370,7 @@
     </aside>
 
     <!-- 1. SECTION 1: HERO / WELCOME -->
-    <section id="sec-home" class="yai-section-dark relative min-h-screen pt-24 pb-16 flex items-center overflow-hidden">
+    <section id="sec-home" class="yai-section-dark relative min-h-screen pt-24 pb-16 flex items-center overflow-x-clip">
       <canvas id="pub-particles-canvas"></canvas>
       <div class="yai-orb w-80 h-80 bg-[#89110f]/15 -top-12 -left-16"></div>
       <div class="yai-orb w-96 h-96 bg-red-300/20 bottom-0 right-0"></div>
@@ -707,7 +707,7 @@
     </section>
 
     <!-- 10. ANIMATED FEEDBACK FROM 20 STUDENTS, TRAINERS & PARENTS -->
-    <section id="sec-feedback" class="yai-section-navy py-20 sm:py-24 border-t border-red-200 overflow-hidden">
+    <section id="sec-feedback" class="yai-section-navy py-20 sm:py-24 border-t border-red-200 overflow-x-clip">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         <div class="text-center max-w-2xl mx-auto space-y-2">
           <span class="text-xs font-black uppercase tracking-widest text-[#89110f]">Community Voices</span>
@@ -772,15 +772,18 @@
             </div>
           </div>
 
-          <div class="lg:col-span-7 yai-glass-card rounded-3xl overflow-hidden min-h-[320px]">
+          <div class="relative lg:col-span-7 yai-glass-card rounded-3xl overflow-hidden min-h-[320px]">
             <iframe title="Yoddha Academy India New Delhi Headquarters Location" src="https://maps.google.com/maps?q=Block%20B-14,Connaught%20Place,New%20Delhi,110001,India&output=embed" class="w-full h-full min-h-[320px] border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            <div onclick="this.style.display='none'" title="Tap to explore map" class="absolute inset-0 z-10 cursor-pointer flex items-end justify-end p-3 bg-transparent" style="touch-action: pan-y;">
+              <span class="px-2.5 py-1 rounded-full bg-white/95 text-[#89110f] border border-red-200 text-[10px] font-black shadow-sm pointer-events-none">Tap to pan map</span>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- 12. SECTION 12: FINAL CALL TO ACTION -->
-    <section id="sec-join" class="yai-section-navy py-24 sm:py-32 border-t border-red-200 relative overflow-hidden">
+    <section id="sec-join" class="yai-section-navy py-24 sm:py-32 border-t border-red-200 relative overflow-x-clip">
       <div class="yai-orb w-96 h-96 bg-[#89110f]/15 -bottom-24 left-1/2 -translate-x-1/2"></div>
       <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center pt-16 sm:pt-20">
         <div class="yai-lion-box-wrap relative">
@@ -20678,7 +20681,7 @@ const iconBox = document.getElementById('exam-banner-icon-box');
     </div>
   </div>
 
-  <script src="public-website.js?v=2026122611"></script>
+  <script src="public-website.js?v=2026122703"></script>
   <div id="yoddha-realtime-notif-container" class="fixed bottom-4 left-3 right-3 sm:left-auto sm:right-5 sm:w-96 z-50 space-y-2.5 pointer-events-none"></div>
   <script>
     // =========================================================================
