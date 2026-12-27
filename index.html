@@ -37,7 +37,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Rajdhani:wght@500;600;700;800&display=swap" rel="stylesheet">
   <!-- Public 1-Page Animated Website Styles & Animation Libraries (GSAP + ScrollTrigger + Three.js) -->
-  <link rel="stylesheet" href="public-website.css?v=2026122701">
+  <link rel="stylesheet" href="public-website.css?v=2026122702">
   <style>
     .yai-box-lion{position:absolute;bottom:calc(100% - 5px);width:auto;height:66px;max-width:none;object-fit:contain;pointer-events:none;z-index:20;}
     @media (min-width:640px){.yai-box-lion{height:78px;}}
@@ -817,16 +817,22 @@
       <p class="mt-1 text-red-100">National Headquarters, Block B-14, Connaught Place, New Delhi - 110001 • yoddhaacademy5@gmail.com</p>
     </footer>
 
-    <!-- Floating Bottom-Right Lion Mascot (Holding Mobile + Waving Hi -> Opens WhatsApp on Click, Follows Scroll) -->
+    <!-- Floating Bottom-Right Animated Lion Mascot (Alternates: Typing Message on Mobile -> Waving Hi, Follows Scroll) -->
     <a id="pub-whatsapp-fab"
        href="https://wa.me/917766885311?text=Hello%20Yoddha%20Academy%20India%2C%20I%20would%20like%20to%20get%20information%20about%20Yoddha%20Academy%20India%2C%20training%20programs%2C%20and%20admissions."
        target="_blank"
        rel="noopener noreferrer"
        aria-label="Chat on WhatsApp - Yoddha Academy India"
-       title="Hi! Tap to message Yoddha Academy on WhatsApp"
+       title="Hi! Tap to chat with Yoddha Academy on WhatsApp"
        class="yai-whatsapp-fab fixed bottom-3 right-3 sm:bottom-5 sm:right-5 z-40 group flex flex-col items-center cursor-pointer transition-transform duration-300 hover:scale-105 select-none">
-      <span class="mb-0.5 px-2 py-0.5 rounded-full bg-white/95 text-[#89110f] border border-red-200 text-[10px] font-black shadow-sm leading-none">Hi!</span>
-      <img src="assets/lion-whatsapp-hi.png" alt="Yoddha Lion Waving Hi with WhatsApp Mobile" class="w-20 sm:w-24 h-auto object-contain">
+      <div class="relative h-5 w-14 mb-0.5 flex items-center justify-center pointer-events-none">
+        <span class="yai-wa-badge-msg absolute px-2 py-0.5 rounded-full bg-emerald-600 text-white border border-white text-[9px] font-black shadow-sm leading-none whitespace-nowrap">Msg...</span>
+        <span class="yai-wa-badge-hi absolute px-2 py-0.5 rounded-full bg-white/95 text-[#89110f] border border-red-200 text-[9px] font-black shadow-sm leading-none whitespace-nowrap">Hi! 👋</span>
+      </div>
+      <div class="relative w-14 sm:w-16 aspect-[264/360]">
+        <img src="assets/lion-whatsapp-typing.png" alt="Yoddha Lion Messaging on Mobile" class="yai-wa-frame-msg absolute inset-0 w-full h-full object-contain">
+        <img src="assets/lion-whatsapp-hi.png" alt="Yoddha Lion Waving Hi" class="yai-wa-frame-hi absolute inset-0 w-full h-full object-contain">
+      </div>
     </a>
 
     <!-- Program / School Detail Modal -->
