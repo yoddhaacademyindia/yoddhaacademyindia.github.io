@@ -1550,6 +1550,32 @@ function sendAdminPendingStudentEmail(studentId, studentName, level, trainerName
   try {
     MailApp.sendEmail({ to: adminEmail, subject: subject, htmlBody: htmlBody, name: "Yoddha Academy Portal" });
   } catch (e) {}
+
+  sendNtfyMobilePush(
+    "yoddha-hq-admin-alerts",
+    "Approval Required: " + studentName,
+    studentName + " (" + studentId + ") • " + (level || "Level 1") + " • By " + (trainerName || trainerId || "Trainer"),
+    "high",
+    "bell,martial_arts_uniform",
+    "https://yoddhaacademyindia.github.io/?openPage=verification"
+  );
+}
+
+function sendNtfyMobilePush(topic, title, message, priority, tags, clickUrl) {
+  if (!topic) return;
+  try {
+    UrlFetchApp.fetch("https://ntfy.sh/" + encodeURIComponent(String(topic).trim()), {
+      method: "post",
+      payload: String(message || ""),
+      headers: {
+        "Title": String(title || "Yoddha Academy Alert"),
+        "Priority": String(priority || "high"),
+        "Tags": String(tags || "bell"),
+        "Click": String(clickUrl || "https://yoddhaacademyindia.github.io/")
+      },
+      muteHttpExceptions: true
+    });
+  } catch (pushErr) {}
 }
 
 /**
@@ -1568,9 +1594,21 @@ function sendTrainerStudentApprovedEmail(ss, studentId, studentName, level, trai
       break;
     }
   }
+  var isLvl = (actionType === "approveLevelUp");
+  var cleanTrnSlug = String(trainerId || "").trim().toLowerCase().replace(/[^a-z0-9]+/g, "");
+  if (cleanTrnSlug) {
+    sendNtfyMobilePush(
+      "yoddha-tr-" + cleanTrnSlug,
+      "Student Active: " + studentName,
+      studentName + " (" + studentId + ") is now ACTIVE (" + (level || "Level 1") + ") - Approved by Admin HQ.",
+      "high",
+      "white_check_mark,martial_arts_uniform",
+      "https://yoddhaacademyindia.github.io/?openPage=students"
+    );
+  }
+
   if (!targetEmail || targetEmail.indexOf("@") === -1) return;
 
-  var isLvl = (actionType === "approveLevelUp");
   var subject = "[Student Active] " + studentName + " (" + studentId + ") Approved by Admin HQ";
   var htmlBody = '<div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; background: #ffffff; border: 2px solid #059669; border-radius: 16px; overflow: hidden;">'
     + '<div style="background: #059669; color: #ffffff; padding: 18px 20px;">'
@@ -1675,6 +1713,32 @@ function sendAdminPendingStudentEmail(studentId, studentName, level, trainerName
   try {
     MailApp.sendEmail({ to: adminEmail, subject: subject, htmlBody: htmlBody, name: "Yoddha Academy Portal" });
   } catch (e) {}
+
+  sendNtfyMobilePush(
+    "yoddha-hq-admin-alerts",
+    "Approval Required: " + studentName,
+    studentName + " (" + studentId + ") • " + (level || "Level 1") + " • By " + (trainerName || trainerId || "Trainer"),
+    "high",
+    "bell,martial_arts_uniform",
+    "https://yoddhaacademyindia.github.io/?openPage=verification"
+  );
+}
+
+function sendNtfyMobilePush(topic, title, message, priority, tags, clickUrl) {
+  if (!topic) return;
+  try {
+    UrlFetchApp.fetch("https://ntfy.sh/" + encodeURIComponent(String(topic).trim()), {
+      method: "post",
+      payload: String(message || ""),
+      headers: {
+        "Title": String(title || "Yoddha Academy Alert"),
+        "Priority": String(priority || "high"),
+        "Tags": String(tags || "bell"),
+        "Click": String(clickUrl || "https://yoddhaacademyindia.github.io/")
+      },
+      muteHttpExceptions: true
+    });
+  } catch (pushErr) {}
 }
 
 /**
@@ -1693,9 +1757,21 @@ function sendTrainerStudentApprovedEmail(ss, studentId, studentName, level, trai
       break;
     }
   }
+  var isLvl = (actionType === "approveLevelUp");
+  var cleanTrnSlug = String(trainerId || "").trim().toLowerCase().replace(/[^a-z0-9]+/g, "");
+  if (cleanTrnSlug) {
+    sendNtfyMobilePush(
+      "yoddha-tr-" + cleanTrnSlug,
+      "Student Active: " + studentName,
+      studentName + " (" + studentId + ") is now ACTIVE (" + (level || "Level 1") + ") - Approved by Admin HQ.",
+      "high",
+      "white_check_mark,martial_arts_uniform",
+      "https://yoddhaacademyindia.github.io/?openPage=students"
+    );
+  }
+
   if (!targetEmail || targetEmail.indexOf("@") === -1) return;
 
-  var isLvl = (actionType === "approveLevelUp");
   var subject = "[Student Active] " + studentName + " (" + studentId + ") Approved by Admin HQ";
   var htmlBody = '<div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; background: #ffffff; border: 2px solid #059669; border-radius: 16px; overflow: hidden;">'
     + '<div style="background: #059669; color: #ffffff; padding: 18px 20px;">'

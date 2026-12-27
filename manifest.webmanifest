@@ -1,0 +1,25 @@
+{
+  "name": "Yoddha Academy India Portal",
+  "short_name": "Yoddha Academy",
+  "description": "Yoddha Academy India Official Management Portal & Martial Arts Platform",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#89110f",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "logo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

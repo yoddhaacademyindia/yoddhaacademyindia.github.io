@@ -7,6 +7,11 @@
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
   <title>Yoddha Academy India</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#89110f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Yoddha Academy">
   <link rel="icon" type="image/png" href="logo.png">
   <link rel="shortcut icon" type="image/png" href="logo.png">
   <link rel="apple-touch-icon" href="logo.png">
@@ -972,8 +977,18 @@
                     <button type="button" onclick="clearPortalNotifications()" class="px-2 py-1 rounded-lg bg-black/20 hover:bg-black/35 text-red-100 text-[10px] font-bold cursor-pointer">Clear</button>
                   </div>
                 </div>
-                <div id="portal-notif-list" class="p-3 space-y-2 overflow-y-auto max-h-[55vh] text-xs bg-red-50/30">
+                <div id="portal-notif-list" class="p-3 space-y-2 overflow-y-auto max-h-[45vh] text-xs bg-red-50/30">
                   <p class="text-center text-slate-400 font-semibold py-6">No new notifications yet.</p>
+                </div>
+                <div class="border-t border-red-200 bg-white px-3 py-2.5 text-[11px] space-y-1.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-black text-[#89110f] uppercase text-[10px]">24x7 Mobile Lock-Screen Channel</span>
+                    <button type="button" onclick="openNtfyBackgroundChannel()" class="px-2 py-0.5 rounded-lg bg-[#89110f] text-white font-bold text-[10px] cursor-pointer">Open Channel</button>
+                  </div>
+                  <p class="text-[10px] text-slate-600 leading-snug">
+                    Topic: <code id="portal-ntfy-topic-label" class="font-mono font-bold text-slate-900 bg-red-50 px-1.5 py-0.5 rounded border border-red-200">yoddha-hq-admin-alerts</code>
+                    <span class="block text-slate-400 mt-0.5">Receive instant top alerts even when Chrome/Safari is closed (via free ntfy app or Email).</span>
+                  </p>
                 </div>
               </div>
             </div>
@@ -1016,6 +1031,23 @@
 
     <main class="max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6 flex-1">
       
+      <!-- ONE-TAP TOP MOBILE NOTIFICATION ACTIVATION BANNER -->
+      <div id="portal-push-optin-banner" class="hidden mb-3 bg-gradient-to-r from-[#89110f] to-[#b81d18] text-white rounded-2xl px-4 py-2.5 shadow-md flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0 flex-1">
+          <span class="w-8 h-8 rounded-xl bg-white/15 flex items-center justify-center flex-shrink-0">
+            <i data-lucide="bell-ring" class="w-4 h-4 text-amber-200"></i>
+          </span>
+          <div class="min-w-0">
+            <strong id="portal-push-banner-title" class="text-xs font-black uppercase tracking-wide block">Enable Top Mobile Notifications</strong>
+            <span id="portal-push-banner-desc" class="text-[11px] text-red-100 block leading-snug">Tap Enable so new Student Submissions &amp; Approvals pop from top of your screen when Internet is ON.</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 flex-shrink-0">
+          <button type="button" id="btn-banner-enable-push" onclick="requestPortalNotificationPermission()" class="px-3 py-1.5 rounded-xl bg-white text-[#89110f] hover:bg-amber-50 font-black text-xs shadow cursor-pointer">Enable Alerts</button>
+          <button type="button" onclick="dismissPushOptinBanner()" class="px-2 py-1 rounded-lg bg-black/20 text-white text-[10px] font-bold cursor-pointer">Later</button>
+        </div>
+      </div>
+
       <!-- ================= PAGE 1: MAIN DASHBOARD ================= -->
       <div id="page-dashboard" class="space-y-4 sm:space-y-7 animate-page-enter">
         
@@ -8032,6 +8064,7 @@ function setupAllAcademySheets() {
       allModals.forEach(m => closeModal(m));
 
       window._forceLoginAfterLogout = true;
+      if (typeof window.syncSwPushContext === 'function') window.syncSwPushContext(false);
       checkAuth();
 
       const banner = document.getElementById('session-timeout-banner');
@@ -8081,6 +8114,16 @@ function setupAllAcademySheets() {
     window.addEventListener('pageshow', () => {
       if (adminState.isLoggedIn) {
         checkIdleOnResume();
+        pullLiveCloudRecords(true);
+      }
+    });
+
+    window.addEventListener('online', () => {
+      if (adminState.isLoggedIn) {
+        pullLiveCloudRecords(true);
+      }
+      if (typeof window.syncSwPushContext === 'function') {
+        window.syncSwPushContext(true);
       }
     });
 
@@ -8421,6 +8464,7 @@ function setupAllAcademySheets() {
         if (idInput) idInput.value = '';
         if (passInput) passInput.value = '';
 
+        if (typeof window.syncSwPushContext === 'function') window.syncSwPushContext(false);
         checkAuth();
       }
     }
@@ -20696,20 +20740,38 @@ const iconBox = document.getElementById('exam-banner-icon-box');
         } catch (e) {}
       }
 
-      function fireMobileSystemPush(title, body, tag) {
+      function fireMobileSystemPush(title, body, tag, targetPage) {
         try {
           if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
             navigator.vibrate([200, 90, 200]);
           }
-          if (typeof Notification !== 'undefined' && Notification.permission === 'granted') {
-            new Notification(title, {
-              body,
-              icon: 'logo.png',
-              badge: 'logo.png',
-              tag: tag || undefined,
-              renotify: true
+          if (typeof Notification === 'undefined' || Notification.permission !== 'granted') return;
+
+          const opts = {
+            body: body || '',
+            icon: 'logo.png',
+            badge: 'logo.png',
+            tag: tag || 'yoddha-alert',
+            renotify: true,
+            requireInteraction: true,
+            vibrate: [240, 100, 240],
+            data: { url: './', targetPage: targetPage || 'dashboard' }
+          };
+
+          // Prefer ServiceWorkerRegistration.showNotification (mandatory on Android Chrome & iOS Home Screen PWA)
+          if (typeof navigator !== 'undefined' && navigator.serviceWorker && navigator.serviceWorker.ready) {
+            navigator.serviceWorker.ready.then((reg) => {
+              if (reg && typeof reg.showNotification === 'function') {
+                return reg.showNotification(title, opts);
+              }
+              try { new Notification(title, opts); } catch (e2) {}
+            }).catch(() => {
+              try { new Notification(title, opts); } catch (e2) {}
             });
+            return;
           }
+
+          new Notification(title, opts);
         } catch (e) {}
       }
 
@@ -20749,16 +20811,78 @@ const iconBox = document.getElementById('exam-banner-icon-box');
       }
       window.showRealtimePortalToast = showRealtimePortalToast;
 
+      function getNtfyChannelTopicForCurrentUser() {
+        const u = (typeof adminState !== 'undefined' && adminState.currentUser) ? adminState.currentUser : { role: 'Admin' };
+        const isTrainer = String(u.role || '').trim().toLowerCase() === 'trainer';
+        if (!isTrainer) return 'yoddha-hq-admin-alerts';
+        const slug = String(u.trainerId || u.id || '').trim().toLowerCase().replace(/[^a-z0-9]+/g, '');
+        return slug ? ('yoddha-tr-' + slug) : 'yoddha-hq-admin-alerts';
+      }
+
+      window.openNtfyBackgroundChannel = function () {
+        const topic = getNtfyChannelTopicForCurrentUser();
+        const url = 'https://ntfy.sh/' + encodeURIComponent(topic);
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(topic).catch(() => {});
+          }
+        } catch (e) {}
+        try { window.open(url, '_blank', 'noopener'); } catch (e) {}
+      };
+
+      window.dismissPushOptinBanner = function () {
+        try { localStorage.setItem('yoddha_push_banner_dismissed', String(Date.now())); } catch (e) {}
+        const b = document.getElementById('portal-push-optin-banner');
+        if (b) b.classList.add('hidden');
+      };
+
+      window.syncSwPushContext = async function (triggerPollNow) {
+        try {
+          if (typeof navigator === 'undefined' || !('serviceWorker' in navigator)) return;
+          const reg = await navigator.serviceWorker.ready;
+          const worker = reg.active || reg.waiting || reg.installing || navigator.serviceWorker.controller;
+          if (!worker) return;
+          const logged = Boolean(typeof adminState !== 'undefined' && adminState.isLoggedIn && adminState.currentUser);
+          const u = (logged && adminState.currentUser) ? adminState.currentUser : {};
+          const webhook = (typeof adminState !== 'undefined' && adminState.webhookUrl) || localStorage.getItem('yoddha_webhook_url') || '';
+          const st = logged ? readNotifState() : { seenKeys: {} };
+          worker.postMessage({
+            type: 'SYNC_PUSH_CONTEXT',
+            context: {
+              isLoggedIn: logged,
+              role: u.role || 'Admin',
+              trainerId: u.trainerId || u.id || '',
+              webhookUrl: webhook
+            },
+            seenKeys: st.seenKeys || {}
+          });
+          if (triggerPollNow && logged) {
+            worker.postMessage({ type: 'POLL_NOW' });
+          }
+        } catch (e) {}
+      };
+
       window.requestPortalNotificationPermission = async function () {
+        const ua = (typeof navigator !== 'undefined' && navigator.userAgent) ? navigator.userAgent : '';
+        const isIos = /iPhone|iPad|iPod/i.test(ua);
+        const isStandalone = Boolean(
+          (typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+          (typeof navigator !== 'undefined' && navigator.standalone === true)
+        );
         if (typeof Notification === 'undefined') {
-          alert('Browser push notifications are not supported in this view, but live in-app alerts remain active!');
+          if (isIos && !isStandalone) {
+            alert('iPhone Top Notification Setup:\n\n1. Tap Share button at bottom of Safari\n2. Tap "Add to Home Screen"\n3. Open "Yoddha Academy" app from your Home Screen and tap Enable Alerts.\n\nOr tap "Open Channel" in the Bell menu to receive instant ntfy lock-screen alerts even when Safari is closed!');
+          } else {
+            alert('Browser push notifications are not supported in this view, but live in-app & Gmail/ntfy channel alerts remain active!');
+          }
           return;
         }
         try {
           const perm = await Notification.requestPermission();
           window.updatePortalNotifUI();
           if (perm === 'granted') {
-            fireMobileSystemPush('Yoddha Academy Alerts Enabled', 'You will now receive instant alerts for Student Submissions & Approvals.', 'yai-enabled');
+            fireMobileSystemPush('Yoddha Academy Alerts Enabled', 'You will now receive instant top-bar alerts for Student Submissions & Approvals.', 'yai-enabled', 'dashboard');
+            if (typeof window.syncSwPushContext === 'function') window.syncSwPushContext(false);
           }
         } catch (e) {}
       };
@@ -20793,6 +20917,45 @@ const iconBox = document.getElementById('exam-banner-icon-box');
           } else {
             pushBtn.textContent = 'Enable Push';
           }
+        }
+
+        const ntfyLbl = document.getElementById('portal-ntfy-topic-label');
+        if (ntfyLbl) {
+          ntfyLbl.textContent = getNtfyChannelTopicForCurrentUser();
+        }
+
+        const bannerEl = document.getElementById('portal-push-optin-banner');
+        if (bannerEl) {
+          const loggedIn = Boolean(typeof adminState !== 'undefined' && adminState.isLoggedIn);
+          const permGranted = (typeof Notification !== 'undefined' && Notification.permission === 'granted');
+          const dismissedAt = parseInt((typeof localStorage !== 'undefined' && localStorage.getItem('yoddha_push_banner_dismissed')) || '0', 10) || 0;
+          const recentlyDismissed = dismissedAt > 0 && (Date.now() - dismissedAt) < 12 * 3600 * 1000;
+          if (loggedIn && !permGranted && !recentlyDismissed) {
+            const ua = (typeof navigator !== 'undefined' && navigator.userAgent) ? navigator.userAgent : '';
+            const isIos = /iPhone|iPad|iPod/i.test(ua);
+            const isStandalone = Boolean(
+              (typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+              (typeof navigator !== 'undefined' && navigator.standalone === true)
+            );
+            const bTitle = document.getElementById('portal-push-banner-title');
+            const bDesc = document.getElementById('portal-push-banner-desc');
+            const bBtn = document.getElementById('btn-banner-enable-push');
+            if (isIos && !isStandalone && typeof Notification === 'undefined') {
+              if (bTitle) bTitle.textContent = 'iPhone Top Alerts: Add To Home Screen';
+              if (bDesc) bDesc.textContent = 'Tap Safari Share -> Add to Home Screen, then enable top alerts (or open Bell -> 24x7 Channel).';
+              if (bBtn) bBtn.textContent = 'How To Enable';
+            } else {
+              if (bTitle) bTitle.textContent = 'Enable Top Mobile Notifications';
+              if (bDesc) bDesc.textContent = 'Tap Enable so new Student Submissions & Approvals pop from top of your screen whenever Internet is ON.';
+              if (bBtn) bBtn.textContent = 'Enable Alerts';
+            }
+            bannerEl.classList.remove('hidden');
+          } else {
+            bannerEl.classList.add('hidden');
+          }
+        }
+        if (typeof window.syncSwPushContext === 'function') {
+          window.syncSwPushContext(false);
         }
 
         const st = readNotifState();
@@ -20852,7 +21015,10 @@ const iconBox = document.getElementById('exam-banner-icon-box');
             const key = 'pend_' + sId + '_' + (s.levelUpPending ? (s.pendingNextLevel || 'lvlup') : 'new');
             if (!st.seenKeys[key]) {
               st.seenKeys[key] = Date.now();
-              if (st.seeded || prevMap.size > 0) {
+              const stamp = String(s.updatedAt || s.createdAt || '');
+              const ts = Date.parse(stamp);
+              const pendingRecently = !isNaN(ts) && (Date.now() - ts) <= 48 * 3600 * 1000;
+              if (st.seeded || prevMap.size > 0 || pendingRecently) {
                 newAlerts.push({
                   id: key,
                   kind: 'pending',
@@ -20903,7 +21069,7 @@ const iconBox = document.getElementById('exam-banner-icon-box');
           writeNotifState(st);
           newAlerts.slice(0, 3).forEach(al => {
             showRealtimePortalToast(al);
-            fireMobileSystemPush(al.title, al.body, al.id);
+            fireMobileSystemPush(al.title, al.body, al.id, al.targetPage);
           });
           playPortalNotificationTone(newAlerts[0].kind);
         } else {
@@ -20911,6 +21077,35 @@ const iconBox = document.getElementById('exam-banner-icon-box');
         }
         window.updatePortalNotifUI();
       };
+
+      // Register Service Worker (sw.js) for true top-bar OS / background mobile alerts
+      if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator) {
+        try {
+          navigator.serviceWorker.register('sw.js').then((reg) => {
+            if (typeof window.syncSwPushContext === 'function') {
+              window.syncSwPushContext(false);
+            }
+            if (reg && 'periodicSync' in reg) {
+              reg.periodicSync.register('yoddha-portal-alerts', { minInterval: 60 * 1000 }).catch(() => {});
+            }
+          }).catch(() => {});
+
+          navigator.serviceWorker.addEventListener('message', (ev) => {
+            if (ev && ev.data && ev.data.type === 'OPEN_NOTIFICATION_PAGE' && typeof navigateToPage === 'function') {
+              navigateToPage(ev.data.targetPage || 'dashboard');
+            }
+          });
+        } catch (swErr) {}
+      }
+
+      // Deep-link from clicking a mobile top notification
+      try {
+        const params = new URLSearchParams(window.location ? window.location.search : '');
+        const openPage = params.get('openPage');
+        if (openPage && typeof adminState !== 'undefined' && adminState.isLoggedIn && typeof navigateToPage === 'function') {
+          setTimeout(() => navigateToPage(openPage), 600);
+        }
+      } catch (qErr) {}
     })();
   </script>
 </body>
