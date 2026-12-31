@@ -14305,12 +14305,12 @@ const iconBox = document.getElementById('exam-banner-icon-box');
 
       } else if (tier === 'State') {
         // =========================================================================
-        // STATE DESIGN (Royal Sapphire Navy & Satin Champagne Gold Sweeping Arcs)
+        // STATE DESIGN (Distinct Sky-Blue Ice Paper + Royal Cobalt Blue & Gold Arcs)
         // =========================================================================
         const bgGrad = ctx.createLinearGradient(0, 0, W, H);
-        bgGrad.addColorStop(0, '#f3f7fd');
-        bgGrad.addColorStop(0.5, '#ffffff');
-        bgGrad.addColorStop(1, '#eaf1fb');
+        bgGrad.addColorStop(0, '#e6f0ff');
+        bgGrad.addColorStop(0.5, '#f5f9ff');
+        bgGrad.addColorStop(1, '#dcebff');
         ctx.fillStyle = bgGrad;
         ctx.fillRect(0, 0, W, H);
 
@@ -14318,13 +14318,13 @@ const iconBox = document.getElementById('exam-banner-icon-box');
         ctx.fillStyle = 'rgba(255, 255, 255, 0.72)';
         ctx.beginPath();
         ctx.moveTo(180, 0); ctx.lineTo(440, 0); ctx.lineTo(W, H - 300); ctx.lineTo(W, H - 40); ctx.closePath(); ctx.fill();
-        ctx.fillStyle = 'rgba(219, 234, 254, 0.35)';
+        ctx.fillStyle = 'rgba(147, 197, 253, 0.30)';
         ctx.beginPath();
         ctx.moveTo(0, 320); ctx.lineTo(0, 560); ctx.lineTo(W - 440, H); ctx.lineTo(W - 180, H); ctx.closePath(); ctx.fill();
 
-        // Fine Sapphire-Gold Architectural Border
-        ctx.strokeStyle = 'rgba(15, 41, 84, 0.18)';
-        ctx.lineWidth = 2.5;
+        // Crisp Cobalt-Blue Hairline Frame
+        ctx.strokeStyle = 'rgba(29, 78, 216, 0.25)';
+        ctx.lineWidth = 3;
         ctx.strokeRect(44, 44, W - 88, H - 88);
 
         const stateGold = ctx.createLinearGradient(1200, 0, W, 520);
@@ -14332,7 +14332,12 @@ const iconBox = document.getElementById('exam-banner-icon-box');
         stateGold.addColorStop(0.5, '#fde68a');
         stateGold.addColorStop(1, '#d4af37');
 
-        // Top-Right Sweeping Sapphire & Satin Gold Wave Arc
+        const cobaltGrad = ctx.createLinearGradient(0, 0, W, H);
+        cobaltGrad.addColorStop(0, '#1e3a8a');
+        cobaltGrad.addColorStop(0.5, '#1d4ed8');
+        cobaltGrad.addColorStop(1, '#0f2954');
+
+        // Top-Right Sweeping Royal Cobalt & Satin Gold Wave Arc
         ctx.fillStyle = stateGold;
         ctx.beginPath();
         ctx.moveTo(W, 0);
@@ -14349,7 +14354,15 @@ const iconBox = document.getElementById('exam-banner-icon-box');
         ctx.closePath();
         ctx.fill();
 
-        // Bottom-Left Sweeping Sapphire & Satin Gold Wave Arc
+        ctx.fillStyle = cobaltGrad;
+        ctx.beginPath();
+        ctx.moveTo(W, 0);
+        ctx.lineTo(W - 640, 0);
+        ctx.quadraticCurveTo(W - 240, 90, W, 430);
+        ctx.closePath();
+        ctx.fill();
+
+        // Bottom-Left Sweeping Royal Cobalt & Satin Gold Wave Arc
         ctx.fillStyle = stateGold;
         ctx.beginPath();
         ctx.moveTo(0, H);
@@ -14363,6 +14376,14 @@ const iconBox = document.getElementById('exam-banner-icon-box');
         ctx.moveTo(0, H);
         ctx.lineTo(695, H);
         ctx.quadraticCurveTo(265, H - 102, 0, H - 490);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = cobaltGrad;
+        ctx.beginPath();
+        ctx.moveTo(0, H);
+        ctx.lineTo(640, H);
+        ctx.quadraticCurveTo(240, H - 90, 0, H - 430);
         ctx.closePath();
         ctx.fill();
 
@@ -14490,67 +14511,80 @@ const iconBox = document.getElementById('exam-banner-icon-box');
 
       } else {
         // =========================================================================
-        // DISTRICT DESIGN (Midnight Navy & Burnished Saffron Copper Chevrons)
+        // DISTRICT DESIGN (Distinct Vibrant Saffron Orange & Amber Chevrons)
         // =========================================================================
         const bgGrad = ctx.createLinearGradient(0, 0, W, H);
-        bgGrad.addColorStop(0, '#fdfcf9');
-        bgGrad.addColorStop(0.5, '#ffffff');
-        bgGrad.addColorStop(1, '#faf6ee');
+        bgGrad.addColorStop(0, '#fff9f0');
+        bgGrad.addColorStop(0.5, '#fffdf9');
+        bgGrad.addColorStop(1, '#ffedd5');
         ctx.fillStyle = bgGrad;
         ctx.fillRect(0, 0, W, H);
 
-        // Clean inner cream frame border
-        ctx.strokeStyle = '#dfd7c5';
-        ctx.lineWidth = 2.5;
+        // Warm Saffron Outer & Inner Hairline Border
+        ctx.strokeStyle = '#fdba74';
+        ctx.lineWidth = 4;
         ctx.strokeRect(48, 48, W - 96, H - 96);
+        ctx.strokeStyle = '#ea580c';
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(60, 60, W - 120, H - 120);
 
-        // Top-Left Midnight Navy + Saffron Copper Architectural Chevron
-        const copperGrad = ctx.createLinearGradient(0, 0, 480, 480);
-        copperGrad.addColorStop(0, '#b45309');
-        copperGrad.addColorStop(0.5, '#f59e0b');
-        copperGrad.addColorStop(1, '#c2410c');
+        // Top-Left Vibrant Saffron Orange + Warm Amber Architectural Chevron (Zero Black!)
+        const amberGrad = ctx.createLinearGradient(0, 0, 520, 520);
+        amberGrad.addColorStop(0, '#f59e0b');
+        amberGrad.addColorStop(0.5, '#fbbf24');
+        amberGrad.addColorStop(1, '#ea580c');
 
-        ctx.fillStyle = '#1b2432';
+        ctx.fillStyle = '#c2410c';
         ctx.beginPath();
         ctx.moveTo(0, 0); ctx.lineTo(540, 0); ctx.lineTo(0, 540); ctx.closePath();
         ctx.fill();
 
-        ctx.fillStyle = copperGrad;
+        ctx.fillStyle = '#ea580c';
         ctx.beginPath();
-        ctx.moveTo(0, 435); ctx.lineTo(435, 0); ctx.lineTo(505, 0); ctx.lineTo(0, 505); ctx.closePath();
+        ctx.moveTo(0, 0); ctx.lineTo(420, 0); ctx.lineTo(0, 420); ctx.closePath();
         ctx.fill();
 
-        // Bottom-Right Midnight Navy + Saffron Copper Architectural Chevron
-        ctx.fillStyle = '#1b2432';
+        ctx.fillStyle = amberGrad;
+        ctx.beginPath();
+        ctx.moveTo(0, 450); ctx.lineTo(450, 0); ctx.lineTo(510, 0); ctx.lineTo(0, 510); ctx.closePath();
+        ctx.fill();
+
+        // Bottom-Right Vibrant Saffron Orange + Warm Amber Architectural Chevron
+        ctx.fillStyle = '#c2410c';
         ctx.beginPath();
         ctx.moveTo(W, H); ctx.lineTo(W - 540, H); ctx.lineTo(W, H - 540); ctx.closePath();
         ctx.fill();
 
-        ctx.fillStyle = copperGrad;
+        ctx.fillStyle = '#ea580c';
         ctx.beginPath();
-        ctx.moveTo(W, H - 435); ctx.lineTo(W - 435, H); ctx.lineTo(W - 505, H); ctx.lineTo(W, H - 505); ctx.closePath();
+        ctx.moveTo(W, H); ctx.lineTo(W - 420, H); ctx.lineTo(W, H - 420); ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = amberGrad;
+        ctx.beginPath();
+        ctx.moveTo(W, H - 450); ctx.lineTo(W - 450, H); ctx.lineTo(W - 510, H); ctx.lineTo(W, H - 510); ctx.closePath();
         ctx.fill();
 
         // Top-Center Official Crest + Top-Right Metallic Medal Seal
         drawCircularLogoBadge(ctx, logoImg, W / 2, 132, 50);
         drawChampionshipMedalSeal(ctx, W - 260, 235, medalText, 'District');
 
-        ctx.fillStyle = '#c2410c';
+        ctx.fillStyle = '#ea580c';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'alphabetic';
         ctx.font = '700 22px Montserrat, Arial, sans-serif';
         ctx.fillText('Y O D D H A   A C A D E M Y   I N D I A', W / 2, 224);
 
-        // Bold Modern Geometric Heading
-        ctx.fillStyle = '#1b2432';
+        // Bold Modern Geometric Heading in Deep Saffron-Bronze
+        ctx.fillStyle = '#9a3412';
         ctx.font = '800 88px Montserrat, Arial, sans-serif';
         ctx.fillText('CERTIFICATE', W / 2, 330);
 
-        ctx.fillStyle = '#c2410c';
+        ctx.fillStyle = '#ea580c';
         ctx.font = '600 24px Montserrat, Arial, sans-serif';
         ctx.fillText('DISTRICT CHAMPIONSHIP CERTIFICATE OF EXCELLENCE', W / 2, 376);
 
-        ctx.strokeStyle = '#ea580c';
+        ctx.strokeStyle = '#f59e0b';
         ctx.lineWidth = 3;
         ctx.beginPath();
         ctx.moveTo(W / 2 - 180, 406);
@@ -14558,13 +14592,13 @@ const iconBox = document.getElementById('exam-banner-icon-box');
         ctx.stroke();
 
         // Recipient Script Name
-        ctx.fillStyle = '#64748b';
+        ctx.fillStyle = '#7c2d12';
         ctx.font = '600 19px Montserrat, Arial, sans-serif';
         ctx.fillText('PROUDLY PRESENTED TO', W / 2, 480);
 
-        const nameW = drawScriptRecipient(W / 2, 594, 1280, 118, '#111827');
+        const nameW = drawScriptRecipient(W / 2, 594, 1280, 118, '#431407');
 
-        ctx.strokeStyle = '#1b2432';
+        ctx.strokeStyle = '#c2410c';
         ctx.lineWidth = 2.5;
         const ruleHalf = Math.max(380, Math.min(540, nameW / 2 + 75));
         ctx.beginPath();
@@ -14572,11 +14606,11 @@ const iconBox = document.getElementById('exam-banner-icon-box');
         ctx.lineTo(W / 2 + ruleHalf, 616);
         ctx.stroke();
 
-        ctx.fillStyle = '#9a3412';
+        ctx.fillStyle = '#c2410c';
         ctx.font = '700 20px Montserrat, Arial, sans-serif';
         ctx.fillText('STUDENT ID: ' + (student.studentId || 'YAI-STU') + '   •   BRANCH: ' + branch.toUpperCase(), W / 2, 662);
 
-        ctx.fillStyle = '#334155';
+        ctx.fillStyle = '#431407';
         ctx.font = '500 21px Montserrat, Arial, sans-serif';
         ctx.fillText('for remarkable dedication, martial spirit, and distinguished performance in the District Level Meet', W / 2, 722);
         ctx.fillText('"' + tournTitle + '" certified by Yoddha Academy India District Council.', W / 2, 756);
@@ -14586,26 +14620,26 @@ const iconBox = document.getElementById('exam-banner-icon-box');
         const dStripH = 114;
         const dStripX = (W - dStripW) / 2;
         const dStripY = 820;
-        ctx.fillStyle = '#fffaf4';
-        drawCanvasRoundRect(ctx, dStripX, dStripY, dStripW, dStripH, 14, true, true, '#fed7aa', 2);
+        ctx.fillStyle = '#fff7ed';
+        drawCanvasRoundRect(ctx, dStripX, dStripY, dStripW, dStripH, 14, true, true, '#fb923c', 2);
 
         const dCols = [
           { label: 'CHAMPIONSHIP TIER', val: 'DISTRICT LEVEL (' + dateStr + ')', color: '#c2410c' },
-          { label: 'EVENT / DISCIPLINE', val: discipline.toUpperCase(), color: '#1b2432' },
+          { label: 'EVENT / DISCIPLINE', val: discipline.toUpperCase(), color: '#9a3412' },
           { label: 'MEDAL / AWARD', val: medalText, color: '#b45309' }
         ];
         const dColW = dStripW / 3;
         dCols.forEach((col, i) => {
           const cx = dStripX + dColW * i + dColW / 2;
           if (i > 0) {
-            ctx.strokeStyle = '#fed7aa';
+            ctx.strokeStyle = '#fdba74';
             ctx.lineWidth = 2;
             ctx.beginPath();
             ctx.moveTo(dStripX + dColW * i, dStripY + 20);
             ctx.lineTo(dStripX + dColW * i, dStripY + dStripH - 20);
             ctx.stroke();
           }
-          ctx.fillStyle = '#64748b';
+          ctx.fillStyle = '#9a3412';
           ctx.textAlign = 'center';
           ctx.font = '700 14px Montserrat, Arial, sans-serif';
           ctx.fillText(col.label, cx, dStripY + 38);
@@ -14625,30 +14659,30 @@ const iconBox = document.getElementById('exam-banner-icon-box');
         const leftX = W / 2 - 360;
         const rightX = W / 2 + 360;
 
-        ctx.strokeStyle = '#1b2432';
+        ctx.strokeStyle = '#c2410c';
         ctx.lineWidth = 2.5;
         ctx.beginPath();
         ctx.moveTo(leftX - 210, footY); ctx.lineTo(leftX + 210, footY);
         ctx.moveTo(rightX - 210, footY); ctx.lineTo(rightX + 210, footY);
         ctx.stroke();
 
-        ctx.fillStyle = '#1b2432';
+        ctx.fillStyle = '#7c2d12';
         ctx.textAlign = 'center';
         ctx.font = '700 22px Montserrat, Arial, sans-serif';
         ctx.fillText(dateStr, leftX, footY - 24);
-        ctx.fillStyle = '#64748b';
+        ctx.fillStyle = '#9a3412';
         ctx.font = '700 14px Montserrat, Arial, sans-serif';
         ctx.fillText('CERT NO: ' + certNo + '  •  DATE ISSUED', leftX, footY + 34);
 
-        drawSignatureImageOrScript(rightX, footY, '#1b2432');
+        drawSignatureImageOrScript(rightX, footY, '#7c2d12');
         ctx.fillStyle = '#c2410c';
         ctx.font = '800 17px Montserrat, Arial, sans-serif';
         ctx.fillText('YODDHA ACADEMY INDIA AUTHORIZED', rightX, footY + 34);
-        ctx.fillStyle = '#64748b';
+        ctx.fillStyle = '#9a3412';
         ctx.font = '600 14px Montserrat, Arial, sans-serif';
         ctx.fillText('District Directorate • Central Verification', rightX, footY + 58);
 
-        ctx.fillStyle = '#64748b';
+        ctx.fillStyle = '#9a3412';
         ctx.font = '600 14px Montserrat, Arial, sans-serif';
         ctx.fillText('Official District Championship Document • Issued by Yoddha Academy India • Verify at https://yoddhaacademyindia.github.io/', W / 2, 1420);
       }
