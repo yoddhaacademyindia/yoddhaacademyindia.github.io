@@ -1535,6 +1535,7 @@ function sendTrainerWelcomeEmail(toEmail, trainerName, trainerId, trainerPass, p
   try {
     MailApp.sendEmail({
       to: toEmail,
+      replyTo: "support.yoddhaacademyindia@gmail.com",
       subject: subject,
       htmlBody: htmlBody,
       name: "Yoddha Academy India"
@@ -1543,6 +1544,7 @@ function sendTrainerWelcomeEmail(toEmail, trainerName, trainerId, trainerPass, p
     try {
       GmailApp.sendEmail(toEmail, subject, "", {
         htmlBody: htmlBody,
+        replyTo: "support.yoddhaacademyindia@gmail.com",
         name: "Yoddha Academy India"
       });
     } catch (err2) {
@@ -1555,7 +1557,7 @@ function sendTrainerWelcomeEmail(toEmail, trainerName, trainerId, trainerPass, p
  * Alerts Master Admin HQ when a Trainer submits a new Student / Level-Up needing Verification Approval
  */
 function sendAdminPendingStudentEmail(studentId, studentName, level, trainerName, trainerId, district, state, feeAmount, utrNumber) {
-  var adminEmail = "yoddhaacademy5@gmail.com";
+  var adminEmail = "support.yoddhaacademyindia@gmail.com";
   var subject = "[Approval Required] New Student Submitted: " + studentName + " (" + studentId + ")";
   var htmlBody = '<div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; background: #ffffff; border: 2px solid #89110f; border-radius: 16px; overflow: hidden;">'
     + '<div style="background: #89110f; color: #ffffff; padding: 18px 20px;">'
@@ -1576,8 +1578,12 @@ function sendAdminPendingStudentEmail(studentId, studentName, level, trainerName
     + '<a href="https://yoddhaacademyindia.github.io/" target="_blank" style="background: #89110f; color: #ffffff; padding: 12px 24px; text-decoration: none; border-radius: 10px; font-weight: bold; display: inline-block;">Open Admin Portal to Approve</a>'
     + '</div></div></div>';
   try {
-    MailApp.sendEmail({ to: adminEmail, subject: subject, htmlBody: htmlBody, name: "Yoddha Academy Portal" });
-  } catch (e) {}
+    MailApp.sendEmail({ to: adminEmail, replyTo: "support.yoddhaacademyindia@gmail.com", subject: subject, htmlBody: htmlBody, name: "Yoddha Academy Portal" });
+  } catch (e1) {
+    try {
+      GmailApp.sendEmail(adminEmail, subject, "", { htmlBody: htmlBody, replyTo: "support.yoddhaacademyindia@gmail.com", name: "Yoddha Academy Portal" });
+    } catch (e2) {}
+  }
 
   sendNtfyMobilePush(
     "yoddha-hq-admin-alerts",
@@ -1665,10 +1671,10 @@ function sendTrainerStudentApprovedEmail(ss, studentId, studentName, level, trai
     + '<a href="https://yoddhaacademyindia.github.io/" target="_blank" style="background: #89110f; color: #ffffff; padding: 12px 24px; text-decoration: none; border-radius: 10px; font-weight: bold; display: inline-block;">Open Trainer Portal</a>'
     + '</div></div></div>';
   try {
-    MailApp.sendEmail({ to: targetEmail, subject: subject, htmlBody: htmlBody, name: "Yoddha Academy India" });
+    MailApp.sendEmail({ to: targetEmail, replyTo: "support.yoddhaacademyindia@gmail.com", subject: subject, htmlBody: htmlBody, name: "Yoddha Academy India" });
   } catch (e1) {
     try {
-      GmailApp.sendEmail(targetEmail, subject, "", { htmlBody: htmlBody, name: "Yoddha Academy India" });
+      GmailApp.sendEmail(targetEmail, subject, "", { htmlBody: htmlBody, replyTo: "support.yoddhaacademyindia@gmail.com", name: "Yoddha Academy India" });
     } catch (e2) {
       Logger.log("Trainer approval email error: " + e2.toString());
     }
@@ -1713,6 +1719,7 @@ function sendStudentAdmissionEmail(toEmail, studentName, studentId, level, train
   try {
     MailApp.sendEmail({
       to: toEmail,
+      replyTo: "support.yoddhaacademyindia@gmail.com",
       subject: subject,
       htmlBody: htmlBody,
       name: "Yoddha Academy India"
@@ -1721,6 +1728,7 @@ function sendStudentAdmissionEmail(toEmail, studentName, studentId, level, train
     try {
       GmailApp.sendEmail(toEmail, subject, "", {
         htmlBody: htmlBody,
+        replyTo: "support.yoddhaacademyindia@gmail.com",
         name: "Yoddha Academy India"
       });
     } catch (err2) {
@@ -1850,7 +1858,7 @@ function setupAllAcademySheets() {
     setSheet.appendRow(["ADMIN_PASSWORD", "@hupare25077", "Admin", new Date()]);
     setSheet.appendRow(["ADMIN_NAME", "Central Headquarters", "Admin", new Date()]);
     setSheet.appendRow(["CONTACT_MOBILE", "7766885311", "Admin", new Date()]);
-    setSheet.appendRow(["CONTACT_EMAIL", "yoddhaacademy5@gmail.com", "Admin", new Date()]);
+    setSheet.appendRow(["CONTACT_EMAIL", "support.yoddhaacademyindia@gmail.com", "Admin", new Date()]);
     setSheet.appendRow(["OFFICIAL_UPI", "yoddhaacademy5@okicici", "Admin", new Date()]);
     setSheet.appendRow(["HQ_ADDRESS", "Central Directorate, Kolhapur, Maharashtra", "Admin", new Date()]);
     setSheet.appendRow(["EXAM_MASTER_SWITCH", "OFF", "Admin", new Date()]);

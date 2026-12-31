@@ -13,7 +13,7 @@
 
   const VERIFIED_CONTACT = {
     address: 'National Headquarters, Block B-14, Connaught Place, New Delhi - 110001, India',
-    email: 'yoddhaacademy5@gmail.com',
+    email: 'support.yoddhaacademyindia@gmail.com',
     portalUrl: 'https://yoddhaacademyindia.github.io/',
     instagramUrl: 'https://www.instagram.com/yoddhaacademy.india/'
   };
@@ -1174,12 +1174,12 @@
       return `<strong>10-Level Exam &amp; E-Pramanpatra:</strong><br>Students progress through Levels 1–6 and Senior Levels 1–4. Practical video exams are reviewed by <strong>Central Headquarters (50 marks, declared after 72 hours)</strong> and Certified Trainers (50 marks), issuing verified E-Pramanpatra certificates plus District, State &amp; National tournament medal certificates.`;
     }
     if (q.includes('address') || q.includes('contact') || q.includes('hq') || q.includes('headquarter') || q.includes('delhi') || q.includes('email') || q.includes('location') || q.includes('whatsapp')) {
-      return `<strong>Yoddha Academy Central Headquarters:</strong><br>📍 Block B-14, Connaught Place, New Delhi - 110001, India<br>✉️ Email: <strong>yoddhaacademy5@gmail.com</strong><br><a href="${waHref}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 mt-1 px-2.5 py-1 rounded-lg bg-[#25D366] text-white font-black text-[10px]">Chat Directly on WhatsApp</a>`;
+      return `<strong>Yoddha Academy Central Headquarters:</strong><br>📍 Block B-14, Connaught Place, New Delhi - 110001, India<br>✉️ Email: <strong>support.yoddhaacademyindia@gmail.com</strong><br><a href="${waHref}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 mt-1 px-2.5 py-1 rounded-lg bg-[#25D366] text-white font-black text-[10px]">Chat Directly on WhatsApp</a>`;
     }
     if (q.includes('trainer') || q.includes('login') || q.includes('portal') || q.includes('id')) {
       return `<strong>Portal Access &amp; Trainers:</strong><br>Certified Trainers &amp; Master Admin can sign in anytime using the <strong>Menu -> Portal Login</strong> option. New trainers complete registration with official digital signature agreement via Central HQ.`;
     }
-    return `<strong>Central Headquarters Support:</strong><br>Thank you for contacting Yoddha Academy India Headquarters! For branch-specific batch timings, admissions, or direct assistance with <em>"${escapeHtml(questionText)}"</em>, please tap below to send your message directly to our HQ desk or email <strong>yoddhaacademy5@gmail.com</strong>.<br><a href="${waHref}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 mt-1 px-2.5 py-1 rounded-lg bg-[#25D366] text-white font-black text-[10px]">Send Query to HQ on WhatsApp</a>`;
+    return `<strong>Central Headquarters Support:</strong><br>Thank you for contacting Yoddha Academy India Headquarters! For branch-specific batch timings, admissions, or direct assistance with <em>"${escapeHtml(questionText)}"</em>, please tap below to send your message directly to our HQ desk or email <strong>support.yoddhaacademyindia@gmail.com</strong>.<br><a href="${waHref}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 mt-1 px-2.5 py-1 rounded-lg bg-[#25D366] text-white font-black text-[10px]">Send Query to HQ on WhatsApp</a>`;
   }
 
   window.openPubHqChatbot = function () {
