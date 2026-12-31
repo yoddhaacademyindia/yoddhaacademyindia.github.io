@@ -14767,6 +14767,7 @@ const iconBox = document.getElementById('exam-banner-icon-box');
 
         saveAdminState();
 
+        const matchedTrnA = (adminState.trainers || []).find(t => (t.trainerId || t.id || '').trim().toUpperCase() === String(student.trainerId || '').trim().toUpperCase());
         syncToCloudServer({
           type: "STUDENT_REGISTRATION_32_POINTS",
           action: "approveLevelUp",
@@ -14774,6 +14775,7 @@ const iconBox = document.getElementById('exam-banner-icon-box');
           requestedLevel: nextLvlName,
           status: "Active",
           feeStatus: "Paid",
+          trainerEmail: (matchedTrnA && matchedTrnA.email) ? matchedTrnA.email : '',
           ...student
         });
 
@@ -14792,13 +14794,15 @@ const iconBox = document.getElementById('exam-banner-icon-box');
       student.verifiedAt = new Date().toISOString();
       saveAdminState();
 
+      const matchedTrnB = (adminState.trainers || []).find(t => (t.trainerId || t.id || '').trim().toUpperCase() === String(student.trainerId || '').trim().toUpperCase());
       syncToCloudServer({
         type: "STUDENT_REGISTRATION_32_POINTS",
         action: "approveStudent",
         ...student,
         status: "Active",
         feeStatus: "Paid",
-        verifiedAt: student.verifiedAt
+        verifiedAt: student.verifiedAt,
+        trainerEmail: (matchedTrnB && matchedTrnB.email) ? matchedTrnB.email : ''
       });
 
       renderVerificationQueue();

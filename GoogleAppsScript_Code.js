@@ -694,9 +694,18 @@ function doPost(e) {
 
       // Send 100% FREE Welcome & Credentials Email to Trainer via MailApp
       var emailSent = false;
-      if (trainerEmail && data.sendWelcomeEmail !== false) {
+      if (trainerEmail && (!updated || data.sendWelcomeEmail === true) && data.sendWelcomeEmail !== false) {
         try {
-          sendTrainerWelcomeEmail(trainerEmail, trainerName, trainerId, trainerPass, data.position, data.branch || data.district);
+          sendTrainerWelcomeEmail(
+            trainerEmail,
+            trainerName,
+            trainerId,
+            trainerPass,
+            data.position,
+            data.branch || data.district,
+            data.district || "",
+            data.state || ""
+          );
           emailSent = true;
         } catch(mailErr) {
           Logger.log("Trainer Mail send failed: " + mailErr.toString());
@@ -971,7 +980,16 @@ function doPost(e) {
       // Notify assigned Trainer via Email when Admin approves & activates the student
       try {
         if (data.action === "approveStudent" || data.action === "approveLevelUp") {
-          sendTrainerStudentApprovedEmail(ss, studentId, studentName, data.requestedLevel || "Level 1", data.trainerId || "", data.trainerName || "", data.action);
+          sendTrainerStudentApprovedEmail(
+            ss,
+            studentId,
+            studentName,
+            data.requestedLevel || "Level 1",
+            data.trainerId || "",
+            data.trainerName || "",
+            data.action,
+            data.trainerEmail || ""
+          );
         }
       } catch(trnMailErr) {
         Logger.log("Trainer activation alert mail notice: " + trnMailErr.toString());
@@ -1466,41 +1484,51 @@ return ContentService.createTextOutput(JSON.stringify({
 /**
  * Sends official congratulations and credentials email to newly registered Trainer
  */
-function sendTrainerWelcomeEmail(toEmail, trainerName, trainerId, trainerPass, position, branch) {
-  var subject = "🥋 Congratulations & Welcome to Yoddha Academy India - Official Certified Trainer Credentials";
-  
-  var htmlBody = '<div style="font-family: Arial, sans-serif; max-width: 620px; margin: 0 auto; background: #ffffff; border: 2px solid #ea580c; border-radius: 20px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">'
-    + '<div style="background: linear-gradient(135deg, #ea580c, #f59e0b); color: #ffffff; padding: 25px 20px; text-align: center;">'
+function sendTrainerWelcomeEmail(toEmail, trainerName, trainerId, trainerPass, position, branch, district, state) {
+  var safeName = trainerName || "Certified Trainer";
+  var safeDist = district || branch || "Assigned District";
+  var safeState = state || "India";
+  var siteUrl = "https://yoddhaacademyindia.github.io/";
+  var subject = "Congratulations! Selected as Trainer at Yoddha Academy India (" + trainerId + ")";
+
+  var htmlBody = '<div style="font-family: Arial, sans-serif; max-width: 620px; margin: 0 auto; background: #ffffff; border: 2px solid #89110f; border-radius: 20px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">'
+    + '<div style="background: linear-gradient(135deg, #89110f, #b91c1c); color: #ffffff; padding: 25px 20px; text-align: center;">'
     + '<h1 style="margin: 0; font-size: 24px; font-weight: 900; letter-spacing: 1px; text-transform: uppercase;">YODDHA ACADEMY INDIA</h1>'
-    + '<p style="margin: 6px 0 0; font-size: 13px; color: #fef08a; font-weight: bold; letter-spacing: 2px;">ALL INDIA MARTIAL ARTS & SPORTS TRAINING ACADEMY</p>'
+    + '<p style="margin: 6px 0 0; font-size: 12px; color: #fecaca; font-weight: bold; letter-spacing: 2px;">CENTRAL HEADQUARTERS • OFFICIAL APPOINTMENT</p>'
     + '</div>'
-    + '<div style="padding: 25px 25px 20px; color: #1e293b; line-height: 1.6;">'
-    + '<h2 style="color: #ea580c; margin-top: 0; font-size: 20px;">🥋 Welcome to Yoddha Academy India!</h2>'
-    + '<p style="font-size: 14px; margin-bottom: 12px;">Greetings <strong>' + trainerName + '</strong>,</p>'
-    + '<p style="font-size: 14px; margin-bottom: 15px;">Congratulations on your official appointment as <strong>' + (position || "Certified Trainer") + '</strong> with Yoddha Academy India!</p>'
-    + '<div style="background: #fff7ed; padding: 14px 16px; border-left: 4px solid #ea580c; border-radius: 6px; font-size: 13px; color: #9a3412; margin-bottom: 20px;">'
-    + 'Wishing you great success in promoting Indian traditional martial arts, discipline, self-defense, and youth training. Warmest wishes from <strong>Yoddha Academy India Central Headquarters</strong>! 🚩'
+    + '<div style="padding: 25px 25px 20px; color: #1e293b; line-height: 1.65;">'
+    + '<h2 style="color: #89110f; margin-top: 0; font-size: 20px;">Congratulations! Welcome to Yoddha Academy India</h2>'
+    + '<p style="font-size: 14px; margin-bottom: 10px;">Dear <strong>' + safeName + '</strong>,</p>'
+    + '<p style="font-size: 14px; margin-bottom: 14px;">Congratulations! You have been selected as a <strong>' + (position || "Trainer") + '</strong> at <strong>Yoddha Academy India</strong>, and your official Trainer Panel has been registered by <strong>Central Headquarters</strong>.</p>'
+    + '<div style="background: #fff5f5; padding: 14px 16px; border-left: 4px solid #89110f; border-radius: 8px; font-size: 13px; color: #7f1d1d; margin-bottom: 18px;">'
+    + '<strong>Duties &amp; Professional Responsibilities:</strong>'
+    + '<ul style="margin: 8px 0 0 18px; padding: 0;">'
+    + '<li style="margin-bottom: 4px;">Conduct disciplined and regular Lathi-Kathi &amp; traditional martial arts training with full sincerity and dedication.</li>'
+    + '<li style="margin-bottom: 4px;">Maintain accurate daily student attendance, genuine student records, and honest 10-Level practical evaluations.</li>'
+    + '<li>Follow all Yoddha Academy India safety, uniform, and Central Headquarters guidelines in every school &amp; branch session.</li>'
+    + '</ul>'
     + '</div>'
-    + '<div style="background: #f8fafc; border: 2px dashed #ea580c; border-radius: 14px; padding: 18px 20px; margin: 20px 0;">'
-    + '<h3 style="margin: 0 0 12px; color: #0f172a; font-size: 15px; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px;">🔐 Your Official Login Credentials:</h3>'
-    + '<table style="width: 100%; font-size: 14px;">'
-    + '<tr><td style="padding: 6px 0; color: #64748b; width: 140px;"><strong>Trainer ID:</strong></td><td style="padding: 6px 0; color: #ea580c; font-weight: bold; font-family: monospace; font-size: 16px;">' + trainerId + '</td></tr>'
-    + '<tr><td style="padding: 6px 0; color: #64748b;"><strong>Password / PIN:</strong></td><td style="padding: 6px 0; color: #0f172a; font-weight: bold; font-family: monospace; font-size: 16px; background: #fed7aa; padding: 3px 8px; border-radius: 6px; display: inline-block;">' + trainerPass + '</td></tr>'
-    + '<tr><td style="padding: 6px 0; color: #64748b;"><strong>Designation:</strong></td><td style="padding: 6px 0; color: #334155; font-weight: 600;">' + (position || "Branch Instructor") + '</td></tr>'
-    + '<tr><td style="padding: 6px 0; color: #64748b;"><strong>Akhada / Branch:</strong></td><td style="padding: 6px 0; color: #334155; font-weight: 600;">' + (branch || "Central HQ") + '</td></tr>'
+    + '<div style="background: #f8fafc; border: 2px dashed #89110f; border-radius: 14px; padding: 18px 20px; margin: 18px 0;">'
+    + '<h3 style="margin: 0 0 12px; color: #0f172a; font-size: 15px; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px;">Official Trainer Details &amp; Panel Credentials:</h3>'
+    + '<table style="width: 100%; font-size: 14px; border-collapse: collapse;">'
+    + '<tr><td style="padding: 6px 0; color: #64748b; width: 150px;"><strong>Full Name:</strong></td><td style="padding: 6px 0; color: #0f172a; font-weight: bold;">' + safeName + '</td></tr>'
+    + '<tr><td style="padding: 6px 0; color: #64748b;"><strong>District:</strong></td><td style="padding: 6px 0; color: #334155; font-weight: 600;">' + safeDist + '</td></tr>'
+    + '<tr><td style="padding: 6px 0; color: #64748b;"><strong>State:</strong></td><td style="padding: 6px 0; color: #334155; font-weight: 600;">' + safeState + '</td></tr>'
+    + '<tr><td style="padding: 6px 0; color: #64748b;"><strong>Website Link:</strong></td><td style="padding: 6px 0;"><a href="' + siteUrl + '" style="color: #89110f; font-weight: bold; text-decoration: none;">' + siteUrl + '</a></td></tr>'
+    + '<tr><td style="padding: 6px 0; color: #64748b;"><strong>Trainer ID:</strong></td><td style="padding: 6px 0; color: #89110f; font-weight: bold; font-family: monospace; font-size: 16px;">' + trainerId + '</td></tr>'
+    + '<tr><td style="padding: 6px 0; color: #64748b;"><strong>Password:</strong></td><td style="padding: 6px 0;"><span style="color: #0f172a; font-weight: bold; font-family: monospace; font-size: 16px; background: #fee2e2; padding: 3px 10px; border-radius: 6px; display: inline-block;">' + trainerPass + '</span></td></tr>'
     + '</table>'
     + '</div>'
-    + '<div style="text-align: center; margin: 25px 0;">'
-    + '<a href="https://yoddhaacademyindia.github.io/" target="_blank" style="background: linear-gradient(135deg, #ea580c, #f59e0b); color: #ffffff; padding: 14px 28px; text-decoration: none; border-radius: 12px; font-weight: bold; font-size: 15px; display: inline-block; box-shadow: 0 4px 10px rgba(234, 88, 12, 0.35);">'
-    + '🚀 Open Trainer Portal'
+    + '<div style="text-align: center; margin: 24px 0;">'
+    + '<a href="' + siteUrl + '" target="_blank" style="background: linear-gradient(135deg, #89110f, #b91c1c); color: #ffffff; padding: 14px 28px; text-decoration: none; border-radius: 12px; font-weight: bold; font-size: 15px; display: inline-block;">'
+    + 'Open Official Website &amp; Login'
     + '</a>'
     + '</div>'
-    + '<p style="font-size: 12px; color: #64748b; margin-top: 15px;">⚠️ <em>Security Notice: Keep your credentials confidential. You can update your password anytime in your portal profile.</em></p>'
+    + '<p style="font-size: 12px; color: #64748b; margin-top: 12px;"><em>Security Notice: Please keep your Trainer ID and Password confidential. You can manage your branch students cleanly inside your Trainer Panel.</em></p>'
     + '</div>'
     + '<div style="background: #0f172a; color: #94a3b8; padding: 15px 20px; text-align: center; font-size: 11px;">'
     + '<p style="margin: 0; color: #f8fafc; font-weight: bold;">Yoddha Academy India • Central Headquarters</p>'
-    + '<p style="margin: 4px 0 0;">Official Portal: <a href="https://yoddhaacademyindia.github.io/" style="color: #fb923c; text-decoration: none;">yoddhaacademyindia.github.io</a></p>'
-    + '<p style="margin: 4px 0 0;">Traditional Martial Arts & Sports Training • All India Organization</p>'
+    + '<p style="margin: 4px 0 0;">Official Website: <a href="' + siteUrl + '" style="color: #fca5a5; text-decoration: none;">yoddhaacademyindia.github.io</a></p>'
     + '</div>'
     + '</div>';
 
@@ -1579,23 +1607,32 @@ function sendNtfyMobilePush(topic, title, message, priority, tags, clickUrl) {
 }
 
 /**
- * Alerts the assigned Trainer when Master Admin approves & activates their Student
+ * Alerts the assigned Trainer via Email + Push when Master Admin approves & activates their Student
  */
-function sendTrainerStudentApprovedEmail(ss, studentId, studentName, level, trainerId, trainerName, actionType) {
-  if (!ss || !trainerId) return;
-  var trnSheet = ss.getSheetByName("Trainers");
-  if (!trnSheet) return;
-  var rows = trnSheet.getDataRange().getValues();
-  var targetEmail = "";
-  var cleanTrnId = String(trainerId).trim().toUpperCase();
-  for (var i = 1; i < rows.length; i++) {
-    if (String(rows[i][1] || "").trim().toUpperCase() === cleanTrnId) {
-      targetEmail = String(rows[i][7] || "").trim();
-      break;
+function sendTrainerStudentApprovedEmail(ss, studentId, studentName, level, trainerId, trainerName, actionType, trainerEmailFallback) {
+  var targetEmail = String(trainerEmailFallback || "").trim();
+  var cleanTrnId = String(trainerId || "").trim().toUpperCase();
+  var cleanTrnName = String(trainerName || "").trim().toLowerCase();
+  if (ss) {
+    var trnSheet = ss.getSheetByName("Trainers");
+    if (trnSheet) {
+      var rows = trnSheet.getDataRange().getValues();
+      for (var i = 1; i < rows.length; i++) {
+        var rowTid = String(rows[i][1] || "").trim().toUpperCase();
+        var rowTname = String(rows[i][2] || "").trim().toLowerCase();
+        if ((cleanTrnId && rowTid === cleanTrnId) || (!cleanTrnId && cleanTrnName && rowTname === cleanTrnName)) {
+          var rowEmail = String(rows[i][7] || "").trim();
+          if (rowEmail && rowEmail.indexOf("@") !== -1) {
+            targetEmail = rowEmail;
+            if (!cleanTrnId) cleanTrnId = rowTid;
+            break;
+          }
+        }
+      }
     }
   }
   var isLvl = (actionType === "approveLevelUp");
-  var cleanTrnSlug = String(trainerId || "").trim().toLowerCase().replace(/[^a-z0-9]+/g, "");
+  var cleanTrnSlug = String(cleanTrnId || trainerId || "").trim().toLowerCase().replace(/[^a-z0-9]+/g, "");
   if (cleanTrnSlug) {
     sendNtfyMobilePush(
       "yoddha-tr-" + cleanTrnSlug,
@@ -1629,7 +1666,13 @@ function sendTrainerStudentApprovedEmail(ss, studentId, studentName, level, trai
     + '</div></div></div>';
   try {
     MailApp.sendEmail({ to: targetEmail, subject: subject, htmlBody: htmlBody, name: "Yoddha Academy India" });
-  } catch (e) {}
+  } catch (e1) {
+    try {
+      GmailApp.sendEmail(targetEmail, subject, "", { htmlBody: htmlBody, name: "Yoddha Academy India" });
+    } catch (e2) {
+      Logger.log("Trainer approval email error: " + e2.toString());
+    }
+  }
 }
 
 /**
@@ -1684,115 +1727,6 @@ function sendStudentAdmissionEmail(toEmail, studentName, studentId, level, train
       Logger.log("Email error: " + err2.toString());
     }
   }
-}
-
-/**
- * Alerts Master Admin HQ when a Trainer submits a new Student / Level-Up needing Verification Approval
- */
-function sendAdminPendingStudentEmail(studentId, studentName, level, trainerName, trainerId, district, state, feeAmount, utrNumber) {
-  var adminEmail = "yoddhaacademy5@gmail.com";
-  var subject = "[Approval Required] New Student Submitted: " + studentName + " (" + studentId + ")";
-  var htmlBody = '<div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; background: #ffffff; border: 2px solid #89110f; border-radius: 16px; overflow: hidden;">'
-    + '<div style="background: #89110f; color: #ffffff; padding: 18px 20px;">'
-    + '<h2 style="margin: 0; font-size: 18px;">YODDHA ACADEMY INDIA - APPROVAL REQUIRED</h2>'
-    + '<p style="margin: 4px 0 0; font-size: 12px; color: #ffe4e6;">New Student Admission / Level Request Submitted</p>'
-    + '</div>'
-    + '<div style="padding: 20px; color: #1e293b; font-size: 14px; line-height: 1.6;">'
-    + '<p>A trainer has submitted a new student entry that requires Master Admin approval to become <strong>Active</strong>:</p>'
-    + '<table style="width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 13px;">'
-    + '<tr><td style="padding: 6px; color: #64748b;"><strong>Student Name:</strong></td><td style="padding: 6px; font-weight: bold;">' + studentName + '</td></tr>'
-    + '<tr><td style="padding: 6px; color: #64748b;"><strong>Student ID:</strong></td><td style="padding: 6px; font-family: monospace; color: #89110f; font-weight: bold;">' + studentId + '</td></tr>'
-    + '<tr><td style="padding: 6px; color: #64748b;"><strong>Requested Level:</strong></td><td style="padding: 6px;">' + (level || "Level 1") + '</td></tr>'
-    + '<tr><td style="padding: 6px; color: #64748b;"><strong>Submitted By Trainer:</strong></td><td style="padding: 6px; font-weight: bold;">' + (trainerName || trainerId || "Branch Trainer") + '</td></tr>'
-    + '<tr><td style="padding: 6px; color: #64748b;"><strong>Branch Location:</strong></td><td style="padding: 6px;">' + (district || "") + (state ? ", " + state : "") + '</td></tr>'
-    + '<tr><td style="padding: 6px; color: #64748b;"><strong>Fee / UTR:</strong></td><td style="padding: 6px;">Rs. ' + (feeAmount || 500) + ' (UTR: ' + (utrNumber || "Pending") + ')</td></tr>'
-    + '</table>'
-    + '<div style="text-align: center; margin-top: 18px;">'
-    + '<a href="https://yoddhaacademyindia.github.io/" target="_blank" style="background: #89110f; color: #ffffff; padding: 12px 24px; text-decoration: none; border-radius: 10px; font-weight: bold; display: inline-block;">Open Admin Portal to Approve</a>'
-    + '</div></div></div>';
-  try {
-    MailApp.sendEmail({ to: adminEmail, subject: subject, htmlBody: htmlBody, name: "Yoddha Academy Portal" });
-  } catch (e) {}
-
-  sendNtfyMobilePush(
-    "yoddha-hq-admin-alerts",
-    "Approval Required: " + studentName,
-    studentName + " (" + studentId + ") • " + (level || "Level 1") + " • By " + (trainerName || trainerId || "Trainer"),
-    "high",
-    "bell,martial_arts_uniform",
-    "https://yoddhaacademyindia.github.io/?openPage=verification"
-  );
-}
-
-function sendNtfyMobilePush(topic, title, message, priority, tags, clickUrl) {
-  if (!topic) return;
-  try {
-    UrlFetchApp.fetch("https://ntfy.sh/" + encodeURIComponent(String(topic).trim()), {
-      method: "post",
-      payload: String(message || ""),
-      headers: {
-        "Title": String(title || "Yoddha Academy Alert"),
-        "Priority": String(priority || "high"),
-        "Tags": String(tags || "bell"),
-        "Click": String(clickUrl || "https://yoddhaacademyindia.github.io/")
-      },
-      muteHttpExceptions: true
-    });
-  } catch (pushErr) {}
-}
-
-/**
- * Alerts the assigned Trainer when Master Admin approves & activates their Student
- */
-function sendTrainerStudentApprovedEmail(ss, studentId, studentName, level, trainerId, trainerName, actionType) {
-  if (!ss || !trainerId) return;
-  var trnSheet = ss.getSheetByName("Trainers");
-  if (!trnSheet) return;
-  var rows = trnSheet.getDataRange().getValues();
-  var targetEmail = "";
-  var cleanTrnId = String(trainerId).trim().toUpperCase();
-  for (var i = 1; i < rows.length; i++) {
-    if (String(rows[i][1] || "").trim().toUpperCase() === cleanTrnId) {
-      targetEmail = String(rows[i][7] || "").trim();
-      break;
-    }
-  }
-  var isLvl = (actionType === "approveLevelUp");
-  var cleanTrnSlug = String(trainerId || "").trim().toLowerCase().replace(/[^a-z0-9]+/g, "");
-  if (cleanTrnSlug) {
-    sendNtfyMobilePush(
-      "yoddha-tr-" + cleanTrnSlug,
-      "Student Active: " + studentName,
-      studentName + " (" + studentId + ") is now ACTIVE (" + (level || "Level 1") + ") - Approved by Admin HQ.",
-      "high",
-      "white_check_mark,martial_arts_uniform",
-      "https://yoddhaacademyindia.github.io/?openPage=students"
-    );
-  }
-
-  if (!targetEmail || targetEmail.indexOf("@") === -1) return;
-
-  var subject = "[Student Active] " + studentName + " (" + studentId + ") Approved by Admin HQ";
-  var htmlBody = '<div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; background: #ffffff; border: 2px solid #059669; border-radius: 16px; overflow: hidden;">'
-    + '<div style="background: #059669; color: #ffffff; padding: 18px 20px;">'
-    + '<h2 style="margin: 0; font-size: 18px;">STUDENT APPROVED &amp; ACTIVATED</h2>'
-    + '<p style="margin: 4px 0 0; font-size: 12px; color: #d1fae5;">Yoddha Academy India • Central HQ Confirmation</p>'
-    + '</div>'
-    + '<div style="padding: 20px; color: #1e293b; font-size: 14px; line-height: 1.6;">'
-    + '<p>Namaskar <strong>' + (trainerName || "Trainer") + '</strong>,</p>'
-    + '<p>Your ' + (isLvl ? 'student Level-Up request' : 'newly submitted student') + ' has been <strong>Verified &amp; Approved</strong> by Master Admin HQ and is now <strong>ACTIVE</strong> on your Trainer Panel:</p>'
-    + '<div style="background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 12px; padding: 14px; margin: 14px 0;">'
-    + '<p style="margin: 4px 0;"><strong>Student Name:</strong> ' + studentName + '</p>'
-    + '<p style="margin: 4px 0;"><strong>Student ID:</strong> <span style="font-family: monospace; font-weight: bold;">' + studentId + '</span></p>'
-    + '<p style="margin: 4px 0;"><strong>Active Level:</strong> ' + (level || "Level 1") + '</p>'
-    + '<p style="margin: 4px 0;"><strong>Account Status:</strong> <span style="color: #047857; font-weight: bold;">Active &amp; Paid</span></p>'
-    + '</div>'
-    + '<div style="text-align: center; margin-top: 16px;">'
-    + '<a href="https://yoddhaacademyindia.github.io/" target="_blank" style="background: #89110f; color: #ffffff; padding: 12px 24px; text-decoration: none; border-radius: 10px; font-weight: bold; display: inline-block;">Open Trainer Portal</a>'
-    + '</div></div></div>';
-  try {
-    MailApp.sendEmail({ to: targetEmail, subject: subject, htmlBody: htmlBody, name: "Yoddha Academy India" });
-  } catch (e) {}
 }
 
 // -------------------------------------------------------------------------
