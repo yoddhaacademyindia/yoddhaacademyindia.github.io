@@ -89,8 +89,9 @@ const canvasCtx = {
   save() { alphaStack.push(currentAlpha); },
   restore() { if (alphaStack.length) currentAlpha = alphaStack.pop(); },
   clip() {},
-  drawImage(img) {
-    drawLog.imageDraws.push({ src: img && img.src ? img.src : 'unknown', alpha: currentAlpha });
+  drawImage(img, ...args) {
+    const w = args.length >= 4 ? args[2] : (args.length >= 8 ? args[6] : 0);
+    drawLog.imageDraws.push({ src: img && img.src ? img.src : 'unknown', alpha: currentAlpha, w });
   },
   measureText: (txt) => ({ width: String(txt || '').length * 14 }),
   fillText(txt) {
@@ -195,7 +196,11 @@ vm.runInContext(todayCode, sandbox);
   assert.strictEqual(drawLog.height, 1350);
   assert(drawLog.texts.includes('YODDHA ACADEMY MUMBAI'), 'Missing branch district footer');
   assert(drawLog.imageDraws.filter(d => d.src === 'logo.png').some(l => l.alpha < 0.2), 'Missing logo watermark');
-  assert(drawLog.imageDraws.filter(d => d.src === 'logo.png').some(l => l.alpha === 1), 'Missing corner logo');
+  assert(drawLog.imageDraws.filter(d => d.src === 'logo.png').some(l => l.alpha === 1 && l.w >= 140), 'Corner official logo should be large (>= 140px)');
+
+  // Fresh color theme switching check
+  sandbox.setPosterColorTheme('freshMint');
+  await sandbox.renderTodayPosterCanvas();
 
   // Custom photo drop & Canva text editing on Motivation
   vm.runInContext("pickPresetPosterPhoto('assets/girls-squad.jpg');", sandbox);
