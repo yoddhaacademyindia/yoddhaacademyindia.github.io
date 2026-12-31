@@ -198,8 +198,10 @@ vm.runInContext(todayCode, sandbox);
   assert(drawLog.imageDraws.filter(d => d.src === 'logo.png').some(l => l.alpha < 0.2), 'Missing logo watermark');
   assert(drawLog.imageDraws.filter(d => d.src === 'logo.png').some(l => l.alpha === 1 && l.w >= 140), 'Corner official logo should be large (>= 140px)');
 
-  // Fresh color theme switching check
-  sandbox.setPosterColorTheme('freshMint');
+  // Fresh color theme switching check (all 10 themes)
+  const all10 = ['freshAqua', 'freshMint', 'freshRainbow', 'freshPeach', 'freshRose', 'freshSky', 'freshGold', 'freshLilac', 'freshPistachio', 'freshCoral'];
+  assert(all10.every(k => html.includes(`setPosterColorTheme('${k}')`)), 'Expected all 10 fresh pastel color theme buttons in HTML');
+  sandbox.setPosterColorTheme('freshCoral');
   await sandbox.renderTodayPosterCanvas();
 
   // Custom photo drop & Canva text editing on Motivation

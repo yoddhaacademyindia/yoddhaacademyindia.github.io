@@ -2147,14 +2147,20 @@
                 <!-- Populated dynamically -->
               </div>
 
-              <!-- Color Swatches (Fresh Pastel & Bright Canva Themes) -->
-              <div class="flex items-center justify-between pt-1">
-                <span class="text-[11px] font-bold text-slate-600">Fresh Color Theme</span>
-                <div id="today-color-swatches" class="flex items-center gap-2">
-                  <button type="button" onclick="setPosterColorTheme('freshAqua')" title="Fresh Aqua & Lavender Geometric" class="w-7 h-7 rounded-full bg-gradient-to-br from-cyan-200 via-sky-100 to-violet-300 border-2 border-indigo-400 shadow-sm cursor-pointer hover:scale-110 transition"></button>
-                  <button type="button" onclick="setPosterColorTheme('freshMint')" title="Fresh Lemon Mint & Sky Wash" class="w-7 h-7 rounded-full bg-gradient-to-br from-yellow-200 via-emerald-200 to-cyan-200 border-2 border-emerald-500 shadow-sm cursor-pointer hover:scale-110 transition"></button>
-                  <button type="button" onclick="setPosterColorTheme('freshRainbow')" title="Fresh Coral Aqua & Pastel Rays" class="w-7 h-7 rounded-full bg-gradient-to-br from-cyan-200 via-rose-200 to-amber-200 border-2 border-rose-400 shadow-sm cursor-pointer hover:scale-110 transition"></button>
-                  <button type="button" onclick="setPosterColorTheme('freshPeach')" title="Fresh Saffron & Warm Ivory" class="w-7 h-7 rounded-full bg-gradient-to-br from-amber-200 via-orange-100 to-rose-200 border-2 border-orange-500 shadow-sm cursor-pointer hover:scale-110 transition"></button>
+              <!-- Color Swatches (10 Fresh Pastel & Bright Canva Themes) -->
+              <div class="space-y-1.5 pt-1">
+                <span class="text-[11px] font-bold text-slate-600 block">Fresh Color Themes (10)</span>
+                <div id="today-color-swatches" class="grid grid-cols-5 gap-2">
+                  <button type="button" onclick="setPosterColorTheme('freshAqua')" title="1. Aqua & Lavender" class="w-7 h-7 rounded-full bg-gradient-to-br from-cyan-200 via-sky-100 to-violet-300 border-2 border-indigo-400 shadow-sm cursor-pointer hover:scale-110 transition mx-auto"></button>
+                  <button type="button" onclick="setPosterColorTheme('freshMint')" title="2. Lemon Mint & Sky" class="w-7 h-7 rounded-full bg-gradient-to-br from-yellow-200 via-emerald-200 to-cyan-200 border-2 border-emerald-500 shadow-sm cursor-pointer hover:scale-110 transition mx-auto"></button>
+                  <button type="button" onclick="setPosterColorTheme('freshRainbow')" title="3. Coral Aqua & Pink" class="w-7 h-7 rounded-full bg-gradient-to-br from-cyan-200 via-rose-200 to-amber-200 border-2 border-rose-400 shadow-sm cursor-pointer hover:scale-110 transition mx-auto"></button>
+                  <button type="button" onclick="setPosterColorTheme('freshPeach')" title="4. Saffron & Warm Ivory" class="w-7 h-7 rounded-full bg-gradient-to-br from-amber-200 via-orange-100 to-rose-200 border-2 border-orange-500 shadow-sm cursor-pointer hover:scale-110 transition mx-auto"></button>
+                  <button type="button" onclick="setPosterColorTheme('freshRose')" title="5. Sakura Rose & Blush" class="w-7 h-7 rounded-full bg-gradient-to-br from-rose-200 via-pink-100 to-fuchsia-200 border-2 border-pink-500 shadow-sm cursor-pointer hover:scale-110 transition mx-auto"></button>
+                  <button type="button" onclick="setPosterColorTheme('freshSky')" title="6. Azure Sky & Ice Teal" class="w-7 h-7 rounded-full bg-gradient-to-br from-sky-200 via-cyan-100 to-blue-200 border-2 border-sky-500 shadow-sm cursor-pointer hover:scale-110 transition mx-auto"></button>
+                  <button type="button" onclick="setPosterColorTheme('freshGold')" title="7. Champagne Marigold" class="w-7 h-7 rounded-full bg-gradient-to-br from-yellow-200 via-amber-100 to-orange-100 border-2 border-amber-500 shadow-sm cursor-pointer hover:scale-110 transition mx-auto"></button>
+                  <button type="button" onclick="setPosterColorTheme('freshLilac')" title="8. Periwinkle & Lilac" class="w-7 h-7 rounded-full bg-gradient-to-br from-purple-200 via-indigo-100 to-blue-200 border-2 border-purple-500 shadow-sm cursor-pointer hover:scale-110 transition mx-auto"></button>
+                  <button type="button" onclick="setPosterColorTheme('freshPistachio')" title="9. Pistachio Lime & Sage" class="w-7 h-7 rounded-full bg-gradient-to-br from-lime-200 via-green-100 to-emerald-200 border-2 border-lime-600 shadow-sm cursor-pointer hover:scale-110 transition mx-auto"></button>
+                  <button type="button" onclick="setPosterColorTheme('freshCoral')" title="10. Sunset Apricot" class="w-7 h-7 rounded-full bg-gradient-to-br from-orange-200 via-amber-100 to-pink-200 border-2 border-orange-600 shadow-sm cursor-pointer hover:scale-110 transition mx-auto"></button>
                 </div>
               </div>
             </div>
@@ -21369,40 +21375,84 @@ const iconBox = document.getElementById('exam-banner-icon-box');
 
     const TODAY_COLOR_THEMES = {
       freshAqua: {
-        isLight: true,
-        style: 'geometric',
+        isLight: true, style: 'geometric',
         bg1: '#ffffff', bg2: '#f0f7ff', bg3: '#f5f3ff',
         headTxt: '#89110f', accentTxt: '#4f46e5', bodyTxt: '#1e293b',
         accent: '#6366f1', pillBg: '#89110f', pillTxt: '#ffffff',
         chipBg: 'rgba(255,255,255,0.92)', chipBorder: '#818cf8', chipTxt: '#312e81',
-        glow: 'rgba(139, 92, 246, 0.18)'
+        decorColors: ['rgba(103, 232, 249, 0.25)', 'rgba(196, 181, 253, 0.25)', 'rgba(147, 197, 253, 0.22)', 'rgba(165, 243, 252, 0.24)', 'rgba(192, 132, 252, 0.16)']
       },
       freshMint: {
-        isLight: true,
-        style: 'wash',
+        isLight: true, style: 'wash',
         bg1: '#fefce8', bg2: '#ecfdf5', bg3: '#e0f2fe',
         headTxt: '#0f172a', accentTxt: '#89110f', bodyTxt: '#1e293b',
         accent: '#10b981', pillBg: '#047857', pillTxt: '#ffffff',
         chipBg: 'rgba(255,255,255,0.92)', chipBorder: '#10b981', chipTxt: '#065f46',
-        glow: 'rgba(52, 211, 153, 0.24)'
+        decorColors: ['rgba(254, 240, 138, 0.55)', 'rgba(167, 243, 208, 0.45)', 'rgba(165, 243, 252, 0.50)', 'rgba(187, 247, 208, 0.42)']
       },
       freshRainbow: {
-        isLight: true,
-        style: 'rays',
+        isLight: true, style: 'rays',
         bg1: '#ffffff', bg2: '#f0fdfa', bg3: '#fff1f2',
         headTxt: '#89110f', accentTxt: '#e11d48', bodyTxt: '#1e293b',
         accent: '#f43f5e', pillBg: '#89110f', pillTxt: '#ffffff',
         chipBg: 'rgba(255,255,255,0.92)', chipBorder: '#fb7185', chipTxt: '#881337',
-        glow: 'rgba(244, 63, 94, 0.16)'
+        decorColors: ['rgba(103, 232, 249, 0.24)', 'rgba(253, 186, 116, 0.22)', 'rgba(249, 168, 212, 0.22)', 'rgba(165, 243, 252, 0.24)', 'rgba(254, 205, 211, 0.22)', 'rgba(253, 224, 71, 0.18)']
       },
       freshPeach: {
-        isLight: true,
-        style: 'rays',
+        isLight: true, style: 'rays',
         bg1: '#fffdf7', bg2: '#fff7ed', bg3: '#fef3c7',
         headTxt: '#89110f', accentTxt: '#c2410c', bodyTxt: '#1e293b',
         accent: '#f59e0b', pillBg: '#c2410c', pillTxt: '#ffffff',
         chipBg: 'rgba(255,255,255,0.92)', chipBorder: '#f97316', chipTxt: '#7c2d12',
-        glow: 'rgba(251, 146, 60, 0.20)'
+        decorColors: ['rgba(253, 186, 116, 0.26)', 'rgba(254, 215, 170, 0.26)', 'rgba(253, 224, 71, 0.24)', 'rgba(254, 205, 211, 0.20)', 'rgba(251, 146, 60, 0.16)', 'rgba(253, 230, 138, 0.24)']
+      },
+      freshRose: {
+        isLight: true, style: 'wash',
+        bg1: '#fff1f2', bg2: '#fdf2f8', bg3: '#faf5ff',
+        headTxt: '#881337', accentTxt: '#be185d', bodyTxt: '#1e293b',
+        accent: '#ec4899', pillBg: '#9d174d', pillTxt: '#ffffff',
+        chipBg: 'rgba(255,255,255,0.92)', chipBorder: '#f472b6', chipTxt: '#831843',
+        decorColors: ['rgba(251, 207, 232, 0.55)', 'rgba(254, 205, 211, 0.50)', 'rgba(233, 213, 255, 0.45)', 'rgba(253, 164, 175, 0.35)']
+      },
+      freshSky: {
+        isLight: true, style: 'geometric',
+        bg1: '#f0f9ff', bg2: '#e0f2fe', bg3: '#ecfeff',
+        headTxt: '#0c4a6e', accentTxt: '#0284c7', bodyTxt: '#0f172a',
+        accent: '#0ea5e9', pillBg: '#0369a1', pillTxt: '#ffffff',
+        chipBg: 'rgba(255,255,255,0.92)', chipBorder: '#38bdf8', chipTxt: '#075985',
+        decorColors: ['rgba(125, 211, 252, 0.26)', 'rgba(103, 232, 249, 0.24)', 'rgba(147, 197, 253, 0.24)', 'rgba(186, 230, 253, 0.30)', 'rgba(56, 189, 248, 0.16)']
+      },
+      freshGold: {
+        isLight: true, style: 'geometric',
+        bg1: '#fffbeb', bg2: '#fef3c7', bg3: '#fff7ed',
+        headTxt: '#78350f', accentTxt: '#b45309', bodyTxt: '#1c1917',
+        accent: '#d97706', pillBg: '#89110f', pillTxt: '#ffffff',
+        chipBg: 'rgba(255,255,255,0.92)', chipBorder: '#f59e0b', chipTxt: '#78350f',
+        decorColors: ['rgba(253, 230, 138, 0.34)', 'rgba(254, 215, 170, 0.28)', 'rgba(252, 211, 77, 0.22)', 'rgba(253, 186, 116, 0.22)', 'rgba(245, 158, 11, 0.14)']
+      },
+      freshLilac: {
+        isLight: true, style: 'rays',
+        bg1: '#faf5ff', bg2: '#f3e8ff', bg3: '#eef2ff',
+        headTxt: '#581c87', accentTxt: '#7e22ce', bodyTxt: '#1e1b4b',
+        accent: '#8b5cf6', pillBg: '#6b21a8', pillTxt: '#ffffff',
+        chipBg: 'rgba(255,255,255,0.92)', chipBorder: '#a78bfa', chipTxt: '#4c1d95',
+        decorColors: ['rgba(216, 180, 254, 0.28)', 'rgba(199, 210, 254, 0.28)', 'rgba(245, 208, 254, 0.24)', 'rgba(196, 181, 253, 0.26)', 'rgba(167, 139, 250, 0.18)', 'rgba(221, 214, 254, 0.25)']
+      },
+      freshPistachio: {
+        isLight: true, style: 'wash',
+        bg1: '#f7fee7', bg2: '#ecfccb', bg3: '#dcfce7',
+        headTxt: '#14532d', accentTxt: '#15803d', bodyTxt: '#1e293b',
+        accent: '#65a30d', pillBg: '#166534', pillTxt: '#ffffff',
+        chipBg: 'rgba(255,255,255,0.92)', chipBorder: '#84cc16', chipTxt: '#365314',
+        decorColors: ['rgba(217, 249, 157, 0.55)', 'rgba(187, 247, 208, 0.50)', 'rgba(254, 240, 138, 0.42)', 'rgba(167, 243, 208, 0.40)']
+      },
+      freshCoral: {
+        isLight: true, style: 'rays',
+        bg1: '#fff7ed', bg2: '#ffedd5', bg3: '#ffe4e6',
+        headTxt: '#9a3412', accentTxt: '#e11d48', bodyTxt: '#1c1917',
+        accent: '#fb7185', pillBg: '#c2410c', pillTxt: '#ffffff',
+        chipBg: 'rgba(255,255,255,0.92)', chipBorder: '#fb923c', chipTxt: '#9a3412',
+        decorColors: ['rgba(253, 186, 116, 0.26)', 'rgba(253, 164, 175, 0.24)', 'rgba(254, 215, 170, 0.28)', 'rgba(254, 205, 211, 0.24)', 'rgba(251, 146, 60, 0.18)', 'rgba(249, 168, 212, 0.20)']
       }
     };
 
@@ -21682,14 +21732,14 @@ const iconBox = document.getElementById('exam-banner-icon-box');
       ctx.fillRect(0, 0, W, H);
 
       ctx.save();
+      const dc = pal.decorColors || [];
       if (pal.style === 'geometric') {
-        // Fresh pastel overlapping squares/diamonds (aqua, sky, lavender)
         const quads = [
-          { pts: [[0, 120], [320, -40], [540, 260], [200, 440]], fill: 'rgba(103, 232, 249, 0.24)' },
-          { pts: [[380, 180], [820, 40], [980, 460], [540, 620]], fill: 'rgba(196, 181, 253, 0.24)' },
-          { pts: [[-60, 560], [420, 390], [600, 820], [120, 990]], fill: 'rgba(147, 197, 253, 0.22)' },
-          { pts: [[520, 640], [1080, 470], [1160, 920], [680, 1080]], fill: 'rgba(165, 243, 252, 0.24)' },
-          { pts: [[240, 420], [560, 280], [690, 560], [370, 700]], fill: 'rgba(192, 132, 252, 0.16)' }
+          { pts: [[0, 120], [320, -40], [540, 260], [200, 440]], fill: dc[0] || 'rgba(103, 232, 249, 0.24)' },
+          { pts: [[380, 180], [820, 40], [980, 460], [540, 620]], fill: dc[1] || 'rgba(196, 181, 253, 0.24)' },
+          { pts: [[-60, 560], [420, 390], [600, 820], [120, 990]], fill: dc[2] || 'rgba(147, 197, 253, 0.22)' },
+          { pts: [[520, 640], [1080, 470], [1160, 920], [680, 1080]], fill: dc[3] || 'rgba(165, 243, 252, 0.24)' },
+          { pts: [[240, 420], [560, 280], [690, 560], [370, 700]], fill: dc[4] || 'rgba(192, 132, 252, 0.16)' }
         ];
         quads.forEach(q => {
           ctx.fillStyle = q.fill;
@@ -21700,12 +21750,11 @@ const iconBox = document.getElementById('exam-banner-icon-box');
           ctx.fill();
         });
       } else if (pal.style === 'wash') {
-        // Soft sunlit lemon, mint & aqua watercolor puffs
         const puffs = [
-          { x: 160, y: 180, r: 460, c: 'rgba(254, 240, 138, 0.55)' },
-          { x: 520, y: 480, r: 520, c: 'rgba(167, 243, 208, 0.45)' },
-          { x: 920, y: 820, r: 540, c: 'rgba(165, 243, 252, 0.50)' },
-          { x: 200, y: 920, r: 420, c: 'rgba(187, 247, 208, 0.42)' }
+          { x: 160, y: 180, r: 460, c: dc[0] || 'rgba(254, 240, 138, 0.55)' },
+          { x: 520, y: 480, r: 520, c: dc[1] || 'rgba(167, 243, 208, 0.45)' },
+          { x: 920, y: 820, r: 540, c: dc[2] || 'rgba(165, 243, 252, 0.50)' },
+          { x: 200, y: 920, r: 420, c: dc[3] || 'rgba(187, 247, 208, 0.42)' }
         ];
         puffs.forEach(p => {
           const rg = ctx.createRadialGradient(p.x, p.y, 20, p.x, p.y, p.r);
@@ -21715,14 +21764,13 @@ const iconBox = document.getElementById('exam-banner-icon-box');
           ctx.fillRect(0, 0, W, H);
         });
       } else {
-        // Crisp diagonal rainbow pastel light-rays (aqua, peach, coral pink)
         const rays = [
-          { offset: -220, w: 170, c: 'rgba(103, 232, 249, 0.24)' },
-          { offset: 40, w: 120, c: 'rgba(253, 186, 116, 0.22)' },
-          { offset: 250, w: 190, c: 'rgba(249, 168, 212, 0.20)' },
-          { offset: 530, w: 150, c: 'rgba(165, 243, 252, 0.24)' },
-          { offset: 760, w: 180, c: 'rgba(254, 205, 211, 0.22)' },
-          { offset: 1020, w: 140, c: 'rgba(253, 224, 71, 0.18)' }
+          { offset: -220, w: 170, c: dc[0] || 'rgba(103, 232, 249, 0.24)' },
+          { offset: 40, w: 120, c: dc[1] || 'rgba(253, 186, 116, 0.22)' },
+          { offset: 250, w: 190, c: dc[2] || 'rgba(249, 168, 212, 0.20)' },
+          { offset: 530, w: 150, c: dc[3] || 'rgba(165, 243, 252, 0.24)' },
+          { offset: 760, w: 180, c: dc[4] || 'rgba(254, 205, 211, 0.22)' },
+          { offset: 1020, w: 140, c: dc[5] || 'rgba(253, 224, 71, 0.18)' }
         ];
         rays.forEach(r => {
           ctx.fillStyle = r.c;
@@ -21881,11 +21929,11 @@ const iconBox = document.getElementById('exam-banner-icon-box');
 
         ctx.fillStyle = pal.headTxt;
         ctx.font = `900 ${isSquare ? 50 : 62}px Cinzel, Georgia, serif`;
-        ctx.fillText('CONGRATULATIONS!', W / 2, isSquare ? 186 : 218);
+        ctx.fillText('CONGRATULATIONS!', W / 2, isSquare ? 218 : 285);
 
         // Glowing White & Gold Circular Photo Frame
-        const photoR = isSquare ? 146 : 190;
-        const photoCY = isSquare ? 378 : 475;
+        const photoR = isSquare ? 144 : 192;
+        const photoCY = isSquare ? 415 : 545;
         ctx.beginPath();
         ctx.arc(W / 2, photoCY, photoR + 14, 0, Math.PI * 2);
         ctx.fillStyle = 'rgba(255, 255, 255, 0.96)';
