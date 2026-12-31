@@ -13527,70 +13527,7 @@ const iconBox = document.getElementById('exam-banner-icon-box');
       ctx.lineWidth = 2;
       ctx.strokeRect(48, 48, W - 96, H - 96);
 
-      // 4. Top-Left Gold Medallion Ribbon Seal (No duplicate logo)
-      const sealCx = 320;
-      const sealCy = 250;
-      ctx.fillStyle = '#151b26';
-      ctx.beginPath();
-      ctx.moveTo(sealCx - 46, sealCy + 42);
-      ctx.lineTo(sealCx - 74, sealCy + 170);
-      ctx.lineTo(sealCx - 30, sealCy + 140);
-      ctx.lineTo(sealCx - 8, sealCy + 170);
-      ctx.closePath();
-      ctx.fill();
-
-      ctx.fillStyle = '#4c1d95';
-      ctx.beginPath();
-      ctx.moveTo(sealCx + 46, sealCy + 42);
-      ctx.lineTo(sealCx + 74, sealCy + 170);
-      ctx.lineTo(sealCx + 30, sealCy + 140);
-      ctx.lineTo(sealCx + 8, sealCy + 170);
-      ctx.closePath();
-      ctx.fill();
-
-      ctx.fillStyle = '#b45309';
-      ctx.beginPath();
-      for (let i = 0; i < 40; i++) {
-        const ang = (Math.PI * i) / 20 - Math.PI / 2;
-        const r = i % 2 === 0 ? 92 : 78;
-        const px = sealCx + Math.cos(ang) * r;
-        const py = sealCy + Math.sin(ang) * r;
-        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
-      }
-      ctx.closePath();
-      ctx.fill();
-
-      const goldGrad = ctx.createLinearGradient(sealCx - 70, sealCy - 70, sealCx + 70, sealCy + 70);
-      goldGrad.addColorStop(0, '#fef08a');
-      goldGrad.addColorStop(0.5, '#eab308');
-      goldGrad.addColorStop(1, '#a16207');
-      ctx.fillStyle = goldGrad;
-      ctx.beginPath();
-      ctx.arc(sealCx, sealCy, 72, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.fillStyle = '#151b26';
-      ctx.beginPath();
-      ctx.arc(sealCx, sealCy, 56, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.strokeStyle = '#fde047';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.arc(sealCx, sealCy, 50, 0, Math.PI * 2);
-      ctx.stroke();
-
-      ctx.fillStyle = '#fde047';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.font = '700 13px Montserrat, Arial, sans-serif';
-      ctx.fillText('YODDHA', sealCx, sealCy - 20);
-      ctx.font = '800 22px Cinzel, Georgia, serif';
-      ctx.fillText('LVL ' + targetLvl, sealCx, sealCy + 2);
-      ctx.font = '700 11px Montserrat, Arial, sans-serif';
-      ctx.fillText('MERIT', sealCx, sealCy + 24);
-
-      // 5. ONLY ONE Official Logo at Top-Center
+      // 4. ONLY ONE Official Logo at Top-Center
       drawCircularLogoBadge(ctx, logoImg, W / 2, 132, 52);
       ctx.fillStyle = '#4c1d95';
       ctx.font = '700 24px Montserrat, Arial, sans-serif';
@@ -14099,16 +14036,16 @@ const iconBox = document.getElementById('exam-banner-icon-box');
         ctx.fillText('Awarded for exemplary skill, discipline, and valour in the All-India National Championship', W / 2, 756);
         ctx.fillText('"' + tournTitle + '" organized under the Central Authority of Yoddha Academy India.', W / 2, 790);
 
-        // Bottom 3-Column Balance (Date Left • Gold Laurel Seal Center • Authorized Signature Right)
+        // Bottom Dual Balance (Date Left • Authorized Signature Right — Clean Sans Seal)
         const footY = 1140;
-        const leftX = 480;
-        const rightX = W - 480;
+        const leftX = W / 2 - 360;
+        const rightX = W / 2 + 360;
 
         ctx.strokeStyle = '#111827';
         ctx.lineWidth = 2.5;
         ctx.beginPath();
-        ctx.moveTo(leftX - 200, footY); ctx.lineTo(leftX + 200, footY);
-        ctx.moveTo(rightX - 200, footY); ctx.lineTo(rightX + 200, footY);
+        ctx.moveTo(leftX - 210, footY); ctx.lineTo(leftX + 210, footY);
+        ctx.moveTo(rightX - 210, footY); ctx.lineTo(rightX + 210, footY);
         ctx.stroke();
 
         ctx.fillStyle = '#111827';
@@ -14118,8 +14055,6 @@ const iconBox = document.getElementById('exam-banner-icon-box');
         ctx.fillStyle = '#4b5563';
         ctx.font = '700 15px Montserrat, Arial, sans-serif';
         ctx.fillText('DATE  •  CERT: ' + certNo, leftX, footY + 34);
-
-        drawChampionshipMedalSeal(ctx, W / 2, footY - 26, medalText, 'National');
 
         drawSignatureImageOrScript(rightX, footY, '#111827');
         ctx.fillStyle = '#111827';
@@ -14314,16 +14249,16 @@ const iconBox = document.getElementById('exam-banner-icon-box');
           ctx.fillText(col.val, cx, sStripY + 84);
         });
 
-        // Bottom 3-Column Balance + Center State Seal
+        // Bottom Dual Signature Balance (Date Left • Authorized Signature Right — Clean Sans Seal)
         const footY = 1150;
-        const leftX = 480;
-        const rightX = W - 480;
+        const leftX = W / 2 - 360;
+        const rightX = W / 2 + 360;
 
         ctx.strokeStyle = '#0f2954';
         ctx.lineWidth = 2.5;
         ctx.beginPath();
-        ctx.moveTo(leftX - 190, footY); ctx.lineTo(leftX + 190, footY);
-        ctx.moveTo(rightX - 190, footY); ctx.lineTo(rightX + 190, footY);
+        ctx.moveTo(leftX - 210, footY); ctx.lineTo(leftX + 210, footY);
+        ctx.moveTo(rightX - 210, footY); ctx.lineTo(rightX + 210, footY);
         ctx.stroke();
 
         ctx.fillStyle = '#0f2954';
@@ -14333,8 +14268,6 @@ const iconBox = document.getElementById('exam-banner-icon-box');
         ctx.fillStyle = '#64748b';
         ctx.font = '700 14px Montserrat, Arial, sans-serif';
         ctx.fillText('DATE  •  CERT: ' + certNo, leftX, footY + 34);
-
-        drawChampionshipMedalSeal(ctx, W / 2, footY - 24, medalText, 'State');
 
         drawSignatureImageOrScript(rightX, footY, '#0f2954');
         ctx.fillStyle = '#0f2954';
@@ -14404,9 +14337,8 @@ const iconBox = document.getElementById('exam-banner-icon-box');
         ctx.moveTo(W, H - 450); ctx.lineTo(W - 450, H); ctx.lineTo(W - 510, H); ctx.lineTo(W, H - 510); ctx.closePath();
         ctx.fill();
 
-        // Top-Center Official Crest + Top-Right Metallic Medal Seal
+        // Top-Center Official Crest Only (Clean Minimalist — No Rosette Seal)
         drawCircularLogoBadge(ctx, logoImg, W / 2, 132, 50);
-        drawChampionshipMedalSeal(ctx, W - 260, 235, medalText, 'District');
 
         ctx.fillStyle = '#ea580c';
         ctx.textAlign = 'center';
@@ -16312,16 +16244,16 @@ const iconBox = document.getElementById('exam-banner-icon-box');
         ctx.fillText(col.val, cx, stripY + 76);
       });
 
-      // 8. Clean Dual Bottom Signature Bar (Date Left • Center Gold Seal • Handwritten Signature Right — NO 2nd Logo!)
+      // 8. Clean Dual Bottom Signature Bar (Date Left • Handwritten Signature Right — Clean Sans Seal)
       const footY = 1185;
-      const leftSigX = W / 2 - 420;
-      const rightSigX = W / 2 + 420;
+      const leftSigX = W / 2 - 360;
+      const rightSigX = W / 2 + 360;
 
       ctx.strokeStyle = '#89110f';
       ctx.lineWidth = 2.5;
       ctx.beginPath();
-      ctx.moveTo(leftSigX - 200, footY); ctx.lineTo(leftSigX + 200, footY);
-      ctx.moveTo(rightSigX - 200, footY); ctx.lineTo(rightSigX + 200, footY);
+      ctx.moveTo(leftSigX - 210, footY); ctx.lineTo(leftSigX + 210, footY);
+      ctx.moveTo(rightSigX - 210, footY); ctx.lineTo(rightSigX + 210, footY);
       ctx.stroke();
 
       ctx.fillStyle = '#0f172a';
@@ -16331,38 +16263,6 @@ const iconBox = document.getElementById('exam-banner-icon-box');
       ctx.fillStyle = '#89110f';
       ctx.font = '700 15px Montserrat, Arial, sans-serif';
       ctx.fillText('DATE & REGISTRATION NO.', leftSigX, footY + 34);
-
-      // Center Gold Accreditation Medallion (Distinct from Logo — keeps total Logo count strictly 1!)
-      const sCx = W / 2;
-      const sCy = footY - 10;
-      ctx.fillStyle = '#b45309';
-      ctx.beginPath();
-      for (let i = 0; i < 40; i++) {
-        const ang = (Math.PI * i) / 20 - Math.PI / 2;
-        const r = i % 2 === 0 ? 54 : 46;
-        const px = sCx + Math.cos(ang) * r;
-        const py = sCy + Math.sin(ang) * r;
-        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
-      }
-      ctx.closePath();
-      ctx.fill();
-      ctx.fillStyle = '#89110f';
-      ctx.beginPath();
-      ctx.arc(sCx, sCy, 40, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.strokeStyle = '#f2d982';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.arc(sCx, sCy, 35, 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.fillStyle = '#f2d982';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.font = '700 10px Montserrat, Arial, sans-serif';
-      ctx.fillText('VERIFIED', sCx, sCy - 9);
-      ctx.font = '800 13px Cinzel, Georgia, serif';
-      ctx.fillText('HQ', sCx, sCy + 7);
-      ctx.textBaseline = 'alphabetic';
 
       if (hqSigImg && (hqSigImg.naturalWidth > 0 || hqSigImg.width > 0)) {
         try {
