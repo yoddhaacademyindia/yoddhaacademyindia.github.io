@@ -31,6 +31,7 @@ assert(html.includes('id="nav-section-today"') && html.includes('<span class="tr
 assert(html.includes('id="page-today"') && html.includes('<span>Poster Studio</span>'), 'Missing #page-today Poster Studio section');
 assert(html.includes('1. Motivation') && html.includes('2. Admission') && html.includes('3. Congrats'), 'Missing 3 clean tabs');
 assert(html.includes('id="today-poster-photo-input"') && html.includes('id="today-edit-badge"') && html.includes('id="today-edit-headline"') && html.includes('id="today-edit-sub"'), 'Missing Canva Photo & Word controls');
+assert(html.includes('id="today-congrats-multi-controls"') && html.includes('id="today-congrats-main-headline"') && html.includes('id="today-congrats-competition"') && html.includes('id="btn-add-congrats-winner"'), 'Missing 1-to-6 Congrats multi-winner controls');
 assert(html.includes('id="btn-today-share-poster"') && html.includes('onclick="shareTodayPoster()"'), 'Missing Share button below poster');
 assert(html.includes('id="btn-today-download-poster"') && html.includes('onclick="downloadTodayPosterPng()"'), 'Missing Download HD PNG button below poster');
 assert(/const allPages = \[[^\]]*'today'[^\]]*\]/.test(html), "'today' must be registered in navigateToPage allPages");
@@ -68,11 +69,13 @@ const drawLog = {
   height: 0,
   texts: [],
   imageDraws: [],
+  fillTextCalls: [],
   reset() {
     this.width = 0;
     this.height = 0;
     this.texts = [];
     this.imageDraws = [];
+    this.fillTextCalls = [];
   }
 };
 
@@ -94,8 +97,9 @@ const canvasCtx = {
     drawLog.imageDraws.push({ src: img && img.src ? img.src : 'unknown', alpha: currentAlpha, w, cropped: args.length >= 8 });
   },
   measureText: (txt) => ({ width: String(txt || '').length * 14 }),
-  fillText(txt) {
+  fillText(txt, x, y) {
     drawLog.texts.push(String(txt));
+    drawLog.fillTextCalls.push({ txt: String(txt), x, y });
   }
 };
 
@@ -233,28 +237,59 @@ vm.runInContext(todayCode, sandbox);
     assert(drawLog.texts.includes('YODDHA ACADEMY MUMBAI'), `Admission ad ${slot} missing branch footer`);
   }
 
-  // 4. Congratulations poster with student upload + custom word edit + share
+  // 4. Multi-Winner (1 to 6) Congratulations poster checks
   sandbox.setTodayPosterFormat('portrait');
   sandbox.switchTodayCategory('congrats');
-  vm.runInContext("todayStudioState.customPhotoData = 'data:image/png;base64,WINNER_PHOTO';", sandbox);
-  getEl('today-edit-badge').value = 'STATE GOLD MEDALIST';
-  getEl('today-edit-headline').value = 'AARAV DESHMUKH';
-  getEl('today-edit-sub').value = 'Maharashtra State Championship 2026';
-  sandbox.onPosterTextEdited();
+  getEl('today-congrats-main-headline').value = 'HEARTIEST CONGRATULATIONS!';
+  getEl('today-congrats-competition').value = 'Maharashtra State Lathi-Kathi Championship 2026';
+
+  // Single winner -> centered (x === 540)
+  sandbox.updateCongratsWinnerField(0, 'name', 'AARAV DESHMUKH');
+  sandbox.updateCongratsWinnerField(0, 'school', 'New English School, Mumbai');
+  sandbox.updateCongratsWinnerField(0, 'rank', 'STATE GOLD MEDALIST');
+  vm.runInContext("todayStudioState.congratsWinners[0].photo = 'data:image/png;base64,WINNER_1';", sandbox);
   drawLog.reset();
   await sandbox.renderTodayPosterCanvas();
-  assert(drawLog.texts.includes('CONGRATULATIONS!'), 'Congrats headline missing');
-  assert(drawLog.texts.includes('STATE GOLD MEDALIST'), 'Edited rank ribbon missing');
-  assert(drawLog.texts.includes('AARAV DESHMUKH'), 'Achiever name missing');
-  assert(drawLog.imageDraws.some(d => d.src === 'data:image/png;base64,WINNER_PHOTO'), 'Uploaded achiever photo missing');
+  assert(drawLog.texts.includes('HEARTIEST CONGRATULATIONS!'), 'Congrats headline missing');
+  assert(drawLog.texts.includes('Maharashtra State Lathi-Kathi Championship 2026'), 'Competition subtitle missing');
+  assert(drawLog.texts.includes('STATE GOLD MEDALIST'), 'Winner 1 rank missing');
+  const w1Call = drawLog.fillTextCalls.find(c => c.txt === 'AARAV DESHMUKH');
+  assert(w1Call && w1Call.x === 540, 'Single winner must be centered horizontally at x=540');
+  assert(drawLog.texts.includes('New English School, Mumbai'), 'Winner 1 school name missing');
+  assert(drawLog.imageDraws.some(d => d.src === 'data:image/png;base64,WINNER_1'), 'Winner 1 uploaded photo missing');
+
+  // 2 winners -> side-by-side (left x=300, right x=780)
+  sandbox.addCongratsWinner();
+  sandbox.updateCongratsWinnerField(1, 'name', 'RIYA SHINDE');
+  sandbox.updateCongratsWinnerField(1, 'school', 'Podar International School');
+  drawLog.reset();
+  await sandbox.renderTodayPosterCanvas();
+  const c2Left = drawLog.fillTextCalls.find(c => c.txt === 'AARAV DESHMUKH');
+  const c2Right = drawLog.fillTextCalls.find(c => c.txt === 'RIYA SHINDE');
+  assert(c2Left && c2Right && c2Left.x === 300 && c2Right.x === 780, '2 winners must render side-by-side');
+
+  // Add up to 6 winners (7th add is capped cleanly at 6)
+  sandbox.addCongratsWinner();
+  sandbox.addCongratsWinner();
+  sandbox.addCongratsWinner();
+  sandbox.addCongratsWinner();
+  sandbox.addCongratsWinner(); // should not exceed 6
+  const wCount = vm.runInContext('todayStudioState.congratsWinners.length', sandbox);
+  assert.strictEqual(wCount, 6, 'Maximum winners must be capped at 6');
+  sandbox.updateCongratsWinnerField(5, 'name', 'KABIR PATEL');
+  sandbox.updateCongratsWinnerField(5, 'school', 'St. Xavier High School');
+  drawLog.reset();
+  await sandbox.renderTodayPosterCanvas();
+  assert(drawLog.texts.includes('KABIR PATEL'), '6th winner student name missing on grid');
+  assert(drawLog.texts.some(t => t.includes('St. Xavier High')), '6th winner school name missing on grid');
 
   await sandbox.shareTodayPoster();
   assert.strictEqual(sharedPayloads.length, 1);
-  assert.strictEqual(sharedPayloads[0].files[0].name, 'Yoddha_Poster_Congrats_AARAV_DESHMUKH.png');
+  assert.strictEqual(sharedPayloads[0].files[0].name, 'Yoddha_Poster_Congrats_6Winners.png');
 
   canShareFiles = false;
   await sandbox.shareTodayPoster();
-  assert(downloaded.includes('Yoddha_Poster_Congrats_AARAV_DESHMUKH.png'));
+  assert(downloaded.includes('Yoddha_Poster_Congrats_6Winners.png'));
   assert(openedUrls.some(u => u.startsWith('https://wa.me/?text=')));
 
   console.log('ALL CANVA-STYLE POSTER STUDIO CHECKS PASSED!');
