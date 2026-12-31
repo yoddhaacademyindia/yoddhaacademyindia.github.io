@@ -407,9 +407,16 @@
         publicState.competitions = adminState.competitions;
       }
 
+      const defaultWebhookUrl = 'https://script.google.com/macros/s/AKfycbyMNYzlv4MPAr62C9pNmjVpafJgXA4R-fYOmDJHW4MdJx0z93_nRPSnEdzVeR07nekU/exec';
+      const legacyMarker = 'AKfycbwcc_' + 'lq887ZFL8E5TxdKWqQDZcrEvSrApYLG3ex4Z0gNEECF0IYi18--yAwQjcqI1vd';
+      let savedWebhook = localStorage.getItem('yoddha_webhook_url');
+      if (savedWebhook && savedWebhook.indexOf(legacyMarker) !== -1) {
+        try { localStorage.setItem('yoddha_webhook_url', defaultWebhookUrl); } catch (e) {}
+        savedWebhook = defaultWebhookUrl;
+      }
       const webhookUrl = (typeof adminState !== 'undefined' && adminState.webhookUrl) ||
-        localStorage.getItem('yoddha_webhook_url') ||
-        'https://script.google.com/macros/s/AKfycbwcc_lq887ZFL8E5TxdKWqQDZcrEvSrApYLG3ex4Z0gNEECF0IYi18--yAwQjcqI1vd/exec';
+        savedWebhook ||
+        defaultWebhookUrl;
 
       if (webhookUrl && navigator.onLine !== false) {
         const controller = new AbortController();

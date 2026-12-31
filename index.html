@@ -7944,7 +7944,21 @@ function setupAllAcademySheets() {
     set feeStructure(val) {
       localStorage.setItem('yoddha_admin_fee', JSON.stringify(val));
     },
-      webhookUrl: localStorage.getItem('yoddha_webhook_url') || 'https://script.google.com/macros/s/AKfycbwcc_lq887ZFL8E5TxdKWqQDZcrEvSrApYLG3ex4Z0gNEECF0IYi18--yAwQjcqI1vd/exec',
+      DEFAULT_WEBHOOK_URL: 'https://script.google.com/macros/s/AKfycbyMNYzlv4MPAr62C9pNmjVpafJgXA4R-fYOmDJHW4MdJx0z93_nRPSnEdzVeR07nekU/exec',
+      webhookUrl: (() => {
+        const nextUrl = 'https://script.google.com/macros/s/AKfycbyMNYzlv4MPAr62C9pNmjVpafJgXA4R-fYOmDJHW4MdJx0z93_nRPSnEdzVeR07nekU/exec';
+        const legacyMarker = 'AKfycbwcc_' + 'lq887ZFL8E5TxdKWqQDZcrEvSrApYLG3ex4Z0gNEECF0IYi18--yAwQjcqI1vd';
+        try {
+          const saved = localStorage.getItem('yoddha_webhook_url');
+          if (saved && saved.indexOf(legacyMarker) !== -1) {
+            localStorage.setItem('yoddha_webhook_url', nextUrl);
+            return nextUrl;
+          }
+          return saved || nextUrl;
+        } catch (e) {
+          return nextUrl;
+        }
+      })(),
       currentPage: 'dashboard'
     };
 
