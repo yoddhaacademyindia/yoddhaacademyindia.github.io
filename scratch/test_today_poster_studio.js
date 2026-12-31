@@ -34,6 +34,7 @@ assert(html.includes('id="today-poster-photo-input"') && html.includes('id="toda
 assert(html.includes('id="btn-today-share-poster"') && html.includes('onclick="shareTodayPoster()"'), 'Missing Share button below poster');
 assert(html.includes('id="btn-today-download-poster"') && html.includes('onclick="downloadTodayPosterPng()"'), 'Missing Download HD PNG button below poster');
 assert(/const allPages = \[[^\]]*'today'[^\]]*\]/.test(html), "'today' must be registered in navigateToPage allPages");
+assert(!html.includes('id="today-admin-branch-bar"') && !html.includes('id="today-admin-trainer-select"'), 'Master Admin Preview branch switcher box must be removed');
 assert(!/Special Day Poster|Diwali Special Poster/i.test(html), 'Special Day / festival posters must not exist');
 assert(fs.existsSync('assets/boys-squad.jpg') && fs.existsSync('assets/girls-squad.jpg') && fs.existsSync('assets/stu-boy-3.jpg') && fs.existsSync('assets/about-heritage.jpg') && fs.existsSync('assets/student-1.jpg'), 'Missing academy gallery images');
 

@@ -2100,16 +2100,6 @@
           </div>
         </div>
 
-        <!-- Admin-only Branch / Trainer Footer Switcher -->
-        <div id="today-admin-branch-bar" class="hidden bg-amber-50/70 border border-amber-200 rounded-2xl px-4 py-2.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
-          <span class="text-xs font-bold text-[#89110f] flex items-center gap-2">
-            <i data-lucide="building-2" class="w-4 h-4"></i> Branch Footer:
-          </span>
-          <select id="today-admin-trainer-select" onchange="refreshTodayPosterCanvas()" class="w-full sm:w-72 px-3 py-1.5 rounded-xl border border-amber-300 bg-white text-xs font-extrabold text-slate-900 focus:border-[#89110f] focus:outline-none">
-            <option value="HQ">YODDHA ACADEMY NEW DELHI (HQ)</option>
-          </select>
-        </div>
-
         <!-- 3 Simple Category Tabs -->
         <div class="grid grid-cols-3 gap-2 sm:gap-3">
           <button type="button" id="today-tab-motivation" onclick="switchTodayCategory('motivation')" class="p-3 rounded-2xl border-2 border-[#89110f] bg-gradient-to-r from-[#89110f] to-orange-700 text-white shadow-md flex items-center justify-center sm:justify-start gap-2.5 text-left transition active:scale-95 cursor-pointer">
@@ -21554,14 +21544,6 @@ const iconBox = document.getElementById('exam-banner-icon-box');
           mobile: rawUser.mobile || rawUser.phone || found.mobile || found.phone || found.whatsapp || '',
           address: rawUser.address || found.address || ''
         } : rawUser;
-      } else {
-        const sel = document.getElementById('today-admin-trainer-select');
-        const chosenId = sel ? String(sel.value || 'HQ') : 'HQ';
-        if (chosenId && chosenId !== 'HQ') {
-          trn = (adminState.trainers || []).find(t =>
-            String(t.trainerId || t.id || '').trim().toUpperCase() === chosenId.toUpperCase()
-          ) || null;
-        }
       }
 
       if (!trn) {
@@ -22158,25 +22140,6 @@ const iconBox = document.getElementById('exam-banner-icon-box');
 
       const user = adminState.currentUser || { role: 'Admin' };
       const isTrainer = String(user.role || '').trim().toLowerCase() === 'trainer';
-
-      const adminBar = document.getElementById('today-admin-branch-bar');
-      const adminSel = document.getElementById('today-admin-trainer-select');
-      if (adminBar) {
-        if (isTrainer) adminBar.classList.add('hidden');
-        else adminBar.classList.remove('hidden');
-      }
-      if (adminSel && !isTrainer) {
-        const prevVal = adminSel.value || 'HQ';
-        const trnOptions = (adminState.trainers || [])
-          .filter(t => String(t.status || 'Active').toLowerCase() !== 'deleted')
-          .map(t => {
-            const id = t.trainerId || t.id || '';
-            const label = `${t.district || 'India'} — ${t.fullName || t.name || id}`;
-            return `<option value="${id}">${label}</option>`;
-          }).join('');
-        adminSel.innerHTML = `<option value="HQ">YODDHA ACADEMY NEW DELHI (HQ)</option>${trnOptions}`;
-        adminSel.value = prevVal;
-      }
 
       const stuSel = document.getElementById('today-congrats-student-select');
       if (stuSel) {
