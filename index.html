@@ -13345,6 +13345,64 @@ const iconBox = document.getElementById('exam-banner-icon-box');
       setTimeout(() => finish(null), 900);
     }
 
+    // Helper: Draw Crisp Red Official "VERIFIED" Rubber Ink Stamp
+    function drawRedVerifiedStamp(ctx, cx, cy, radius) {
+      const r = radius || 72;
+      ctx.save();
+      // Subtle translucent crimson ink wash inside stamp circle
+      ctx.fillStyle = 'rgba(220, 38, 38, 0.05)';
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Outer heavy red ring
+      ctx.strokeStyle = '#b91c1c';
+      ctx.lineWidth = 4.5;
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Inner crisp red ring
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(cx, cy, r - 8, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Dashed inner security circle
+      ctx.setLineDash([4, 4]);
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.arc(cx, cy, r - 15, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Top & bottom curved-zone labels inside stamp
+      ctx.fillStyle = '#b91c1c';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.font = '800 ' + Math.round(r * 0.16) + 'px Montserrat, Arial, sans-serif';
+      ctx.fillText('YODDHA HQ', cx, cy - r * 0.56);
+      ctx.fillText('OFFICIAL', cx, cy + r * 0.57);
+
+      // Center horizontal double-bordered "VERIFIED" stamp banner
+      const barW = Math.round(r * 2.15);
+      const barH = Math.round(r * 0.54);
+      const bx = cx - barW / 2;
+      const by = cy - barH / 2;
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.94)';
+      ctx.fillRect(bx, by, barW, barH);
+      ctx.strokeStyle = '#b91c1c';
+      ctx.lineWidth = 3.5;
+      ctx.strokeRect(bx, by, barW, barH);
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(bx + 4, by + 4, barW - 8, barH - 8);
+
+      ctx.fillStyle = '#b91c1c';
+      ctx.font = '900 ' + Math.round(r * 0.36) + 'px Montserrat, Arial, sans-serif';
+      ctx.fillText('VERIFIED', cx, cy + 1);
+      ctx.restore();
+    }
+
     // Helper: Draw Circular Logo Crest Badge with Royal Double Golden Rings
     function drawCircularLogoBadge(ctx, img, cx, cy, radius) {
       ctx.save();
@@ -13617,11 +13675,11 @@ const iconBox = document.getElementById('exam-banner-icon-box');
         ctx.fillText(col.val, cx, stripY + 92);
       });
 
-      // 9. Clean Dual Bottom Signature Footer
+      // 9. Clean Dual Bottom Signature Footer with Center Red VERIFIED Stamp
       const footLineY = 1175;
-      const leftSigX = W / 2 - 360;
-      const rightSigX = W / 2 + 360;
-      const lineHalf = 220;
+      const leftSigX = W / 2 - 440;
+      const rightSigX = W / 2 + 440;
+      const lineHalf = 190;
 
       ctx.strokeStyle = '#1e293b';
       ctx.lineWidth = 2.5;
@@ -13639,6 +13697,8 @@ const iconBox = document.getElementById('exam-banner-icon-box');
       ctx.fillStyle = '#64748b';
       ctx.font = '700 15px Montserrat, Arial, sans-serif';
       ctx.fillText('DATE OF PROMOTION & RECORD', leftSigX, footLineY + 34);
+
+      drawRedVerifiedStamp(ctx, W / 2, footLineY - 14, 72);
 
       const sigImgEl = typeof document !== 'undefined' ? document.getElementById('stu-cert-signature-img') : null;
       const sigToDraw = (hqSigImg && (hqSigImg.naturalWidth > 0 || hqSigImg.width > 0))
@@ -13924,6 +13984,51 @@ const iconBox = document.getElementById('exam-banner-icon-box');
         ctx.fillText('Authorized Signatory', sigX, lineY - 18);
       };
 
+      const drawRedVerifiedStampLocal = (sx, sy, rad) => {
+        const r = rad || 72;
+        ctx.save();
+        ctx.fillStyle = 'rgba(220, 38, 38, 0.05)';
+        ctx.beginPath();
+        ctx.arc(sx, sy, r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#b91c1c';
+        ctx.lineWidth = 4.5;
+        ctx.beginPath();
+        ctx.arc(sx, sy, r, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(sx, sy, r - 8, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.setLineDash([4, 4]);
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.arc(sx, sy, r - 15, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = '#b91c1c';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.font = '800 ' + Math.round(r * 0.16) + 'px Montserrat, Arial, sans-serif';
+        ctx.fillText('YODDHA HQ', sx, sy - r * 0.56);
+        ctx.fillText('OFFICIAL', sx, sy + r * 0.57);
+        const barW = Math.round(r * 2.15);
+        const barH = Math.round(r * 0.54);
+        const bx = sx - barW / 2;
+        const by = sy - barH / 2;
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.94)';
+        ctx.fillRect(bx, by, barW, barH);
+        ctx.strokeStyle = '#b91c1c';
+        ctx.lineWidth = 3.5;
+        ctx.strokeRect(bx, by, barW, barH);
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(bx + 4, by + 4, barW - 8, barH - 8);
+        ctx.fillStyle = '#b91c1c';
+        ctx.font = '900 ' + Math.round(r * 0.36) + 'px Montserrat, Arial, sans-serif';
+        ctx.fillText('VERIFIED', sx, sy + 1);
+        ctx.restore();
+      };
+
       if (tier === 'National') {
         // =========================================================================
         // NATIONAL DESIGN (Ref 3 Luxury Obsidian Black & 24K Gold + Satin Light Rays)
@@ -14036,16 +14141,16 @@ const iconBox = document.getElementById('exam-banner-icon-box');
         ctx.fillText('Awarded for exemplary skill, discipline, and valour in the All-India National Championship', W / 2, 756);
         ctx.fillText('"' + tournTitle + '" organized under the Central Authority of Yoddha Academy India.', W / 2, 790);
 
-        // Bottom Dual Balance (Date Left • Authorized Signature Right — Clean Sans Seal)
+        // Bottom Dual Balance (Date Left • Center Red VERIFIED Stamp • Authorized Signature Right)
         const footY = 1140;
-        const leftX = W / 2 - 360;
-        const rightX = W / 2 + 360;
+        const leftX = W / 2 - 440;
+        const rightX = W / 2 + 440;
 
         ctx.strokeStyle = '#111827';
         ctx.lineWidth = 2.5;
         ctx.beginPath();
-        ctx.moveTo(leftX - 210, footY); ctx.lineTo(leftX + 210, footY);
-        ctx.moveTo(rightX - 210, footY); ctx.lineTo(rightX + 210, footY);
+        ctx.moveTo(leftX - 190, footY); ctx.lineTo(leftX + 190, footY);
+        ctx.moveTo(rightX - 190, footY); ctx.lineTo(rightX + 190, footY);
         ctx.stroke();
 
         ctx.fillStyle = '#111827';
@@ -14055,6 +14160,8 @@ const iconBox = document.getElementById('exam-banner-icon-box');
         ctx.fillStyle = '#4b5563';
         ctx.font = '700 15px Montserrat, Arial, sans-serif';
         ctx.fillText('DATE  •  CERT: ' + certNo, leftX, footY + 34);
+
+        drawRedVerifiedStampLocal(W / 2, footY - 14, 72);
 
         drawSignatureImageOrScript(rightX, footY, '#111827');
         ctx.fillStyle = '#111827';
@@ -14249,16 +14356,16 @@ const iconBox = document.getElementById('exam-banner-icon-box');
           ctx.fillText(col.val, cx, sStripY + 84);
         });
 
-        // Bottom Dual Signature Balance (Date Left • Authorized Signature Right — Clean Sans Seal)
+        // Bottom Dual Signature Balance (Date Left • Center Red VERIFIED Stamp • Authorized Signature Right)
         const footY = 1150;
-        const leftX = W / 2 - 360;
-        const rightX = W / 2 + 360;
+        const leftX = W / 2 - 440;
+        const rightX = W / 2 + 440;
 
         ctx.strokeStyle = '#0f2954';
         ctx.lineWidth = 2.5;
         ctx.beginPath();
-        ctx.moveTo(leftX - 210, footY); ctx.lineTo(leftX + 210, footY);
-        ctx.moveTo(rightX - 210, footY); ctx.lineTo(rightX + 210, footY);
+        ctx.moveTo(leftX - 190, footY); ctx.lineTo(leftX + 190, footY);
+        ctx.moveTo(rightX - 190, footY); ctx.lineTo(rightX + 190, footY);
         ctx.stroke();
 
         ctx.fillStyle = '#0f2954';
@@ -14268,6 +14375,8 @@ const iconBox = document.getElementById('exam-banner-icon-box');
         ctx.fillStyle = '#64748b';
         ctx.font = '700 14px Montserrat, Arial, sans-serif';
         ctx.fillText('DATE  •  CERT: ' + certNo, leftX, footY + 34);
+
+        drawRedVerifiedStampLocal(W / 2, footY - 14, 72);
 
         drawSignatureImageOrScript(rightX, footY, '#0f2954');
         ctx.fillStyle = '#0f2954';
@@ -14425,16 +14534,16 @@ const iconBox = document.getElementById('exam-banner-icon-box');
           ctx.fillText(col.val, cx, dStripY + 84);
         });
 
-        // Clean Left & Right Signatures Footer
+        // Clean Left & Right Signatures Footer with Center Red VERIFIED Stamp
         const footY = 1175;
-        const leftX = W / 2 - 360;
-        const rightX = W / 2 + 360;
+        const leftX = W / 2 - 440;
+        const rightX = W / 2 + 440;
 
         ctx.strokeStyle = '#c2410c';
         ctx.lineWidth = 2.5;
         ctx.beginPath();
-        ctx.moveTo(leftX - 210, footY); ctx.lineTo(leftX + 210, footY);
-        ctx.moveTo(rightX - 210, footY); ctx.lineTo(rightX + 210, footY);
+        ctx.moveTo(leftX - 190, footY); ctx.lineTo(leftX + 190, footY);
+        ctx.moveTo(rightX - 190, footY); ctx.lineTo(rightX + 190, footY);
         ctx.stroke();
 
         ctx.fillStyle = '#7c2d12';
@@ -14444,6 +14553,8 @@ const iconBox = document.getElementById('exam-banner-icon-box');
         ctx.fillStyle = '#9a3412';
         ctx.font = '700 14px Montserrat, Arial, sans-serif';
         ctx.fillText('CERT NO: ' + certNo + '  •  DATE ISSUED', leftX, footY + 34);
+
+        drawRedVerifiedStampLocal(W / 2, footY - 14, 72);
 
         drawSignatureImageOrScript(rightX, footY, '#7c2d12');
         ctx.fillStyle = '#c2410c';
@@ -16244,16 +16355,16 @@ const iconBox = document.getElementById('exam-banner-icon-box');
         ctx.fillText(col.val, cx, stripY + 76);
       });
 
-      // 8. Clean Dual Bottom Signature Bar (Date Left • Handwritten Signature Right — Clean Sans Seal)
+      // 8. Clean Dual Bottom Signature Bar with Center Red VERIFIED Stamp
       const footY = 1185;
-      const leftSigX = W / 2 - 360;
-      const rightSigX = W / 2 + 360;
+      const leftSigX = W / 2 - 440;
+      const rightSigX = W / 2 + 440;
 
       ctx.strokeStyle = '#89110f';
       ctx.lineWidth = 2.5;
       ctx.beginPath();
-      ctx.moveTo(leftSigX - 210, footY); ctx.lineTo(leftSigX + 210, footY);
-      ctx.moveTo(rightSigX - 210, footY); ctx.lineTo(rightSigX + 210, footY);
+      ctx.moveTo(leftSigX - 190, footY); ctx.lineTo(leftSigX + 190, footY);
+      ctx.moveTo(rightSigX - 190, footY); ctx.lineTo(rightSigX + 190, footY);
       ctx.stroke();
 
       ctx.fillStyle = '#0f172a';
@@ -16263,6 +16374,8 @@ const iconBox = document.getElementById('exam-banner-icon-box');
       ctx.fillStyle = '#89110f';
       ctx.font = '700 15px Montserrat, Arial, sans-serif';
       ctx.fillText('DATE & REGISTRATION NO.', leftSigX, footY + 34);
+
+      drawRedVerifiedStamp(ctx, W / 2, footY - 14, 72);
 
       if (hqSigImg && (hqSigImg.naturalWidth > 0 || hqSigImg.width > 0)) {
         try {
