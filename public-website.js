@@ -1102,11 +1102,129 @@
         window.closeGalleryLightbox();
         window.closePublicDetailModal();
         window.togglePublicSidebar(false);
+        window.togglePubMascotMenu(false);
+        window.closePubHqChatbot();
+      }
+    });
+
+    document.addEventListener('click', (e) => {
+      const dock = document.getElementById('pub-fab-dock');
+      const opts = document.getElementById('pub-fab-options');
+      if (dock && opts && !opts.classList.contains('hidden') && !dock.contains(e.target)) {
+        opts.classList.add('hidden');
       }
     });
 
     if (window.lucide) window.lucide.createIcons();
   }
+
+  // =========================================================================
+  // 7. CORNER MASCOT 2-OPTION MENU (WHATSAPP + HEADQUARTERS CHATBOT)
+  // =========================================================================
+  let pubChatbotSeeded = false;
+
+  window.togglePubMascotMenu = function (forceState) {
+    const opts = document.getElementById('pub-fab-options');
+    if (!opts) return;
+    const willOpen = typeof forceState === 'boolean' ? forceState : opts.classList.contains('hidden');
+    if (willOpen) {
+      opts.classList.remove('hidden');
+    } else {
+      opts.classList.add('hidden');
+    }
+    if (window.lucide) window.lucide.createIcons();
+  };
+
+  function getPubWhatsAppHref(customMsg) {
+    const waLink = document.getElementById('pub-fab-whatsapp-opt');
+    const baseHref = (waLink && waLink.getAttribute('href')) || 'https://wa.me/';
+    if (!customMsg) return baseHref;
+    const qIdx = baseHref.indexOf('?');
+    const baseUrl = qIdx !== -1 ? baseHref.slice(0, qIdx) : baseHref;
+    return `${baseUrl}?text=${encodeURIComponent(customMsg)}`;
+  }
+
+  function appendChatbotBubble(sender, htmlBody) {
+    const box = document.getElementById('pub-chatbot-messages');
+    if (!box) return;
+    const wrap = document.createElement('div');
+    const isUser = sender === 'user';
+    wrap.className = isUser ? 'flex justify-end' : 'flex justify-start';
+    wrap.innerHTML = isUser
+      ? `<div class="max-w-[85%] px-3.5 py-2.5 rounded-2xl rounded-br-sm yai-gold-gradient text-white font-semibold shadow-sm leading-relaxed">${htmlBody}</div>`
+      : `<div class="max-w-[90%] px-3.5 py-2.5 rounded-2xl rounded-bl-sm bg-white border border-red-200 text-slate-800 font-medium shadow-sm leading-relaxed space-y-1.5">${htmlBody}</div>`;
+    box.appendChild(wrap);
+    box.scrollTop = box.scrollHeight;
+  }
+
+  function buildHeadquartersReply(questionText) {
+    const q = String(questionText || '').toLowerCase();
+    const waHref = getPubWhatsAppHref(`Hello Yoddha Academy Headquarters, I have a question: ${questionText}`);
+
+    if (q.includes('admission') || q.includes('join') || q.includes('fee') || q.includes('enroll') || q.includes('register') || q.includes('form')) {
+      return `<strong>Admissions &amp; Joining (Central HQ):</strong><br>Students can join Yoddha Academy India through any of our <strong>245+ partner schools</strong> or regional certified branches across <strong>5 states</strong> (Maharashtra, Goa, Karnataka, Tamil Nadu &amp; New Delhi). Training follows our 10-Level Lathi-Kathi &amp; Martial Arts curriculum with official Yoddha kit and digital Student ID.<br><a href="${waHref}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 mt-1 px-2.5 py-1 rounded-lg bg-[#25D366] text-white font-black text-[10px]">Message HQ on WhatsApp</a>`;
+    }
+    if (q.includes('program') || q.includes('course') || q.includes('lathi') || q.includes('weapon') || q.includes('fitness') || q.includes('training')) {
+      return `<strong>Our Official Training Programs:</strong><br>• Lathi Kathi Training (grips, rotations, blocks)<br>• Traditional Indian Martial Arts<br>• Physical Fitness &amp; Agility Conditioning<br>• Self-Discipline (10-Star Milestone System)<br>• Traditional Weapon Arts (Senior Levels)<br>• Martial Arts Stage &amp; Championship Performances`;
+    }
+    if (q.includes('school') || q.includes('branch') || q.includes('state') || q.includes('maharashtra') || q.includes('goa') || q.includes('karnataka') || q.includes('tamil')) {
+      return `<strong>Pan-India Network:</strong><br>Yoddha Academy India currently serves <strong>5,400+ students</strong> with <strong>568+ certified trainers</strong> across <strong>245+ schools</strong> in <strong>5 states</strong> (including Maharashtra, Goa, Karnataka, Tamil Nadu, and New Delhi HQ).`;
+    }
+    if (q.includes('exam') || q.includes('level') || q.includes('cert') || q.includes('mark') || q.includes('medal') || q.includes('tournament') || q.includes('match')) {
+      return `<strong>10-Level Exam &amp; E-Pramanpatra:</strong><br>Students progress through Levels 1–6 and Senior Levels 1–4. Practical video exams are reviewed by <strong>Central Headquarters (50 marks, declared after 72 hours)</strong> and Certified Trainers (50 marks), issuing verified E-Pramanpatra certificates plus District, State &amp; National tournament medal certificates.`;
+    }
+    if (q.includes('address') || q.includes('contact') || q.includes('hq') || q.includes('headquarter') || q.includes('delhi') || q.includes('email') || q.includes('location') || q.includes('whatsapp')) {
+      return `<strong>Yoddha Academy Central Headquarters:</strong><br>📍 Block B-14, Connaught Place, New Delhi - 110001, India<br>✉️ Email: <strong>yoddhaacademy5@gmail.com</strong><br><a href="${waHref}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 mt-1 px-2.5 py-1 rounded-lg bg-[#25D366] text-white font-black text-[10px]">Chat Directly on WhatsApp</a>`;
+    }
+    if (q.includes('trainer') || q.includes('login') || q.includes('portal') || q.includes('id')) {
+      return `<strong>Portal Access &amp; Trainers:</strong><br>Certified Trainers &amp; Master Admin can sign in anytime using the <strong>Menu -> Portal Login</strong> option. New trainers complete registration with official digital signature agreement via Central HQ.`;
+    }
+    return `<strong>Central Headquarters Support:</strong><br>Thank you for contacting Yoddha Academy India Headquarters! For branch-specific batch timings, admissions, or direct assistance with <em>"${escapeHtml(questionText)}"</em>, please tap below to send your message directly to our HQ desk or email <strong>yoddhaacademy5@gmail.com</strong>.<br><a href="${waHref}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 mt-1 px-2.5 py-1 rounded-lg bg-[#25D366] text-white font-black text-[10px]">Send Query to HQ on WhatsApp</a>`;
+  }
+
+  window.openPubHqChatbot = function () {
+    window.togglePubMascotMenu(false);
+    const panel = document.getElementById('pub-hq-chatbot-panel');
+    const dock = document.getElementById('pub-fab-dock');
+    if (dock) dock.classList.add('hidden');
+    if (panel) panel.classList.remove('hidden');
+
+    if (!pubChatbotSeeded) {
+      pubChatbotSeeded = true;
+      appendChatbotBubble('bot', 'Namaskar! Welcome to <strong>Yoddha Academy India Headquarters (New Delhi)</strong>.<br>Ask any question about Admissions, Training Programs, Schools, 10-Level Exams, or HQ Contact!');
+    }
+    const input = document.getElementById('pub-chatbot-input');
+    if (input) setTimeout(() => input.focus(), 100);
+    if (window.lucide) window.lucide.createIcons();
+  };
+
+  window.closePubHqChatbot = function () {
+    const panel = document.getElementById('pub-hq-chatbot-panel');
+    const dock = document.getElementById('pub-fab-dock');
+    if (panel) panel.classList.add('hidden');
+    if (dock) dock.classList.remove('hidden');
+  };
+
+  window.sendPubChatbotQuick = function (topicText) {
+    if (!pubChatbotSeeded) window.openPubHqChatbot();
+    appendChatbotBubble('user', escapeHtml(topicText));
+    setTimeout(() => {
+      appendChatbotBubble('bot', buildHeadquartersReply(topicText));
+    }, 180);
+  };
+
+  window.handlePubChatbotSubmit = function (event) {
+    if (event) event.preventDefault();
+    const input = document.getElementById('pub-chatbot-input');
+    if (!input) return;
+    const text = String(input.value || '').trim();
+    if (!text) return;
+    input.value = '';
+    appendChatbotBubble('user', escapeHtml(text));
+    setTimeout(() => {
+      appendChatbotBubble('bot', buildHeadquartersReply(text));
+    }, 220);
+  };
 
   window.initPublicWebsite = initPublicWebsite;
 })();

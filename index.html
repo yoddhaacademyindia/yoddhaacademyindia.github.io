@@ -820,23 +820,90 @@
       <p class="mt-1 text-red-100">National Headquarters, Block B-14, Connaught Place, New Delhi - 110001 • yoddhaacademy5@gmail.com</p>
     </footer>
 
-    <!-- Floating Bottom-Right Animated Lion Mascot (Alternates: Typing Message on Mobile -> Waving Hi, Follows Scroll) -->
-    <a id="pub-whatsapp-fab"
-       href="https://wa.me/917766885311?text=Hello%20Yoddha%20Academy%20India%2C%20I%20would%20like%20to%20get%20information%20about%20Yoddha%20Academy%20India%2C%20training%20programs%2C%20and%20admissions."
-       target="_blank"
-       rel="noopener noreferrer"
-       aria-label="Chat on WhatsApp - Yoddha Academy India"
-       title="Hi! Tap to chat with Yoddha Academy on WhatsApp"
-       class="yai-whatsapp-fab fixed bottom-3 right-3 sm:bottom-5 sm:right-5 z-40 group flex flex-col items-center cursor-pointer transition-transform duration-300 hover:scale-105 select-none">
-      <div class="relative h-5 w-14 mb-0.5 flex items-center justify-center pointer-events-none">
-        <span class="yai-wa-badge-msg absolute px-2 py-0.5 rounded-full bg-emerald-600 text-white border border-white text-[9px] font-black shadow-sm leading-none whitespace-nowrap">Msg...</span>
-        <span class="yai-wa-badge-hi absolute px-2 py-0.5 rounded-full bg-white/95 text-[#89110f] border border-red-200 text-[9px] font-black shadow-sm leading-none whitespace-nowrap">Hi! 👋</span>
+    <!-- Floating Bottom-Right Animated Lion Dock (Click -> 2 Options: WhatsApp & HQ Chatbot, Follows Scroll) -->
+    <div id="pub-fab-dock" class="fixed bottom-3 right-3 sm:bottom-5 sm:right-5 z-40 flex flex-col items-end gap-2">
+      <!-- 2 Floating Options Above Lion -->
+      <div id="pub-fab-options" class="hidden flex flex-col items-end gap-2 mb-1 animate-modal-pop">
+        <a id="pub-fab-whatsapp-opt"
+           href="https://wa.me/917766885311?text=Hello%20Yoddha%20Academy%20India%2C%20I%20would%20like%20to%20get%20information%20about%20Yoddha%20Academy%20India%2C%20training%20programs%2C%20and%20admissions."
+           target="_blank"
+           rel="noopener noreferrer"
+           onclick="togglePubMascotMenu(false)"
+           class="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-[#25D366] hover:bg-[#1ebe5d] text-white font-black text-xs shadow-xl border-2 border-white transition transform hover:scale-105 cursor-pointer whitespace-nowrap">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="currentColor" class="w-4 h-4 flex-shrink-0" aria-hidden="true">
+            <path d="M16.04 2C8.32 2 2.04 8.27 2.04 16c0 2.47.65 4.88 1.88 7.01L2 30l7.18-1.88A13.94 13.94 0 0 0 16.04 30C23.76 30 30.04 23.73 30.04 16S23.76 2 16.04 2zm0 25.43c-2.19 0-4.33-.59-6.2-1.71l-.44-.26-4.26 1.12 1.14-4.15-.29-.46a11.38 11.38 0 0 1-1.75-6.01c0-6.31 5.14-11.45 11.45-11.45s11.45 5.14 11.45 11.45-5.14 11.45-11.45 11.45zm6.28-8.57c-.34-.17-2.04-1.01-2.36-1.12-.32-.12-.55-.17-.78.17-.23.34-.9 1.12-1.1 1.35-.2.23-.4.26-.74.09-.34-.17-1.45-.53-2.76-1.7-1.02-.91-1.71-2.03-1.91-2.37-.2-.34-.02-.53.15-.7.16-.15.34-.4.52-.6.17-.2.23-.34.34-.57.12-.23.06-.43-.03-.6-.09-.17-.78-1.88-1.07-2.57-.28-.68-.57-.58-.78-.59h-.66c-.23 0-.6.09-.91.43-.32.34-1.2 1.17-1.2 2.86s1.23 3.31 1.4 3.54c.17.23 2.42 3.7 5.87 5.19.82.35 1.46.57 1.96.73.82.26 1.57.22 2.16.13.66-.1 2.04-.83 2.33-1.64.29-.8.29-1.49.2-1.64-.09-.14-.32-.23-.66-.4z"/>
+          </svg>
+          <span>WhatsApp</span>
+        </a>
+        <button id="pub-fab-chatbot-opt"
+                type="button"
+                onclick="openPubHqChatbot()"
+                class="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl yai-gold-gradient text-white font-black text-xs shadow-xl border-2 border-white transition transform hover:scale-105 cursor-pointer whitespace-nowrap">
+          <i data-lucide="message-square-text" class="w-4 h-4 flex-shrink-0"></i>
+          <span>Chatbot (Talk to HQ)</span>
+        </button>
       </div>
-      <div class="relative w-14 sm:w-16 aspect-[264/360]">
-        <img src="assets/lion-whatsapp-typing.png" alt="Yoddha Lion Messaging on Mobile" class="yai-wa-frame-msg absolute inset-0 w-full h-full object-contain">
-        <img src="assets/lion-whatsapp-hi.png" alt="Yoddha Lion Waving Hi" class="yai-wa-frame-hi absolute inset-0 w-full h-full object-contain">
+
+      <!-- Animated Lion Trigger -->
+      <button id="pub-whatsapp-fab"
+              type="button"
+              onclick="togglePubMascotMenu()"
+              aria-label="WhatsApp & Headquarters Chatbot Options"
+              title="Tap for WhatsApp or Headquarters Chatbot"
+              class="yai-whatsapp-fab group flex flex-col items-center cursor-pointer transition-transform duration-300 hover:scale-105 select-none bg-transparent border-0 p-0">
+        <div class="relative h-5 w-14 mb-0.5 flex items-center justify-center pointer-events-none">
+          <span class="yai-wa-badge-msg absolute px-2 py-0.5 rounded-full bg-emerald-600 text-white border border-white text-[9px] font-black shadow-sm leading-none whitespace-nowrap">Msg...</span>
+          <span class="yai-wa-badge-hi absolute px-2 py-0.5 rounded-full bg-white/95 text-[#89110f] border border-red-200 text-[9px] font-black shadow-sm leading-none whitespace-nowrap">Hi! 👋</span>
+        </div>
+        <div class="relative w-14 sm:w-16 aspect-[264/360]">
+          <img src="assets/lion-whatsapp-typing.png" alt="Yoddha Lion Messaging on Mobile" class="yai-wa-frame-msg absolute inset-0 w-full h-full object-contain">
+          <img src="assets/lion-whatsapp-hi.png" alt="Yoddha Lion Waving Hi" class="yai-wa-frame-hi absolute inset-0 w-full h-full object-contain">
+        </div>
+      </button>
+    </div>
+
+    <!-- Interactive Headquarters Chatbot Panel (Opens On-Page When Selecting Chatbot) -->
+    <div id="pub-hq-chatbot-panel" class="hidden fixed bottom-3 right-3 sm:bottom-5 sm:right-5 z-50 w-[calc(100vw-24px)] sm:w-[375px] max-h-[82vh] bg-white border-2 border-red-200 rounded-3xl shadow-2xl flex flex-col overflow-hidden animate-modal-pop">
+      <div class="yai-gold-gradient text-white px-4 py-3 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-white p-0.5 overflow-hidden flex-shrink-0 shadow-sm">
+            <img src="assets/lion-whatsapp-hi.png" alt="HQ Assistant" class="w-full h-full object-contain">
+          </div>
+          <div class="min-w-0">
+            <h4 class="text-sm font-black uppercase tracking-wide font-rajdhani truncate leading-tight">Yoddha Headquarters</h4>
+            <p class="text-[10px] text-red-100 font-semibold flex items-center gap-1">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block"></span>
+              <span>Central HQ Assistant • New Delhi</span>
+            </p>
+          </div>
+        </div>
+        <button type="button" onclick="closePubHqChatbot()" aria-label="Close Chatbot" class="p-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white transition cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
       </div>
-    </a>
+
+      <div id="pub-chatbot-messages" class="flex-1 overflow-y-auto p-3.5 space-y-2.5 bg-red-50/35 text-xs min-h-[220px] max-h-[46vh]">
+        <!-- Populated dynamically via JS -->
+      </div>
+
+      <!-- Quick HQ Topic Chips -->
+      <div id="pub-chatbot-chips" class="px-3 py-2 bg-white border-t border-red-100 flex flex-wrap gap-1.5">
+        <button type="button" onclick="sendPubChatbotQuick('Admissions & Joining')" class="px-2.5 py-1 rounded-full bg-red-50 hover:bg-red-100 text-[#89110f] border border-red-200 text-[10px] font-bold cursor-pointer">Admissions</button>
+        <button type="button" onclick="sendPubChatbotQuick('Training Programs')" class="px-2.5 py-1 rounded-full bg-red-50 hover:bg-red-100 text-[#89110f] border border-red-200 text-[10px] font-bold cursor-pointer">Programs</button>
+        <button type="button" onclick="sendPubChatbotQuick('Our Schools & States')" class="px-2.5 py-1 rounded-full bg-red-50 hover:bg-red-100 text-[#89110f] border border-red-200 text-[10px] font-bold cursor-pointer">Schools</button>
+        <button type="button" onclick="sendPubChatbotQuick('HQ Address & Contact')" class="px-2.5 py-1 rounded-full bg-red-50 hover:bg-red-100 text-[#89110f] border border-red-200 text-[10px] font-bold cursor-pointer">HQ Contact</button>
+        <button type="button" onclick="sendPubChatbotQuick('10-Level Exam & Certificate')" class="px-2.5 py-1 rounded-full bg-red-50 hover:bg-red-100 text-[#89110f] border border-red-200 text-[10px] font-bold cursor-pointer">10-Level Exam</button>
+      </div>
+
+      <!-- Message Input Form -->
+      <form id="pub-chatbot-form" onsubmit="handlePubChatbotSubmit(event)" class="p-2.5 bg-white border-t border-red-200 flex items-center gap-2">
+        <input id="pub-chatbot-input" type="text" placeholder="Ask Yoddha Headquarters anything..." autocomplete="off" class="flex-1 px-3 py-2 rounded-xl border border-red-200 focus:border-[#89110f] focus:outline-none text-xs font-semibold text-slate-900 bg-slate-50">
+        <button type="submit" class="px-3.5 py-2 rounded-xl yai-gold-gradient text-white font-black text-xs shadow cursor-pointer flex items-center gap-1 flex-shrink-0">
+          <i data-lucide="send" class="w-3.5 h-3.5"></i>
+          <span>Send</span>
+        </button>
+      </form>
+    </div>
 
     <!-- Program / School Detail Modal -->
     <div id="pub-detail-modal" class="hidden fixed inset-0 z-50 bg-red-950/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closePublicDetailModal()">
@@ -20681,7 +20748,7 @@ const iconBox = document.getElementById('exam-banner-icon-box');
     </div>
   </div>
 
-  <script src="public-website.js?v=2026122703"></script>
+  <script src="public-website.js?v=2026123101"></script>
   <div id="yoddha-realtime-notif-container" class="fixed bottom-4 left-3 right-3 sm:left-auto sm:right-5 sm:w-96 z-50 space-y-2.5 pointer-events-none"></div>
   <script>
     // =========================================================================
