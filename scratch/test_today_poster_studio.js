@@ -90,8 +90,8 @@ const canvasCtx = {
   restore() { if (alphaStack.length) currentAlpha = alphaStack.pop(); },
   clip() {},
   drawImage(img, ...args) {
-    const w = args.length >= 4 ? args[2] : (args.length >= 8 ? args[6] : 0);
-    drawLog.imageDraws.push({ src: img && img.src ? img.src : 'unknown', alpha: currentAlpha, w });
+    const w = args.length >= 8 ? args[6] : (args.length >= 4 ? args[2] : 0);
+    drawLog.imageDraws.push({ src: img && img.src ? img.src : 'unknown', alpha: currentAlpha, w, cropped: args.length >= 8 });
   },
   measureText: (txt) => ({ width: String(txt || '').length * 14 }),
   fillText(txt) {

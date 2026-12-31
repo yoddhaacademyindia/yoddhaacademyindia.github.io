@@ -21763,28 +21763,30 @@ const iconBox = document.getElementById('exam-banner-icon-box');
       const logoSize = isSquare ? 138 : 154;
       const lx = W - 44 - logoSize;
       const ly = 22;
-      ctx.beginPath();
-      ctx.arc(lx + logoSize / 2, ly + logoSize / 2, logoSize / 2 + 7, 0, Math.PI * 2);
-      ctx.fillStyle = '#ffffff';
-      ctx.fill();
-      ctx.lineWidth = 5;
-      ctx.strokeStyle = '#89110f';
-      ctx.stroke();
-
-      ctx.beginPath();
-      ctx.arc(lx + logoSize / 2, ly + logoSize / 2, logoSize / 2 + 1, 0, Math.PI * 2);
-      ctx.strokeStyle = accentHex || '#f59e0b';
-      ctx.lineWidth = 2.5;
-      ctx.stroke();
+      const lcx = lx + logoSize / 2;
+      const lcy = ly + logoSize / 2;
+      const lr = logoSize / 2;
 
       if (logoImg) {
         ctx.save();
         ctx.beginPath();
-        ctx.arc(lx + logoSize / 2, ly + logoSize / 2, logoSize / 2 - 2, 0, Math.PI * 2);
+        ctx.arc(lcx, lcy, lr, 0, Math.PI * 2);
         ctx.clip();
-        ctx.drawImage(logoImg, lx + 3, ly + 3, logoSize - 6, logoSize - 6);
+        // Tightly crop transparent/white padding around maroon crest so ring hugs the crest cleanly
+        const sx = (logoImg.width || 504) * (62 / 504);
+        const sy = (logoImg.height || 495) * (55 / 495);
+        const sw = (logoImg.width || 504) * (379 / 504);
+        const sh = (logoImg.height || 495) * (378 / 495);
+        ctx.drawImage(logoImg, sx, sy, sw, sh, lx, ly, logoSize, logoSize);
         ctx.restore();
       }
+
+      // Single crisp circular rim hugging the exact logo crest edge (no gap)
+      ctx.beginPath();
+      ctx.arc(lcx, lcy, lr + 1, 0, Math.PI * 2);
+      ctx.strokeStyle = accentHex || '#f59e0b';
+      ctx.lineWidth = 3;
+      ctx.stroke();
       ctx.restore();
 
       // 3. Rich Contrast Maroon-Gold Bottom Branch / Trainer Strip
