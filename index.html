@@ -32,10 +32,10 @@
   <script src="https://unpkg.com/lucide@latest"></script>
   <!-- SheetJS for Native Microsoft Excel (.xlsx) Export -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-  <!-- Google Fonts: Inter & Rajdhani -->
+  <!-- Google Fonts: Inter, Rajdhani, Cinzel, Montserrat, Great Vibes & Cormorant Garamond -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Rajdhani:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Great+Vibes&family=Inter:wght@300;400;500;600;700;800;900&family=Montserrat:wght@400;500;600;700;800&family=Rajdhani:wght@500;600;700;800&display=swap" rel="stylesheet">
   <!-- Public 1-Page Animated Website Styles & Animation Libraries (GSAP + ScrollTrigger + Three.js) -->
   <link rel="stylesheet" href="public-website.css?v=2026122703">
   <style>
@@ -43,6 +43,10 @@
     @media (min-width:640px){.yai-box-lion{height:78px;}}
     .yai-box-lion-hero{height:78px;bottom:calc(100% - 6px);}
     @media (min-width:640px){.yai-box-lion-hero{height:94px;}}
+    .font-cinzel{font-family:'Cinzel',Georgia,serif;}
+    .font-montserrat{font-family:'Montserrat','Inter',sans-serif;}
+    .font-great-vibes{font-family:'Great Vibes','Brush Script MT',cursive;}
+    .font-garamond{font-family:'Cormorant Garamond',Georgia,serif;}
   </style>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
@@ -6387,91 +6391,118 @@ function setupAllAcademySheets() {
         </div>
       </div>
 
-      <!-- Printable Certificate Paper Container -->
-      <div id="printable-certificate" class="p-4 sm:p-8 overflow-y-auto bg-amber-50/30 flex-1 flex items-center justify-center">
+      <!-- Printable Certificate Paper Container (Level Design: Charcoal & Yoddha Crimson Sweeping Curves) -->
+      <div id="printable-certificate" class="p-4 sm:p-8 overflow-y-auto bg-slate-100/80 flex-1 flex items-center justify-center">
         
-        <!-- The Royal Certificate Frame -->
-        <div class="w-full max-w-3xl sm:max-w-4xl bg-white border-4 sm:border-8 border-amber-500/80 rounded-2xl p-6 sm:p-10 shadow-2xl relative overflow-hidden text-center space-y-5 sm:space-y-6">
+        <!-- Luxury Level Promotion Frame (Matches 2100x1485 Design 2) -->
+        <div class="w-full max-w-3xl sm:max-w-4xl bg-white rounded-2xl px-8 py-9 sm:px-14 sm:py-12 shadow-2xl relative overflow-hidden text-center border border-slate-200">
           
-          <!-- Inner Double Gold Border -->
-          <div class="absolute inset-1.5 border border-amber-300 rounded-xl pointer-events-none"></div>
+          <!-- Left Sweeping Obsidian & Crimson S-Curve -->
+          <svg class="pointer-events-none absolute inset-y-0 left-0 h-full w-24 sm:w-36" viewBox="0 0 180 700" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0,0 L28,0 Q18,220 55,390 Q95,570 180,700 L0,700 Z" fill="#151b26"/>
+            <path d="M0,120 Q42,320 110,515 Q148,625 180,700 L142,700 Q72,585 32,400 Q2,250 0,120 Z" fill="#89110f"/>
+          </svg>
+          <!-- Right Sweeping Obsidian & Crimson S-Curve -->
+          <svg class="pointer-events-none absolute inset-y-0 right-0 h-full w-24 sm:w-36" viewBox="0 0 180 700" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0,0 L180,0 L180,700 L152,700 Q162,480 125,310 Q85,130 0,0 Z" fill="#151b26"/>
+            <path d="M0,0 L38,0 Q108,115 148,300 Q178,450 180,580 Q138,380 70,185 Q32,75 0,0 Z" fill="#89110f"/>
+          </svg>
 
-          <!-- Certificate Header with Logo -->
-          <div class="flex flex-col items-center justify-center space-y-1">
-            <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-white shadow-md border-2 border-amber-400 flex items-center justify-center overflow-hidden p-0 mb-1">
-              <img src="logo.png" alt="Yoddha Academy Logo" class="w-full h-full object-cover scale-110">
+          <!-- Top-Left Gold Medallion Ribbon Seal -->
+          <div class="hidden sm:flex flex-col items-center absolute top-7 left-10 z-10 select-none pointer-events-none">
+            <div class="w-16 h-16 rounded-full bg-gradient-to-br from-amber-200 via-amber-400 to-amber-700 p-1 shadow-lg border-2 border-amber-600 flex items-center justify-center">
+              <div class="w-full h-full rounded-full bg-slate-900 border border-amber-300 flex flex-col items-center justify-center text-amber-300 leading-none">
+                <span class="font-montserrat text-[7px] font-bold tracking-widest">YODDHA</span>
+                <span class="font-cinzel text-[9px] font-black">MERIT</span>
+                <span class="font-montserrat text-[6px] font-bold tracking-wider">VERIFIED</span>
+              </div>
             </div>
-            <h2 class="text-lg sm:text-2xl font-black text-orange-700 font-rajdhani tracking-wider uppercase">
-              YODDHA ACADEMY INDIA
-            </h2>
-            <p class="text-[9px] sm:text-[11px] font-black uppercase tracking-widest text-slate-600">
-              ALL INDIA TRADITIONAL MARTIAL ARTS & SPORTS TRAINING ACADEMY
-            </p>
-            <div class="w-32 h-0.5 bg-gradient-to-r from-transparent via-amber-500 to-transparent mx-auto mt-1"></div>
+            <div class="flex gap-1 -mt-2">
+              <span class="w-3 h-5 bg-slate-900 [clip-path:polygon(0_0,100%_0,100%_100%,50%_70%,0_100%)]"></span>
+              <span class="w-3 h-5 bg-[#89110f] [clip-path:polygon(0_0,100%_0,100%_100%,50%_70%,0_100%)]"></span>
+            </div>
           </div>
 
-          <!-- Main Certificate Title -->
-          <div class="py-1">
-            <span class="inline-block px-4 py-1 bg-amber-100/80 text-amber-950 font-black text-xs sm:text-sm rounded-full border border-amber-300 uppercase tracking-widest font-rajdhani shadow-xs">
-              CERTIFICATE OF LEVEL PROMOTION & SKILL EXCELLENCE
-            </span>
-          </div>
-
-          <!-- Body Text -->
-          <div class="space-y-2 text-xs sm:text-sm text-slate-700 leading-relaxed max-w-xl mx-auto">
-            <p class="text-slate-500 italic text-[11px]">This is to officially certify that</p>
-            <h3 id="cert-student-name" class="text-xl sm:text-2xl font-black text-slate-900 font-rajdhani uppercase tracking-wide text-orange-600 underline decoration-amber-400 underline-offset-4">
-              PRATIK VILAS MORE
-            </h3>
-            <p class="font-mono text-xs text-slate-600 font-bold">
-              Student ID: <span id="cert-student-id" class="text-orange-800">YAI-STU-26-MH-PUN-000001</span> • Branch: <span id="cert-branch-name" class="text-slate-900">Branch</span>
-            </p>
-            <p class="text-[11px] sm:text-xs text-slate-600 pt-1">
-              has successfully fulfilled all 4-Month Traditional Training requirements and cleared the Official Level Practical Examination with distinguished merit.
-            </p>
-          </div>
-
-          <!-- Exam Performance Score Matrix -->
-          <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-3 max-w-lg mx-auto grid grid-cols-3 gap-2 text-center text-xs">
-            <div class="border-r border-amber-200 pr-2">
-              <span class="block text-[9px] uppercase tracking-wider text-slate-500 font-bold">AI Skill Score</span>
-              <span id="cert-ai-score" class="font-black text-orange-700 font-mono text-sm sm:text-base">45 / 50</span>
+          <div class="relative z-10 space-y-4 sm:space-y-5 max-w-xl mx-auto">
+            <!-- Academy Logo + Name -->
+            <div class="flex flex-col items-center justify-center space-y-1">
+              <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white shadow-md border-2 border-amber-500 flex items-center justify-center overflow-hidden">
+                <img src="logo.png" alt="Yoddha Academy Logo" class="w-full h-full object-cover scale-110">
+              </div>
+              <p class="font-montserrat text-[10px] sm:text-xs font-bold tracking-[0.26em] text-[#89110f] uppercase pt-1">
+                YODDHA ACADEMY INDIA
+              </p>
             </div>
-            <div class="border-r border-amber-200 pr-2">
-              <span class="block text-[9px] uppercase tracking-wider text-slate-500 font-bold">Trainer Score</span>
-              <span id="cert-trainer-score" class="font-black text-amber-800 font-mono text-sm sm:text-base">46 / 50</span>
+
+            <!-- Main Minimal Geometric Certificate Heading -->
+            <div class="space-y-1">
+              <h2 class="font-montserrat text-3xl sm:text-5xl font-bold tracking-[0.14em] text-slate-900 uppercase leading-none">
+                CERTIFICATE
+              </h2>
+              <p class="font-montserrat text-[10px] sm:text-xs font-medium tracking-[0.22em] text-slate-500 uppercase">
+                OF LEVEL PROMOTION &amp; SKILL EXCELLENCE
+              </p>
             </div>
+
+            <!-- Recipient Section -->
+            <div class="space-y-2 pt-1">
+              <p class="font-montserrat text-[10px] sm:text-[11px] font-semibold tracking-[0.2em] text-slate-500 uppercase">
+                PROUDLY PRESENTED TO
+              </p>
+              <h3 id="cert-student-name" class="font-great-vibes text-4xl sm:text-6xl text-slate-900 leading-tight py-1">
+                Pratik Vilas More
+              </h3>
+              <div class="w-64 sm:w-96 h-[1.5px] bg-slate-800/80 mx-auto"></div>
+              <p class="font-montserrat text-[10px] sm:text-xs font-bold tracking-wider text-[#89110f] pt-1">
+                ID: <span id="cert-student-id" class="text-slate-800">YAI-STU-26-MH-PUN-000001</span> • <span id="cert-branch-name" class="text-slate-800">Branch</span>
+              </p>
+              <p class="font-montserrat text-[11px] sm:text-xs text-slate-500 leading-relaxed max-w-md mx-auto pt-0.5">
+                has successfully fulfilled all Traditional Martial Arts training requirements and cleared the Official Level Practical Examination with distinguished merit.
+              </p>
+            </div>
+
+            <!-- Clean Sleek Score Matrix (Typographic Bar) -->
+            <div class="bg-slate-50/90 border border-slate-200 rounded-xl py-2.5 px-3 grid grid-cols-3 divide-x divide-slate-200 text-center">
+              <div class="px-2">
+                <span class="block font-montserrat text-[8px] sm:text-[9px] uppercase tracking-widest text-slate-500 font-bold">AI Practical</span>
+                <span id="cert-ai-score" class="font-montserrat font-extrabold text-[#89110f] text-sm sm:text-base">45 / 50</span>
+              </div>
+              <div class="px-2">
+                <span class="block font-montserrat text-[8px] sm:text-[9px] uppercase tracking-widest text-slate-500 font-bold">Trainer Score</span>
+                <span id="cert-trainer-score" class="font-montserrat font-extrabold text-slate-800 text-sm sm:text-base">46 / 50</span>
+              </div>
+              <div class="px-2">
+                <span class="block font-montserrat text-[8px] sm:text-[9px] uppercase tracking-widest text-slate-500 font-bold">Grand Total</span>
+                <span id="cert-total-score" class="font-montserrat font-extrabold text-emerald-700 text-sm sm:text-base">91 / 100</span>
+              </div>
+            </div>
+
+            <!-- Promotion Rank Subtitle -->
             <div>
-              <span class="block text-[9px] uppercase tracking-wider text-slate-500 font-bold">Grand Total</span>
-              <span id="cert-total-score" class="font-black text-emerald-700 font-mono text-sm sm:text-base">91 / 100</span>
-            </div>
-          </div>
-
-          <!-- Promotion Rank Pill -->
-          <div class="pt-1">
-            <span id="cert-promotion-rank" class="inline-block px-5 py-1.5 bg-gradient-to-r from-orange-500 to-amber-500 text-white font-black text-xs sm:text-sm rounded-full shadow-md uppercase tracking-wider font-rajdhani">
-              OFFICIALLY PROMOTED TO LEVEL 2
-            </span>
-          </div>
-
-          <!-- Official Central Signature & Authorization Block (Large Middle Signature Area) -->
-          <div class="pt-5 border-t border-amber-200 flex flex-col items-center justify-center space-y-2">
-            <div id="stu-cert-sig-box" class="w-64 sm:w-80 h-20 sm:h-24 flex flex-col items-center justify-end pb-1 border-b-2 border-slate-800 relative bg-amber-50/30 rounded-t-xl px-4">
-              <img id="stu-cert-signature-img" src="" alt="Official Signature" class="hidden max-h-16 max-w-full object-contain mb-1">
-              <span id="stu-cert-sig-placeholder" class="font-serif italic text-lg sm:text-2xl text-slate-800 font-bold tracking-wider">
-                Authorized Signatory
+              <span id="cert-promotion-rank" class="inline-block px-4 py-1 bg-[#89110f] text-white font-montserrat font-bold text-[10px] sm:text-xs rounded-full tracking-widest uppercase shadow-sm">
+                OFFICIALLY PROMOTED TO LEVEL 2
               </span>
             </div>
-            <div class="text-center space-y-0.5">
-              <p class="text-xs sm:text-sm font-black font-rajdhani text-orange-950 uppercase tracking-wider">
-                YODDHA ACADEMY INDIA AUTHORIZED
-              </p>
-              <p class="text-[9.5px] sm:text-[10.5px] font-bold text-amber-900">
-                Founder & Grandmaster • Central Directorate of Martial Arts & Defence
-              </p>
-              <p class="text-[8.5px] text-slate-500 font-mono" id="cert-date-issued">
-                Date: 14 Nov 2026 • Verified & Certified Promotion
-              </p>
+
+            <!-- Dual Signature Footer (Date Left • Authorized Signatory Right) -->
+            <div class="pt-4 grid grid-cols-1 sm:grid-cols-2 gap-6 items-end max-w-lg mx-auto">
+              <div class="text-center space-y-1">
+                <p id="cert-date-issued" class="font-montserrat text-[11px] font-bold text-slate-800 pb-1 border-b border-slate-700">
+                  Date: 14 Nov 2026
+                </p>
+                <p class="font-montserrat text-[9px] font-bold uppercase tracking-[0.2em] text-slate-500">DATE OF PROMOTION</p>
+              </div>
+              <div class="text-center space-y-1">
+                <div id="stu-cert-sig-box" class="h-14 sm:h-16 flex flex-col items-center justify-end pb-1 border-b border-slate-700">
+                  <img id="stu-cert-signature-img" src="" alt="Official Signature" class="hidden max-h-14 max-w-full object-contain">
+                  <span id="stu-cert-sig-placeholder" class="font-great-vibes text-2xl sm:text-3xl text-slate-800">
+                    Authorized Signatory
+                  </span>
+                </div>
+                <p class="font-montserrat text-[9px] font-bold uppercase tracking-[0.14em] text-[#89110f]">
+                  YODDHA ACADEMY INDIA AUTHORIZED
+                </p>
+              </div>
             </div>
           </div>
 
@@ -6913,105 +6944,104 @@ function setupAllAcademySheets() {
             </div>
           </div>
 
-          <!-- Printable / Visual Certificate Container -->
-          <div id="trainer-affiliation-cert-wrapper" class="bg-amber-100/40 p-2 sm:p-5 rounded-2xl border-2 border-amber-300 flex items-center justify-center overflow-x-auto">
+          <!-- Printable / Visual Certificate Container (Trainer Design: Emerald & Champagne Gold Geometric) -->
+          <div id="trainer-affiliation-cert-wrapper" class="bg-[#eae6dc] p-2 sm:p-5 rounded-2xl border border-stone-300 flex items-center justify-center overflow-x-auto">
             
-            <!-- Royal A4 Landscape Frame -->
-            <div id="trainer-affiliation-cert-paper" class="w-full max-w-4xl bg-white border-4 sm:border-8 border-amber-600 rounded-2xl p-6 sm:p-10 shadow-2xl relative overflow-hidden text-center space-y-4 sm:space-y-6">
+            <!-- Fresh Emerald & Gold A4 Landscape Frame (Matches 2100x1485 Design 1) -->
+            <div id="trainer-affiliation-cert-paper" class="w-full max-w-4xl bg-[#f7f5ee] border border-stone-300 rounded-2xl px-8 py-9 sm:px-14 sm:py-12 shadow-2xl relative overflow-hidden text-center space-y-4 sm:space-y-5">
               
-              <!-- Inner Double Gold Border -->
-              <div class="absolute inset-2 border-2 border-amber-300 pointer-events-none rounded-xl"></div>
-              <div class="absolute inset-3.5 border border-dashed border-amber-400/50 pointer-events-none rounded-lg"></div>
+              <!-- Fine Architectural Hairline Frame -->
+              <div class="pointer-events-none absolute inset-4 border border-stone-400/50 rounded-sm"></div>
 
-              <!-- Watermark Background Emblem -->
-              <div class="absolute inset-0 flex items-center justify-center opacity-[0.04] pointer-events-none select-none">
-                <span class="text-8xl sm:text-9xl font-black font-rajdhani text-orange-950">YODDHA</span>
-              </div>
+              <!-- Top-Right Emerald & Satin Gold Geometric Corner -->
+              <svg class="pointer-events-none absolute top-0 right-0 w-44 sm:w-64 h-44 sm:h-64" viewBox="0 0 240 240" aria-hidden="true">
+                <polygon points="40,0 240,0 240,200 205,155 205,35 85,35" fill="#0b4f32"/>
+                <polygon points="85,35 205,35 205,155 196,143 196,44 97,44" fill="#d4af37"/>
+              </svg>
 
-              <!-- Certificate Header -->
-              <div class="relative z-10 space-y-1">
-                <div class="inline-flex items-center gap-2 px-3 py-1 bg-gradient-to-r from-amber-500 to-orange-500 text-white rounded-full text-[9px] sm:text-[11px] font-black uppercase tracking-wider shadow-sm">
-                  <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
-                  <span>Govt. Regd. National Martial Arts Training Council</span>
+              <!-- Bottom-Left Emerald & Satin Gold Geometric Corner -->
+              <svg class="pointer-events-none absolute bottom-0 left-0 w-44 sm:w-64 h-44 sm:h-64" viewBox="0 0 240 240" aria-hidden="true">
+                <polygon points="0,40 0,240 200,240 155,205 35,205 35,85" fill="#0b4f32"/>
+                <polygon points="35,85 35,205 155,205 143,196 44,196 44,97" fill="#d4af37"/>
+              </svg>
+
+              <!-- Top Centered Official Crest + Academy Name -->
+              <div class="relative z-10 flex flex-col items-center space-y-1">
+                <div class="w-14 h-14 rounded-full bg-white p-0.5 border-2 border-[#d4af37] shadow-sm flex items-center justify-center overflow-hidden">
+                  <img src="logo.png" alt="Yoddha Academy India Logo" class="w-full h-full object-cover">
                 </div>
-                
-                <h2 class="text-xl sm:text-3xl font-black text-amber-950 tracking-wider font-rajdhani mt-2 uppercase">
+                <h2 class="font-montserrat text-base sm:text-xl font-extrabold text-[#0b4f32] tracking-[0.14em] uppercase pt-1">
                   YODDHA ACADEMY INDIA
                 </h2>
-                <p class="text-[9.5px] sm:text-xs font-bold text-orange-800 uppercase tracking-widest">
-                  Central Headquarters • Directorate of Traditional Martial Arts & Defence
+                <p class="font-montserrat text-[9px] sm:text-[11px] font-medium text-slate-600 tracking-wide">
+                  Central Headquarters • Directorate of Traditional Martial Arts &amp; Defence • Govt. Regd.
                 </p>
-                <div class="h-0.5 w-36 mx-auto bg-gradient-to-r from-transparent via-amber-500 to-transparent my-1"></div>
               </div>
 
-              <!-- Certificate Title -->
-              <div class="relative z-10 pt-1">
-                <span class="text-[10px] sm:text-xs font-black uppercase tracking-widest text-slate-500">Official Accreditation</span>
-                <h3 class="text-sm sm:text-xl font-extrabold text-orange-700 font-rajdhani uppercase tracking-wide">
-                  Certificate of Official Affiliation & Trainer Recognition
+              <!-- Certificate Geometric Heading -->
+              <div class="relative z-10 space-y-0.5 pt-1">
+                <h3 class="font-montserrat text-3xl sm:text-5xl font-extrabold text-[#0b4f32] tracking-[0.1em] uppercase leading-none">
+                  CERTIFICATE
                 </h3>
-                <p class="text-[11px] sm:text-xs font-bold text-amber-900 mt-0.5">
-                  Official Branch Training Center Accreditation & Recognition
+                <p class="font-montserrat text-[10px] sm:text-xs font-semibold tracking-[0.22em] text-slate-700 uppercase">
+                  OF OFFICIAL AFFILIATION &amp; TRAINER RECOGNITION
                 </p>
               </div>
 
               <!-- Certificate Recipient -->
-              <div class="relative z-10 py-1.5 space-y-1">
-                <p class="text-xs sm:text-sm text-slate-600 font-serif italic">This official credential is proud recognition of authorization granted to</p>
-                <h1 id="tr-cert-name" class="text-xl sm:text-3xl font-black text-slate-900 font-rajdhani underline decoration-amber-400 decoration-2 underline-offset-4 tracking-wide">
+              <div class="relative z-10 py-1 space-y-1.5 max-w-xl mx-auto">
+                <p class="font-montserrat text-[10px] sm:text-[11px] font-semibold tracking-[0.18em] text-slate-600 uppercase">
+                  THIS CERTIFICATE IS TO CERTIFY THAT
+                </p>
+                <h1 id="tr-cert-name" class="font-great-vibes text-4xl sm:text-6xl text-slate-900 leading-tight">
                   Ustad Rahul Shinde
                 </h1>
-                <p id="tr-cert-designation" class="text-xs sm:text-sm font-bold text-orange-800">
-                  Certified Chief Trainer & Center Head
+                <div class="w-72 sm:w-[440px] h-[1.5px] bg-[#0b4f32]/80 mx-auto"></div>
+                <p id="tr-cert-designation" class="font-montserrat text-xs sm:text-sm font-bold text-[#0b4f32] pt-1">
+                  Certified Chief Trainer &amp; Center Head
                 </p>
               </div>
 
-              <!-- Empowerment / Legal Text -->
-              <div class="relative z-10 max-w-2xl mx-auto text-[11px] sm:text-xs text-slate-700 leading-relaxed font-medium">
+              <!-- Clean Authorization Text -->
+              <div class="relative z-10 max-w-xl mx-auto font-montserrat text-[11px] sm:text-xs text-slate-700 leading-relaxed font-medium">
                 <p>
-                  This is to certify that the above-named Master Instructor is recognized and officially affiliated with <strong class="text-orange-950 font-bold">Yoddha Academy India</strong> for the official branch training center at <strong id="tr-cert-branch" class="text-orange-950 font-bold">Kolhapur Training Center (Maharashtra)</strong>. He/She is fully authorized to impart authentic martial arts training, conduct student enrollments, and administer the official 10-Star Level Examinations under the authority and standards of the Academy.
+                  is officially affiliated and recognized by <strong class="text-[#0b4f32]">Yoddha Academy India</strong> for the branch center at <strong id="tr-cert-branch" class="text-slate-900">Kolhapur Training Center (Maharashtra)</strong>, and is fully authorized to impart authentic martial arts training and conduct the official 10-Level Examinations.
                 </p>
               </div>
 
-              <!-- Badges & Verification Details -->
-              <div class="relative z-10 grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 text-[10px] sm:text-xs font-bold">
-                <div class="bg-amber-50 p-2 rounded-xl border border-amber-200">
-                  <span class="text-slate-500 block text-[9px] uppercase">Accreditation ID</span>
-                  <span id="tr-cert-id" class="text-orange-950 font-mono font-black">YAI-TR-MH-KOP-001</span>
+              <!-- Minimal Typographic Verification Strip -->
+              <div class="relative z-10 max-w-2xl mx-auto grid grid-cols-2 sm:grid-cols-4 divide-x divide-stone-300 border-y border-stone-300 py-2 text-[10px] font-montserrat">
+                <div class="px-2">
+                  <span class="text-slate-500 block text-[8px] uppercase tracking-wider font-semibold">Accreditation ID</span>
+                  <span id="tr-cert-id" class="text-[#0b4f32] font-bold">YAI-TR-MH-KOP-001</span>
                 </div>
-                <div class="bg-amber-50 p-2 rounded-xl border border-amber-200">
-                  <span class="text-slate-500 block text-[9px] uppercase">Affiliation Status</span>
-                  <span class="text-emerald-700 font-black">Active & Authorized</span>
+                <div class="px-2">
+                  <span class="text-slate-500 block text-[8px] uppercase tracking-wider font-semibold">Affiliation Status</span>
+                  <span class="text-emerald-700 font-bold">Active &amp; Authorized</span>
                 </div>
-                <div class="bg-amber-50 p-2 rounded-xl border border-amber-200">
-                  <span class="text-slate-500 block text-[9px] uppercase">Date of Issue</span>
-                  <span id="tr-cert-date" class="text-slate-900 font-black">14-Nov-2026</span>
+                <div class="px-2">
+                  <span class="text-slate-500 block text-[8px] uppercase tracking-wider font-semibold">Date of Issue</span>
+                  <span id="tr-cert-date" class="text-slate-900 font-bold">14-Nov-2026</span>
                 </div>
-                <div class="bg-amber-50 p-2 rounded-xl border border-amber-200">
-                  <span class="text-slate-500 block text-[9px] uppercase">Valid Across</span>
-                  <span class="text-slate-900 font-black">All India (National)</span>
+                <div class="px-2">
+                  <span class="text-slate-500 block text-[8px] uppercase tracking-wider font-semibold">Jurisdiction</span>
+                  <span class="text-slate-900 font-bold">All India (National)</span>
                 </div>
               </div>
 
-              <!-- Unified Official Seal & Authorization Footer (Single Name + Official Logo) -->
-              <div class="relative z-10 pt-5 mt-3 flex items-center justify-center border-t border-amber-200/80">
-                <div class="inline-flex items-center gap-3.5 sm:gap-4 bg-amber-50/90 border-2 border-amber-400/80 rounded-2xl px-5 sm:px-7 py-3 shadow-md">
-                  <!-- Academy Official Logo -->
-                  <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white p-0.5 border-2 border-amber-500 shadow-sm flex items-center justify-center overflow-hidden flex-shrink-0">
-                    <img src="logo.png" alt="Yoddha Academy India Logo" class="w-full h-full object-cover">
+              <!-- Clean Signature Footer matching Ref 1 -->
+              <div class="relative z-10 pt-4 max-w-xl mx-auto grid grid-cols-2 gap-8 items-end">
+                <div class="text-center">
+                  <div class="h-7 border-b border-[#0b4f32] flex items-end justify-center pb-1 font-montserrat text-[11px] font-bold text-slate-800">
+                    Registered Branch Seal
                   </div>
-                  <!-- Official Authorization Single Authority Text -->
-                  <div class="text-left">
-                    <div class="text-xs sm:text-base font-black font-rajdhani text-orange-950 uppercase tracking-wider">
-                      YODDHA ACADEMY INDIA AUTHORIZED
-                    </div>
-                    <div class="text-[9.5px] sm:text-xs font-bold text-amber-900">
-                      Central Directorate of Traditional Martial Arts & Defence • Govt. Regd.
-                    </div>
-                    <div class="text-[8.5px] sm:text-[9.5px] text-slate-600 font-mono">
-                      Accredited Master Instructor Certification • Valid Across All India (National)
-                    </div>
+                  <p class="font-montserrat text-[9px] font-bold uppercase tracking-[0.2em] text-[#0b4f32] pt-1.5">DATE &amp; ACCREDITATION</p>
+                </div>
+                <div class="text-center">
+                  <div class="h-7 border-b border-[#0b4f32] flex items-end justify-center pb-0.5 font-great-vibes text-2xl text-slate-900">
+                    Central Directorate
                   </div>
+                  <p class="font-montserrat text-[9px] font-bold uppercase tracking-[0.14em] text-[#0b4f32] pt-1.5">YODDHA ACADEMY INDIA AUTHORIZED</p>
                 </div>
               </div>
 
@@ -10786,7 +10816,7 @@ lucide.createIcons();
       const trnEl = document.getElementById('dl-modal-stu-trainer');
       const brnEl = document.getElementById('dl-modal-stu-branch');
 
-      if (nameEl) nameEl.innerText = s.studentName;
+      if (nameEl) nameEl.innerText = typeof formatCertificateScriptName === 'function' ? formatCertificateScriptName(s.studentName) : s.studentName;
       if (idEl) idEl.innerText = s.studentId;
       if (lvlEl) lvlEl.innerText = levelName + " (" + currLevel + "/10 Stars)";
       if (trnEl) trnEl.innerText = "Trainer: " + (s.trainerName || s.trainerId || 'YAI Ustad');
@@ -13418,7 +13448,7 @@ const iconBox = document.getElementById('exam-banner-icon-box');
       const dateEl = document.getElementById('cert-date-issued');
       const sigEl = document.getElementById('cert-trainer-sig');
 
-      if (nameEl) nameEl.innerText = s.studentName;
+      if (nameEl) nameEl.innerText = typeof formatCertificateScriptName === 'function' ? formatCertificateScriptName(s.studentName) : s.studentName;
       if (idEl) idEl.innerText = s.studentId;
       if (branchEl) branchEl.innerText = s.city ? `${s.city} Training Center` : (s.state ? `${s.state} Branch` : 'Central Training Center');
       if (aiEl) aiEl.innerText = `${aiScore} / 50`;
@@ -13519,7 +13549,55 @@ const iconBox = document.getElementById('exam-banner-icon-box');
       ctx.restore();
     }
 
-    // 14B. Download High-Resolution Student Promotion Certificate (PNG) - Spacious & Top Logo
+    // Helper: Convert uppercase names to graceful Title Case for calligraphic script font
+    function formatCertificateScriptName(rawName) {
+      const clean = String(rawName || '').trim().replace(/\s+/g, ' ');
+      if (!clean) return 'Honored Recipient';
+      return clean.split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()).join(' ');
+    }
+
+    // Helper: Ensure Cinzel, Montserrat & Great Vibes web fonts are ready before Canvas rendering
+    function ensureCertificateFontsLoaded(callback) {
+      let done = false;
+      const finish = () => {
+        if (!done) {
+          done = true;
+          callback();
+        }
+      };
+      try {
+        if (typeof document !== 'undefined' && document.fonts && typeof document.fonts.load === 'function') {
+          Promise.all([
+            document.fonts.load('700 84px "Cinzel"'),
+            document.fonts.load('700 84px "Montserrat"'),
+            document.fonts.load('500 24px "Montserrat"'),
+            document.fonts.load('400 108px "Great Vibes"'),
+            document.fonts.ready
+          ]).then(finish).catch(finish);
+          setTimeout(finish, 900);
+          return;
+        }
+      } catch (e) {}
+      finish();
+    }
+
+    // Helper: Fit script name smoothly onto horizontal rule without overflow
+    function drawCertificateScriptName(ctx, displayName, cx, y, maxWidth, startPx, color) {
+      let size = startPx;
+      ctx.fillStyle = color || '#0f172a';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'alphabetic';
+      ctx.font = '400 ' + size + 'px "Great Vibes", Georgia, cursive';
+      while (ctx.measureText(displayName).width > maxWidth && size > 64) {
+        size -= 4;
+        ctx.font = '400 ' + size + 'px "Great Vibes", Georgia, cursive';
+      }
+      ctx.fillText(displayName, cx, y);
+      return Math.min(maxWidth, ctx.measureText(displayName).width);
+    }
+
+    // 14B. Download High-Resolution Student Promotion Certificate (PNG)
+    // Level Certificate Design: Crisp White + Charcoal & Yoddha Crimson S-Curves + Top-Left Gold Medallion
     function downloadStudentPromotionCertificatePng() {
       if (!lastGeneratedCertStudent) {
         alert("No certificate data available to download.");
@@ -13541,241 +13619,308 @@ const iconBox = document.getElementById('exam-banner-icon-box');
         btn.innerHTML = '<i data-lucide="loader-2" class="w-4 h-4 animate-spin text-white"></i><span>Generating Certificate...</span>';
       }
 
-      getAcademyLogoImage(function(logoImg) {
-        const canvas = document.createElement('canvas');
-        canvas.width = 2100;
-        canvas.height = 1485;
-        const ctx = canvas.getContext('2d');
-        const W = canvas.width;
-        const H = canvas.height;
+      ensureCertificateFontsLoaded(function() {
+        getAcademyLogoImage(function(logoImg) {
+          const canvas = document.createElement('canvas');
+          canvas.width = 2100;
+          canvas.height = 1485;
+          const ctx = canvas.getContext('2d');
+          const W = canvas.width;
+          const H = canvas.height;
 
-        // 1. Parchment Background
-        const bgGrad = ctx.createLinearGradient(0, 0, W, H);
-        bgGrad.addColorStop(0, '#fefdfa');
-        bgGrad.addColorStop(0.5, '#ffffff');
-        bgGrad.addColorStop(1, '#fef9ee');
-        ctx.fillStyle = bgGrad;
-        ctx.fillRect(0, 0, W, H);
+          // 1. Clean Pure White Gallery Canvas
+          const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+          bgGrad.addColorStop(0, '#ffffff');
+          bgGrad.addColorStop(0.5, '#fcfcfd');
+          bgGrad.addColorStop(1, '#f8fafc');
+          ctx.fillStyle = bgGrad;
+          ctx.fillRect(0, 0, W, H);
 
-        // 2. Double Royal Border Frame (Wide and Balanced)
-        ctx.strokeStyle = '#7c2d12';
-        ctx.lineWidth = 16;
-        ctx.strokeRect(36, 36, W - 72, H - 72);
-
-        ctx.strokeStyle = '#d97706';
-        ctx.lineWidth = 4;
-        ctx.strokeRect(54, 54, W - 108, H - 108);
-
-        ctx.strokeStyle = '#f59e0b';
-        ctx.lineWidth = 2;
-        ctx.setLineDash([10, 8]);
-        ctx.strokeRect(66, 66, W - 132, H - 132);
-        ctx.setLineDash([]);
-
-        // Corner Ornaments
-        const cornerSize = 46;
-        const drawCorner = (cx, cy, flipX, flipY) => {
-          ctx.save();
-          ctx.translate(cx, cy);
-          ctx.scale(flipX, flipY);
-          ctx.fillStyle = '#b45309';
+          // 2. Left Sweeping Obsidian Charcoal & Yoddha Crimson S-Curves
+          ctx.fillStyle = '#151b26';
           ctx.beginPath();
           ctx.moveTo(0, 0);
-          ctx.lineTo(cornerSize, 0);
-          ctx.lineTo(0, cornerSize);
+          ctx.lineTo(135, 0);
+          ctx.quadraticCurveTo(45, 420, 165, 860);
+          ctx.quadraticCurveTo(280, 1240, 740, H);
+          ctx.lineTo(0, H);
           ctx.closePath();
           ctx.fill();
-          ctx.restore();
-        };
-        drawCorner(70, 70, 1, 1);
-        drawCorner(W - 70, 70, -1, 1);
-        drawCorner(70, H - 70, 1, -1);
-        drawCorner(W - 70, H - 70, -1, -1);
 
-        // 3. Watermark
-        ctx.save();
-        ctx.fillStyle = 'rgba(194, 65, 12, 0.035)';
-        ctx.font = '900 240px Rajdhani, Arial, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText('YODDHA', W / 2, H / 2);
-        ctx.restore();
+          const crimsonLeft = ctx.createLinearGradient(0, 260, 700, H);
+          crimsonLeft.addColorStop(0, '#b91c1c');
+          crimsonLeft.addColorStop(0.55, '#89110f');
+          crimsonLeft.addColorStop(1, '#680d0b');
+          ctx.fillStyle = crimsonLeft;
+          ctx.beginPath();
+          ctx.moveTo(0, 170);
+          ctx.quadraticCurveTo(38, 620, 215, 1020);
+          ctx.quadraticCurveTo(355, 1320, 740, H);
+          ctx.lineTo(540, H);
+          ctx.quadraticCurveTo(235, 1310, 115, 960);
+          ctx.quadraticCurveTo(18, 610, 0, 290);
+          ctx.closePath();
+          ctx.fill();
 
-        // 4. OFFICIAL LOGO AT THE TOP - Authentic Academy Crest
-        drawCircularLogoBadge(ctx, logoImg, W / 2, 135, 55);
+          // 3. Right Sweeping Obsidian Charcoal & Yoddha Crimson S-Curves
+          ctx.fillStyle = '#151b26';
+          ctx.beginPath();
+          ctx.moveTo(1360, 0);
+          ctx.lineTo(W, 0);
+          ctx.lineTo(W, H);
+          ctx.lineTo(1965, H);
+          ctx.quadraticCurveTo(2055, 1065, 1935, 625);
+          ctx.quadraticCurveTo(1820, 245, 1360, 0);
+          ctx.closePath();
+          ctx.fill();
 
-        // 5. Header Badge Pill (Under Logo)
-        ctx.fillStyle = '#ea580c';
-        drawCanvasRoundRect(ctx, W / 2 - 380, 204, 760, 36, 18, true, false);
-        ctx.fillStyle = '#ffffff';
-        ctx.font = '900 15px Rajdhani, Arial, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText('GOVT. REGD. NATIONAL MARTIAL ARTS TRAINING COUNCIL', W / 2, 222);
+          const crimsonRight = ctx.createLinearGradient(1360, 0, W, 1220);
+          crimsonRight.addColorStop(0, '#680d0b');
+          crimsonRight.addColorStop(0.45, '#89110f');
+          crimsonRight.addColorStop(1, '#b91c1c');
+          ctx.fillStyle = crimsonRight;
+          ctx.beginPath();
+          ctx.moveTo(1360, 0);
+          ctx.lineTo(1560, 0);
+          ctx.quadraticCurveTo(1865, 175, 1985, 525);
+          ctx.quadraticCurveTo(2082, 875, W, 1195);
+          ctx.lineTo(W, 1315);
+          ctx.quadraticCurveTo(2062, 865, 1885, 465);
+          ctx.quadraticCurveTo(1745, 165, 1360, 0);
+          ctx.closePath();
+          ctx.fill();
 
-        // 6. Academy Master Title (Grand & Wide)
-        ctx.fillStyle = '#431407';
-        ctx.font = '900 74px Rajdhani, Arial, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText('YODDHA ACADEMY INDIA', W / 2, 296);
+          // Subtle inner hairline frame inside safe white zone
+          ctx.strokeStyle = 'rgba(15, 23, 42, 0.08)';
+          ctx.lineWidth = 2;
+          ctx.strokeRect(48, 48, W - 96, H - 96);
 
-        ctx.fillStyle = '#9a3412';
-        ctx.font = '800 20px Arial, sans-serif';
-        ctx.fillText('ALL INDIA TRADITIONAL MARTIAL ARTS & SPORTS TRAINING ACADEMY', W / 2, 338);
+          // 4. Top-Left Gold Medallion Ribbon Seal (Ref 2 Signature Placement)
+          const sealCx = 320;
+          const sealCy = 250;
+          ctx.fillStyle = '#151b26';
+          ctx.beginPath();
+          ctx.moveTo(sealCx - 46, sealCy + 42);
+          ctx.lineTo(sealCx - 74, sealCy + 170);
+          ctx.lineTo(sealCx - 30, sealCy + 140);
+          ctx.lineTo(sealCx - 8, sealCy + 170);
+          ctx.closePath();
+          ctx.fill();
 
-        // Gold Accent Divider Line (1200px Wide)
-        ctx.strokeStyle = '#d97706';
-        ctx.lineWidth = 3;
-        ctx.beginPath();
-        ctx.moveTo(W / 2 - 600, 364);
-        ctx.lineTo(W / 2 + 600, 364);
-        ctx.stroke();
+          ctx.fillStyle = '#89110f';
+          ctx.beginPath();
+          ctx.moveTo(sealCx + 46, sealCy + 42);
+          ctx.lineTo(sealCx + 74, sealCy + 170);
+          ctx.lineTo(sealCx + 30, sealCy + 140);
+          ctx.lineTo(sealCx + 8, sealCy + 170);
+          ctx.closePath();
+          ctx.fill();
 
-        ctx.fillStyle = '#b45309';
-        ctx.beginPath();
-        ctx.arc(W / 2, 364, 6.5, 0, Math.PI * 2);
-        ctx.fill();
+          ctx.fillStyle = '#b45309';
+          ctx.beginPath();
+          for (let i = 0; i < 40; i++) {
+            const ang = (Math.PI * i) / 20 - Math.PI / 2;
+            const r = i % 2 === 0 ? 92 : 78;
+            const px = sealCx + Math.cos(ang) * r;
+            const py = sealCy + Math.sin(ang) * r;
+            if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+          }
+          ctx.closePath();
+          ctx.fill();
 
-        // 7. Certificate Title Banner Pill (Spacious 1420px Wide)
-        ctx.fillStyle = '#fff7ed';
-        drawCanvasRoundRect(ctx, W / 2 - 710, 394, 1420, 52, 26, true, true, '#fdba74', 2.5);
-        ctx.fillStyle = '#c2410c';
-        ctx.font = '900 34px Rajdhani, Arial, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText('CERTIFICATE OF LEVEL PROMOTION & SKILL EXCELLENCE', W / 2, 420);
+          const goldGrad = ctx.createLinearGradient(sealCx - 70, sealCy - 70, sealCx + 70, sealCy + 70);
+          goldGrad.addColorStop(0, '#fef08a');
+          goldGrad.addColorStop(0.5, '#eab308');
+          goldGrad.addColorStop(1, '#a16207');
+          ctx.fillStyle = goldGrad;
+          ctx.beginPath();
+          ctx.arc(sealCx, sealCy, 72, 0, Math.PI * 2);
+          ctx.fill();
 
-        // 8. Recipient Certification Intro
-        ctx.fillStyle = '#475569';
-        ctx.font = 'italic 24px Georgia, serif';
-        ctx.fillText('This is to officially certify that', W / 2, 495);
+          ctx.fillStyle = '#151b26';
+          ctx.beginPath();
+          ctx.arc(sealCx, sealCy, 56, 0, Math.PI * 2);
+          ctx.fill();
 
-        // 9. Student Full Name (Large & Regal)
-        ctx.fillStyle = '#0f172a';
-        ctx.font = '900 74px Rajdhani, Arial, sans-serif';
-        ctx.fillText(s.studentName.toUpperCase(), W / 2, 568);
+          ctx.strokeStyle = '#fde047';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(sealCx, sealCy, 50, 0, Math.PI * 2);
+          ctx.stroke();
 
-        // Golden Underline
-        ctx.strokeStyle = '#f59e0b';
-        ctx.lineWidth = 4.5;
-        const sWidth = ctx.measureText(s.studentName.toUpperCase()).width;
-        ctx.beginPath();
-        ctx.moveTo(W / 2 - (sWidth / 2) - 60, 584);
-        ctx.lineTo(W / 2 + (sWidth / 2) + 60, 584);
-        ctx.stroke();
+          ctx.fillStyle = '#fde047';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.font = '700 13px Montserrat, Arial, sans-serif';
+          ctx.fillText('YODDHA', sealCx, sealCy - 20);
+          ctx.font = '800 22px Cinzel, Georgia, serif';
+          ctx.fillText('LVL ' + targetLvl, sealCx, sealCy + 2);
+          ctx.font = '700 11px Montserrat, Arial, sans-serif';
+          ctx.fillText('MERIT', sealCx, sealCy + 24);
 
-        // 10. Student ID & Training Branch
-        ctx.fillStyle = '#9a3412';
-        ctx.font = '800 26px Rajdhani, Arial, sans-serif';
-        ctx.fillText('STUDENT ID: ' + s.studentId + '   •   BRANCH: ' + branch.toUpperCase(), W / 2, 630);
-
-        // 11. Commendation / Legal Recognition Text (Broad & Legible Spanning 1600px)
-        ctx.fillStyle = '#334155';
-        ctx.font = '600 22px Arial, sans-serif';
-        ctx.fillText('has successfully fulfilled all Traditional Martial Arts training requirements and cleared the Official Practical Examination', W / 2, 684);
-        ctx.fillText('with distinguished merit under the syllabus, grading standards, and testing authority of Yoddha Academy India.', W / 2, 718);
-
-        // 12. Exam Score Matrix (3 Wide Cards Spanning 1640px!)
-        const scoreBoxY = 770;
-        const scoreBoxW = 520;
-        const scoreBoxH = 140;
-        const gap = 40;
-
-        const drawScoreBox = (x, label, scoreVal, scoreColor) => {
-          ctx.fillStyle = '#fffbeb';
-          drawCanvasRoundRect(ctx, x, scoreBoxY, scoreBoxW, scoreBoxH, 18, true, true, '#fde68a', 2.5);
-          ctx.fillStyle = '#64748b';
-          ctx.font = '800 16px Arial, sans-serif';
+          // 5. Top-Center Academy Crest & Minimal Wordmark
+          drawCircularLogoBadge(ctx, logoImg, W / 2, 132, 52);
+          ctx.fillStyle = '#89110f';
+          ctx.font = '700 24px Montserrat, Arial, sans-serif';
           ctx.textAlign = 'center';
           ctx.textBaseline = 'alphabetic';
-          ctx.fillText(label.toUpperCase(), x + scoreBoxW / 2, scoreBoxY + 40);
-          ctx.fillStyle = scoreColor;
-          ctx.font = '900 50px Rajdhani, Arial, sans-serif';
-          ctx.fillText(scoreVal, x + scoreBoxW / 2, scoreBoxY + 108);
-        };
+          ctx.fillText('Y O D D H A   A C A D E M Y   I N D I A', W / 2, 224);
 
-        const startX = W / 2 - (scoreBoxW * 1.5 + gap);
-        drawScoreBox(startX, 'AI Practical Score', aiScore + ' / 50', '#ea580c');
-        drawScoreBox(startX + scoreBoxW + gap, 'Certified Trainer Score', trainerScore + ' / 50', '#b45309');
-        drawScoreBox(startX + (scoreBoxW + gap) * 2, 'Grand Total Score', totalScore + ' / 100', '#047857');
+          // 6. Sleek Modern Certificate Heading (Ref 2 Typography)
+          ctx.fillStyle = '#0f172a';
+          ctx.font = '700 88px Montserrat, Arial, sans-serif';
+          ctx.fillText('CERTIFICATE', W / 2, 332);
 
-        // 13. Official Promotion Pill (Broad & Striking 1100px Wide)
-        ctx.fillStyle = '#ea580c';
-        drawCanvasRoundRect(ctx, W / 2 - 550, 936, 1100, 58, 29, true, false);
-        ctx.fillStyle = '#ffffff';
-        ctx.font = '900 28px Rajdhani, Arial, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText('OFFICIALLY PROMOTED & CERTIFIED: ' + targetLvlName.toUpperCase(), W / 2, 965);
+          ctx.fillStyle = '#475569';
+          ctx.font = '500 24px Montserrat, Arial, sans-serif';
+          ctx.fillText('OF LEVEL PROMOTION & SKILL EXCELLENCE', W / 2, 376);
 
-        // 14. Central Signature & Authorization Footer (Spacious & Regal)
-        const sigLineY = 1115;
-        const sigLineW = 560;
-        const sigLineX = (W - sigLineW) / 2;
+          // Thin Crimson Center Accent Divider
+          ctx.strokeStyle = '#89110f';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(W / 2 - 140, 404);
+          ctx.lineTo(W / 2 + 140, 404);
+          ctx.stroke();
 
-        ctx.strokeStyle = '#0f172a';
-        ctx.lineWidth = 2.5;
-        ctx.beginPath();
-        ctx.moveTo(sigLineX, sigLineY);
-        ctx.lineTo(sigLineX + sigLineW, sigLineY);
-        ctx.stroke();
+          // 7. Recipient Section (Calligraphic Script Name)
+          ctx.fillStyle = '#64748b';
+          ctx.font = '600 19px Montserrat, Arial, sans-serif';
+          ctx.fillText('PROUDLY PRESENTED TO', W / 2, 476);
 
-        // Signature Image or Placeholder
-        const sigImgEl = document.getElementById('stu-cert-signature-img');
-        if (sigImgEl && sigImgEl.src && !sigImgEl.classList.contains('hidden') && sigImgEl.complete) {
-          try {
-            ctx.drawImage(sigImgEl, W / 2 - 140, 1025, 280, 85);
-          } catch(e) {
-            ctx.fillStyle = '#1e293b';
-            ctx.font = 'italic bold 34px Georgia, serif';
+          const scriptStudentName = formatCertificateScriptName(s.studentName);
+          const nameW = drawCertificateScriptName(ctx, scriptStudentName, W / 2, 586, 1220, 118, '#0f172a');
+
+          ctx.strokeStyle = '#1e293b';
+          ctx.lineWidth = 2.5;
+          const ruleHalfW = Math.max(360, Math.min(540, nameW / 2 + 70));
+          ctx.beginPath();
+          ctx.moveTo(W / 2 - ruleHalfW, 608);
+          ctx.lineTo(W / 2 + ruleHalfW, 608);
+          ctx.stroke();
+
+          // Student ID & Training Center
+          ctx.fillStyle = '#89110f';
+          ctx.font = '700 21px Montserrat, Arial, sans-serif';
+          ctx.fillText('STUDENT ID: ' + s.studentId + '   •   BRANCH: ' + branch.toUpperCase(), W / 2, 654);
+
+          // Clean Narrative Paragraph
+          ctx.fillStyle = '#475569';
+          ctx.font = '500 21px Montserrat, Arial, sans-serif';
+          ctx.fillText('has successfully fulfilled all Traditional Martial Arts training requirements and cleared the Official Practical Examination', W / 2, 712);
+          ctx.fillText('with distinguished merit under the syllabus, grading standards, and testing authority of Yoddha Academy India.', W / 2, 746);
+
+          // 8. Sleek Executive 4-Column Typographic Score Strip (No Clutter)
+          const stripW = 1280;
+          const stripH = 122;
+          const stripX = (W - stripW) / 2;
+          const stripY = 805;
+          ctx.fillStyle = '#f8fafc';
+          drawCanvasRoundRect(ctx, stripX, stripY, stripW, stripH, 16, true, true, '#e2e8f0', 2);
+
+          const cols = [
+            { label: 'AI PRACTICAL', val: aiScore + ' / 50', color: '#89110f' },
+            { label: 'TRAINER SCORE', val: trainerScore + ' / 50', color: '#0f172a' },
+            { label: 'GRAND TOTAL', val: totalScore + ' / 100', color: '#047857' },
+            { label: 'PROMOTED RANK', val: targetLvlName.toUpperCase(), color: '#89110f' }
+          ];
+          const colW = stripW / 4;
+          cols.forEach((col, i) => {
+            const cx = stripX + colW * i + colW / 2;
+            if (i > 0) {
+              ctx.strokeStyle = '#e2e8f0';
+              ctx.lineWidth = 2;
+              ctx.beginPath();
+              ctx.moveTo(stripX + colW * i, stripY + 22);
+              ctx.lineTo(stripX + colW * i, stripY + stripH - 22);
+              ctx.stroke();
+            }
+            ctx.fillStyle = '#64748b';
             ctx.textAlign = 'center';
-            ctx.fillText('Authorized Signatory', W / 2, 1095);
-          }
-        } else {
-          ctx.fillStyle = '#1e293b';
-          ctx.font = 'italic bold 34px Georgia, serif';
+            ctx.textBaseline = 'alphabetic';
+            ctx.font = '700 14px Montserrat, Arial, sans-serif';
+            ctx.fillText(col.label, cx, stripY + 42);
+
+            ctx.fillStyle = col.color;
+            let fSize = i === 3 ? 23 : 36;
+            ctx.font = '800 ' + fSize + 'px Montserrat, Arial, sans-serif';
+            while (ctx.measureText(col.val).width > colW - 26 && fSize > 14) {
+              fSize -= 2;
+              ctx.font = '800 ' + fSize + 'px Montserrat, Arial, sans-serif';
+            }
+            ctx.fillText(col.val, cx, stripY + 92);
+          });
+
+          // 9. Clean Dual Bottom Signature Footer (Left Date • Right Official Signatory)
+          const footLineY = 1175;
+          const leftSigX = W / 2 - 360;
+          const rightSigX = W / 2 + 360;
+          const lineHalf = 220;
+
+          ctx.strokeStyle = '#1e293b';
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.moveTo(leftSigX - lineHalf, footLineY);
+          ctx.lineTo(leftSigX + lineHalf, footLineY);
+          ctx.moveTo(rightSigX - lineHalf, footLineY);
+          ctx.lineTo(rightSigX + lineHalf, footLineY);
+          ctx.stroke();
+
+          ctx.fillStyle = '#0f172a';
+          ctx.font = '700 24px Montserrat, Arial, sans-serif';
           ctx.textAlign = 'center';
-          ctx.fillText('Authorized Signatory', W / 2, 1095);
-        }
+          ctx.fillText(examDate, leftSigX, footLineY - 24);
+          ctx.fillStyle = '#64748b';
+          ctx.font = '700 15px Montserrat, Arial, sans-serif';
+          ctx.fillText('DATE OF PROMOTION & RECORD', leftSigX, footLineY + 34);
 
-        // Title & Authority below signature line
-        ctx.textAlign = 'center';
-        ctx.fillStyle = '#451a03';
-        ctx.font = '900 34px Rajdhani, Arial, sans-serif';
-        ctx.fillText('YODDHA ACADEMY INDIA AUTHORIZED', W / 2, 1162);
-
-        ctx.fillStyle = '#9a3412';
-        ctx.font = '800 20px Arial, sans-serif';
-        ctx.fillText('Founder & Grandmaster • Central Directorate of Traditional Martial Arts & Defence', W / 2, 1196);
-
-        ctx.fillStyle = '#64748b';
-        ctx.font = '700 17px Arial, sans-serif';
-        ctx.fillText('Date: ' + examDate + '   •   Accredited Examination & Belt Promotion Authority', W / 2, 1228);
-
-        // 15. Bottom Authenticity Strip
-        ctx.fillStyle = '#94a3b8';
-        ctx.font = '600 15px Arial, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText('Certified Official Level Promotion Document • Issued by Yoddha Academy India • Verify at https://yoddhaacademyindia.github.io/', W / 2, 1405);
-
-        // 16. Trigger High-Res Download
-        canvas.toBlob(blob => {
-          if (btn) {
-            btn.disabled = false;
-            btn.innerHTML = '<i data-lucide="download" class="w-4 h-4"></i><span>Download Certificate (PNG)</span>';
-            if (window.lucide) window.lucide.createIcons();
+          const sigImgEl = document.getElementById('stu-cert-signature-img');
+          if (sigImgEl && sigImgEl.src && !sigImgEl.classList.contains('hidden') && sigImgEl.complete) {
+            try {
+              ctx.drawImage(sigImgEl, rightSigX - 135, footLineY - 94, 270, 82);
+            } catch (e) {
+              ctx.fillStyle = '#0f172a';
+              ctx.font = '400 48px "Great Vibes", Georgia, cursive';
+              ctx.fillText('Authorized Signatory', rightSigX, footLineY - 18);
+            }
+          } else {
+            ctx.fillStyle = '#0f172a';
+            ctx.font = '400 48px "Great Vibes", Georgia, cursive';
+            ctx.fillText('Authorized Signatory', rightSigX, footLineY - 18);
           }
-          if (!blob) {
-            alert("Could not generate certificate image.");
-            return;
-          }
-          const a = document.createElement('a');
-          a.href = URL.createObjectURL(blob);
-          a.download = 'YAI_Level_' + targetLvl + '_Certificate_' + s.studentId + '.png';
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
-        }, 'image/png');
+
+          ctx.fillStyle = '#89110f';
+          ctx.font = '800 18px Montserrat, Arial, sans-serif';
+          ctx.fillText('YODDHA ACADEMY INDIA AUTHORIZED', rightSigX, footLineY + 34);
+          ctx.fillStyle = '#64748b';
+          ctx.font = '600 14px Montserrat, Arial, sans-serif';
+          ctx.fillText('Founder & Grandmaster • Central Directorate', rightSigX, footLineY + 60);
+
+          // 10. Clean Bottom Authenticity Strip
+          ctx.fillStyle = '#64748b';
+          ctx.font = '600 14px Montserrat, Arial, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('Certified Official Level Promotion Document • Issued by Yoddha Academy India • Verify at https://yoddhaacademyindia.github.io/', W / 2, 1425);
+
+          // 11. Trigger High-Res Download
+          canvas.toBlob(blob => {
+            if (btn) {
+              btn.disabled = false;
+              btn.innerHTML = '<i data-lucide="download" class="w-4 h-4"></i><span>Download Certificate (PNG Image)</span>';
+              if (window.lucide) window.lucide.createIcons();
+            }
+            if (!blob) {
+              alert("Could not generate certificate image.");
+              return;
+            }
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'YAI_Level_' + targetLvl + '_Certificate_' + s.studentId + '.png';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+          }, 'image/png');
+        });
       });
     }
 
@@ -13828,8 +13973,8 @@ const iconBox = document.getElementById('exam-banner-icon-box');
       const isBronze = /BRONZE/i.test(medalText);
 
       // Ribbon tails
-      const ribbonA = tier === 'National' ? '#991b1b' : (tier === 'State' ? '#1e3a8a' : '#c2410c');
-      const ribbonB = tier === 'National' ? '#d97706' : (tier === 'State' ? '#2563eb' : '#ea580c');
+      const ribbonA = tier === 'National' ? '#111317' : (tier === 'State' ? '#0f2954' : '#9a3412');
+      const ribbonB = tier === 'National' ? '#b48a1e' : (tier === 'State' ? '#1d4ed8' : '#d95d14');
       ctx.fillStyle = ribbonA;
       ctx.beginPath();
       ctx.moveTo(cx - 42, cy + 40);
@@ -13849,10 +13994,10 @@ const iconBox = document.getElementById('exam-banner-icon-box');
       ctx.fill();
 
       // Starburst rosette outer seal
-      const spikes = 22;
+      const spikes = 24;
       const outerR = 88;
-      const innerR = 74;
-      ctx.fillStyle = isSilver ? '#64748b' : (isBronze ? '#9a3412' : '#d97706');
+      const innerR = 76;
+      ctx.fillStyle = isSilver ? '#64748b' : (isBronze ? '#9a3412' : '#b4861c');
       ctx.beginPath();
       for (let i = 0; i < spikes * 2; i++) {
         const ang = (Math.PI * i) / spikes - Math.PI / 2;
@@ -13866,41 +14011,46 @@ const iconBox = document.getElementById('exam-banner-icon-box');
       ctx.fill();
 
       // Metallic disc gradient
-      const discGrad = ctx.createRadialGradient(cx - 20, cy - 20, 8, cx, cy, 68);
+      const discGrad = ctx.createLinearGradient(cx - 66, cy - 66, cx + 66, cy + 66);
       if (isSilver) {
         discGrad.addColorStop(0, '#f8fafc');
-        discGrad.addColorStop(0.55, '#cbd5e1');
+        discGrad.addColorStop(0.5, '#cbd5e1');
         discGrad.addColorStop(1, '#64748b');
       } else if (isBronze) {
         discGrad.addColorStop(0, '#fed7aa');
-        discGrad.addColorStop(0.55, '#d97706');
+        discGrad.addColorStop(0.5, '#d97706');
         discGrad.addColorStop(1, '#7c2d12');
       } else {
         discGrad.addColorStop(0, '#fef9c3');
-        discGrad.addColorStop(0.5, '#facc15');
-        discGrad.addColorStop(1, '#b45309');
+        discGrad.addColorStop(0.5, '#eab308');
+        discGrad.addColorStop(1, '#9a6f14');
       }
       ctx.fillStyle = discGrad;
       ctx.beginPath();
       ctx.arc(cx, cy, 66, 0, Math.PI * 2);
       ctx.fill();
 
-      ctx.strokeStyle = '#ffffff';
-      ctx.lineWidth = 3;
+      ctx.fillStyle = tier === 'National' ? '#111317' : (tier === 'State' ? '#0f2954' : '#431407');
       ctx.beginPath();
-      ctx.arc(cx, cy, 56, 0, Math.PI * 2);
+      ctx.arc(cx, cy, 52, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.strokeStyle = '#fde68a';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.arc(cx, cy, 46, 0, Math.PI * 2);
       ctx.stroke();
 
       // Center Seal Text
-      ctx.fillStyle = isSilver ? '#0f172a' : (isBronze ? '#431407' : '#78350f');
+      ctx.fillStyle = '#fde68a';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.font = '900 18px Rajdhani, Arial, sans-serif';
+      ctx.font = '700 13px Montserrat, Arial, sans-serif';
       ctx.fillText(tier.toUpperCase(), cx, cy - 18);
-      ctx.font = '900 22px Rajdhani, Arial, sans-serif';
-      ctx.fillText(isGold ? 'GOLD' : (isSilver ? 'SILVER' : (isBronze ? 'BRONZE' : 'HONOR')), cx, cy + 5);
-      ctx.font = '800 13px Arial, sans-serif';
-      ctx.fillText('OFFICIAL SEAL', cx, cy + 28);
+      ctx.font = '800 20px Cinzel, Georgia, serif';
+      ctx.fillText(isGold ? 'GOLD' : (isSilver ? 'SILVER' : (isBronze ? 'BRONZE' : 'HONOR')), cx, cy + 3);
+      ctx.font = '700 11px Montserrat, Arial, sans-serif';
+      ctx.fillText('OFFICIAL SEAL', cx, cy + 25);
       ctx.restore();
     }
 
@@ -13913,282 +14063,554 @@ const iconBox = document.getElementById('exam-banner-icon-box');
       const W = canvas.width;
       const H = canvas.height;
 
-      const themes = {
-        District: {
-          bg0: '#fffdf9', bg1: '#ffffff', bg2: '#ffedd5',
-          outerBorder: '#9a3412', midBorder: '#ea580c', innerDash: '#f59e0b',
-          cornerFill: '#c2410c', watermark: 'rgba(234, 88, 12, 0.04)', watermarkText: 'DISTRICT CHAMPION',
-          councilPillBg: '#ea580c', councilLabel: 'YODDHA ACADEMY INDIA • DISTRICT MARTIAL ARTS COUNCIL',
-          titleMainColor: '#431407', subtitleColor: '#9a3412', dividerColor: '#ea580c',
-          bannerBg: '#fff7ed', bannerBorder: '#fb923c', bannerText: '#c2410c',
-          bannerTitle: 'DISTRICT CHAMPIONSHIP CERTIFICATE OF EXCELLENCE',
-          metaColor: '#9a3412', cardBg: '#fff7ed', cardBorder: '#fdba74', cardAccent: '#ea580c',
-          rankPillBg: '#ea580c', rankPillText: '#ffffff'
-        },
-        State: {
-          bg0: '#f8fafc', bg1: '#ffffff', bg2: '#dbeafe',
-          outerBorder: '#0f172a', midBorder: '#d97706', innerDash: '#2563eb',
-          cornerFill: '#1e3a8a', watermark: 'rgba(30, 58, 138, 0.04)', watermarkText: 'STATE CHAMPIONSHIP',
-          councilPillBg: '#1e3a8a', councilLabel: 'YODDHA ACADEMY INDIA • STATE CHAMPIONSHIP FEDERATION',
-          titleMainColor: '#0f172a', subtitleColor: '#1e40af', dividerColor: '#d97706',
-          bannerBg: '#1e3a8a', bannerBorder: '#d97706', bannerText: '#fde68a',
-          bannerTitle: 'STATE LEVEL CHAMPIONSHIP HONOR CERTIFICATE',
-          metaColor: '#1e3a8a', cardBg: '#eff6ff', cardBorder: '#93c5fd', cardAccent: '#1e3a8a',
-          rankPillBg: '#1e3a8a', rankPillText: '#fde68a'
-        },
-        National: {
-          bg0: '#fffcf5', bg1: '#ffffff', bg2: '#fee2e2',
-          outerBorder: '#7f1d1d', midBorder: '#d97706', innerDash: '#b91c1c',
-          cornerFill: '#7f1d1d', watermark: 'rgba(127, 29, 29, 0.04)', watermarkText: 'ALL INDIA NATIONAL',
-          councilPillBg: '#7f1d1d', councilLabel: 'ALL INDIA NATIONAL LATHI-KATHI & MARTIAL ARTS COUNCIL',
-          titleMainColor: '#450a0a', subtitleColor: '#991b1b', dividerColor: '#d97706',
-          bannerBg: '#f59e0b', bannerBorder: '#7f1d1d', bannerText: '#450a0a',
-          bannerTitle: 'NATIONAL LEVEL CERTIFICATE OF TRIUMPH & HONOR',
-          metaColor: '#7f1d1d', cardBg: '#fffbeb', cardBorder: '#f59e0b', cardAccent: '#991b1b',
-          rankPillBg: '#7f1d1d', rankPillText: '#fde68a'
-        }
+      const toTitleName = (raw) => {
+        const clean = String(raw || '').trim().replace(/\s+/g, ' ');
+        if (!clean) return 'Yoddha Warrior';
+        return clean.split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()).join(' ');
       };
-      const t = themes[tier] || themes.District;
 
-      // 1. Background
-      const bgGrad = ctx.createLinearGradient(0, 0, W, H);
-      bgGrad.addColorStop(0, t.bg0);
-      bgGrad.addColorStop(0.5, t.bg1);
-      bgGrad.addColorStop(1, t.bg2);
-      ctx.fillStyle = bgGrad;
-      ctx.fillRect(0, 0, W, H);
-
-      // Tier-specific side sash or tricolor heritage top/bottom ribbon
-      if (tier === 'State') {
-        ctx.fillStyle = '#1e3a8a';
-        ctx.fillRect(72, 72, 24, H - 144);
-        ctx.fillRect(W - 96, 72, 24, H - 144);
-        ctx.fillStyle = '#d97706';
-        ctx.fillRect(98, 72, 7, H - 144);
-        ctx.fillRect(W - 105, 72, 7, H - 144);
-      } else if (tier === 'National') {
-        // Subtle Tricolor Heritage Crown Bar along top & bottom inside border
-        const barW = (W - 180) / 3;
-        ctx.fillStyle = '#f97316';
-        ctx.fillRect(90, 74, barW, 10);
-        ctx.fillRect(90, H - 84, barW, 10);
-        ctx.fillStyle = '#f8fafc';
-        ctx.fillRect(90 + barW, 74, barW, 10);
-        ctx.fillRect(90 + barW, H - 84, barW, 10);
-        ctx.fillStyle = '#15803d';
-        ctx.fillRect(90 + barW * 2, 74, barW, 10);
-        ctx.fillRect(90 + barW * 2, H - 84, barW, 10);
-      } else {
-        // District Saffron diagonal corner accent stripes
-        ctx.fillStyle = 'rgba(234, 88, 12, 0.14)';
-        ctx.beginPath();
-        ctx.moveTo(66, 66); ctx.lineTo(250, 66); ctx.lineTo(66, 250); ctx.closePath(); ctx.fill();
-        ctx.beginPath();
-        ctx.moveTo(W - 66, H - 66); ctx.lineTo(W - 250, H - 66); ctx.lineTo(W - 66, H - 250); ctx.closePath(); ctx.fill();
-      }
-
-      // 2. Royal Multi-Layer Border Frame
-      ctx.strokeStyle = t.outerBorder;
-      ctx.lineWidth = tier === 'National' ? 18 : 16;
-      ctx.strokeRect(36, 36, W - 72, H - 72);
-
-      ctx.strokeStyle = t.midBorder;
-      ctx.lineWidth = 5;
-      ctx.strokeRect(56, 56, W - 112, H - 112);
-
-      ctx.strokeStyle = t.innerDash;
-      ctx.lineWidth = 2;
-      ctx.setLineDash([12, 8]);
-      ctx.strokeRect(68, 68, W - 136, H - 136);
-      ctx.setLineDash([]);
-
-      // Corner ornaments
-      const drawCorner = (cx, cy, fx, fy) => {
-        ctx.save();
-        ctx.translate(cx, cy);
-        ctx.scale(fx, fy);
-        ctx.fillStyle = t.cornerFill;
-        ctx.beginPath();
-        ctx.moveTo(0, 0); ctx.lineTo(52, 0); ctx.lineTo(0, 52); ctx.closePath(); ctx.fill();
-        ctx.fillStyle = '#f59e0b';
-        ctx.beginPath();
-        ctx.arc(16, 16, 5, 0, Math.PI * 2); ctx.fill();
-        ctx.restore();
-      };
-      drawCorner(70, 70, 1, 1);
-      drawCorner(W - 70, 70, -1, 1);
-      drawCorner(70, H - 70, 1, -1);
-      drawCorner(W - 70, H - 70, -1, -1);
-
-      // 3. Watermark
-      ctx.save();
-      ctx.fillStyle = t.watermark;
-      ctx.font = '900 175px Rajdhani, Arial, sans-serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(t.watermarkText, W / 2, H / 2 + 20);
-      ctx.restore();
-
-      // 4. Official Top Crest Logo
-      drawCircularLogoBadge(ctx, logoImg, W / 2, 140, 56);
-
-      // 5. Council Header Pill
-      ctx.fillStyle = t.councilPillBg;
-      drawCanvasRoundRect(ctx, W / 2 - 420, 210, 840, 38, 19, true, false);
-      ctx.fillStyle = '#ffffff';
-      ctx.font = '900 15px Rajdhani, Arial, sans-serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(t.councilLabel, W / 2, 229);
-
-      // 6. Academy Master Title
-      ctx.fillStyle = t.titleMainColor;
-      ctx.font = '900 72px Rajdhani, Arial, sans-serif';
-      ctx.fillText('YODDHA ACADEMY INDIA', W / 2, 302);
-
-      ctx.fillStyle = t.subtitleColor;
-      ctx.font = '800 20px Arial, sans-serif';
-      ctx.fillText('ALL INDIA TRADITIONAL MARTIAL ARTS & LATHI-KATHI FEDERATION', W / 2, 344);
-
-      ctx.strokeStyle = t.dividerColor;
-      ctx.lineWidth = 3;
-      ctx.beginPath();
-      ctx.moveTo(W / 2 - 600, 370);
-      ctx.lineTo(W / 2 + 600, 370);
-      ctx.stroke();
-
-      // 7. Main Tier Certificate Title Banner Pill
-      ctx.fillStyle = t.bannerBg;
-      drawCanvasRoundRect(ctx, W / 2 - 720, 398, 1440, 54, 27, true, true, t.bannerBorder, 3);
-      ctx.fillStyle = t.bannerText;
-      ctx.font = '900 32px Rajdhani, Arial, sans-serif';
-      ctx.fillText(t.bannerTitle, W / 2, 425);
-
-      // 8. Recipient Certification Text
-      ctx.fillStyle = '#475569';
-      ctx.font = 'italic 24px Georgia, serif';
-      ctx.fillText('This is to proudly certify that Warrior', W / 2, 496);
-
-      // 9. Student Name
-      const stuName = String(student.studentName || student.name || 'YODDHA WARRIOR').toUpperCase();
-      ctx.fillStyle = '#0f172a';
-      ctx.font = '900 72px Rajdhani, Arial, sans-serif';
-      ctx.fillText(stuName, W / 2, 568);
-
-      ctx.strokeStyle = t.midBorder;
-      ctx.lineWidth = 4.5;
-      const nameW = Math.min(1200, ctx.measureText(stuName).width);
-      ctx.beginPath();
-      ctx.moveTo(W / 2 - nameW / 2 - 55, 586);
-      ctx.lineTo(W / 2 + nameW / 2 + 55, 586);
-      ctx.stroke();
-
+      const rawStudentName = student.studentName || student.name || 'Yoddha Warrior';
+      const scriptStudentName = toTitleName(rawStudentName);
       const branch = student.city ? (student.city + ' Training Center') : (student.state ? (student.state + ' Branch') : 'Central Training Center');
-      ctx.fillStyle = t.metaColor;
-      ctx.font = '800 25px Rajdhani, Arial, sans-serif';
-      ctx.fillText('STUDENT ID: ' + (student.studentId || 'YAI-STU') + '   •   BRANCH: ' + branch.toUpperCase(), W / 2, 632);
-
-      // 10. Tournament & Medal Details Summary + Commendation
       const tournTitle = String(rec.title || 'Yoddha Academy Championship').trim();
       const discipline = String(rec.category || 'Traditional Lathi-Kathi').trim();
       const medalText = cleanMedalLabel(rec.achievement);
       const dateStr = String(rec.date || rec.year || new Date().getFullYear()).trim();
       const certNo = String(rec.certificate || ('YAI-' + tier.toUpperCase().slice(0, 4) + '-' + String(Date.now()).slice(-5))).trim();
 
-      ctx.fillStyle = '#334155';
-      ctx.font = '600 22px Arial, sans-serif';
-      ctx.fillText('has demonstrated extraordinary skill, valour, and traditional martial discipline in the official ' + tier + ' Level Championship', W / 2, 686);
-      ctx.fillText('"' + tournTitle + '" and earned distinguished honors as recorded in the official registry.', W / 2, 720);
-
-      // 11. 3 Championship Info Boxes (shifted slightly left so Right Metallic Seal shines cleanly!)
-      const boxY = 772;
-      const boxW = 460;
-      const boxH = 142;
-      const boxGap = 28;
-      const groupStartX = 180;
-
-      const drawInfoBox = (x, label, valueText, accentCol) => {
-        ctx.fillStyle = t.cardBg;
-        drawCanvasRoundRect(ctx, x, boxY, boxW, boxH, 18, true, true, t.cardBorder, 2.5);
-        ctx.fillStyle = '#64748b';
-        ctx.font = '800 15px Arial, sans-serif';
+      const drawScriptRecipient = (cx, y, maxW, startSize, color) => {
+        let size = startSize;
+        ctx.fillStyle = color;
         ctx.textAlign = 'center';
         ctx.textBaseline = 'alphabetic';
-        ctx.fillText(label.toUpperCase(), x + boxW / 2, boxY + 40);
-
-        ctx.fillStyle = accentCol;
-        let fontSize = 30;
-        ctx.font = '900 ' + fontSize + 'px Rajdhani, Arial, sans-serif';
-        let txt = valueText.toUpperCase();
-        while (ctx.measureText(txt).width > boxW - 32 && fontSize > 18) {
-          fontSize -= 2;
-          ctx.font = '900 ' + fontSize + 'px Rajdhani, Arial, sans-serif';
+        ctx.font = '400 ' + size + 'px "Great Vibes", Georgia, cursive';
+        while (ctx.measureText(scriptStudentName).width > maxW && size > 64) {
+          size -= 4;
+          ctx.font = '400 ' + size + 'px "Great Vibes", Georgia, cursive';
         }
-        ctx.fillText(txt, x + boxW / 2, boxY + 100);
+        ctx.fillText(scriptStudentName, cx, y);
+        return Math.min(maxW, ctx.measureText(scriptStudentName).width);
       };
 
-      drawInfoBox(groupStartX, 'Championship Level', tier + ' Level (' + dateStr + ')', t.cardAccent);
-      drawInfoBox(groupStartX + boxW + boxGap, 'Event / Discipline', discipline, '#0f172a');
-      drawInfoBox(groupStartX + (boxW + boxGap) * 2, 'Medal / Honour Won', medalText, '#b45309');
-
-      // Right Side Vector Metallic Championship Rosette Seal
-      drawChampionshipMedalSeal(ctx, W - 245, 845, medalText, tier);
-
-      // 12. Official Award Pill Banner
-      ctx.fillStyle = t.rankPillBg;
-      drawCanvasRoundRect(ctx, W / 2 - 580, 948, 1160, 56, 28, true, false);
-      ctx.fillStyle = t.rankPillText;
-      ctx.font = '900 28px Rajdhani, Arial, sans-serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(tier.toUpperCase() + ' LEVEL CHAMPIONSHIP AWARD  •  ' + medalText, W / 2, 976);
-
-      // 13. Central Signature & Authorization Block (Same clean layout as Level E-Pramanpatra)
-      const sigLineY = 1135;
-      const sigLineW = 560;
-      const sigLineX = (W - sigLineW) / 2;
-
-      ctx.strokeStyle = '#0f172a';
-      ctx.lineWidth = 2.5;
-      ctx.beginPath();
-      ctx.moveTo(sigLineX, sigLineY);
-      ctx.lineTo(sigLineX + sigLineW, sigLineY);
-      ctx.stroke();
-
-      const sigImgEl = document.getElementById('stu-cert-signature-img');
-      if (sigImgEl && sigImgEl.src && !sigImgEl.classList.contains('hidden') && sigImgEl.complete) {
-        try {
-          ctx.drawImage(sigImgEl, W / 2 - 140, 1045, 280, 85);
-        } catch (e) {
-          ctx.fillStyle = '#1e293b';
-          ctx.font = 'italic bold 34px Georgia, serif';
-          ctx.textAlign = 'center';
-          ctx.fillText('Authorized Signatory', W / 2, 1112);
+      const drawSignatureImageOrScript = (sigX, lineY, inkColor) => {
+        const sigImgEl = typeof document !== 'undefined' ? document.getElementById('stu-cert-signature-img') : null;
+        if (sigImgEl && sigImgEl.src && sigImgEl.classList && !sigImgEl.classList.contains('hidden') && sigImgEl.complete) {
+          try {
+            ctx.drawImage(sigImgEl, sigX - 135, lineY - 94, 270, 82);
+            return;
+          } catch (e) {}
         }
-      } else {
-        ctx.fillStyle = '#1e293b';
-        ctx.font = 'italic bold 34px Georgia, serif';
+        ctx.fillStyle = inkColor;
+        ctx.font = '400 46px "Great Vibes", Georgia, cursive';
         ctx.textAlign = 'center';
-        ctx.fillText('Authorized Signatory', W / 2, 1112);
+        ctx.textBaseline = 'alphabetic';
+        ctx.fillText('Authorized Signatory', sigX, lineY - 18);
+      };
+
+      if (tier === 'National') {
+        // =========================================================================
+        // NATIONAL DESIGN (Ref 3 Luxury Obsidian Black & 24K Gold + Satin Light Rays)
+        // =========================================================================
+        const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+        bgGrad.addColorStop(0, '#e8eaef');
+        bgGrad.addColorStop(0.45, '#ffffff');
+        bgGrad.addColorStop(1, '#e4e7ee');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, W, H);
+
+        // Translucent Satin Diagonal Light Rays (Bottom-Left to Top-Right)
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.55)';
+        ctx.beginPath();
+        ctx.moveTo(0, H - 310); ctx.lineTo(W - 320, 0); ctx.lineTo(W - 80, 0); ctx.lineTo(0, H - 90); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.42)';
+        ctx.beginPath();
+        ctx.moveTo(220, H); ctx.lineTo(W, 240); ctx.lineTo(W, 430); ctx.lineTo(440, H); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.35)';
+        ctx.beginPath();
+        ctx.moveTo(640, H); ctx.lineTo(W, 560); ctx.lineTo(W, 690); ctx.lineTo(800, H); ctx.closePath(); ctx.fill();
+
+        // Subtle matte fine border
+        ctx.strokeStyle = 'rgba(17, 19, 23, 0.14)';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(44, 44, W - 88, H - 88);
+
+        // Top-Left Obsidian Sweep + 24K Metallic Gold Crescent Accent
+        const goldGrad = ctx.createLinearGradient(0, 0, 560, 480);
+        goldGrad.addColorStop(0, '#9a6f14');
+        goldGrad.addColorStop(0.5, '#f6d878');
+        goldGrad.addColorStop(1, '#b8861d');
+
+        ctx.fillStyle = goldGrad;
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(740, 0);
+        ctx.quadraticCurveTo(320, 120, 0, 520);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = '#111317';
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(680, 0);
+        ctx.quadraticCurveTo(280, 96, 0, 455);
+        ctx.closePath();
+        ctx.fill();
+
+        // Bottom-Right Obsidian Sweep + 24K Metallic Gold Crescent Accent
+        ctx.fillStyle = goldGrad;
+        ctx.beginPath();
+        ctx.moveTo(W, H);
+        ctx.lineTo(W - 740, H);
+        ctx.quadraticCurveTo(W - 320, H - 120, W, H - 520);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = '#111317';
+        ctx.beginPath();
+        ctx.moveTo(W, H);
+        ctx.lineTo(W - 680, H);
+        ctx.quadraticCurveTo(W - 280, H - 96, W, H - 455);
+        ctx.closePath();
+        ctx.fill();
+
+        // Top Center Crest + Academy Title
+        drawCircularLogoBadge(ctx, logoImg, W / 2, 130, 48);
+        ctx.fillStyle = '#111827';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'alphabetic';
+        ctx.font = '700 22px Cinzel, Georgia, serif';
+        ctx.fillText('YODDHA ACADEMY INDIA', W / 2, 218);
+
+        // Regal Serif Title (Ref 3 exact styling)
+        ctx.fillStyle = '#111827';
+        ctx.font = '800 92px Cinzel, Georgia, serif';
+        ctx.fillText('CERTIFICATE', W / 2, 328);
+
+        ctx.fillStyle = '#1f2937';
+        ctx.font = '700 23px Montserrat, Arial, sans-serif';
+        ctx.fillText('NATIONAL LEVEL CERTIFICATE OF TRIUMPH & HONOR', W / 2, 372);
+
+        // Recipient Intro & Flowing Script Name
+        ctx.fillStyle = '#374151';
+        ctx.font = '600 19px Montserrat, Arial, sans-serif';
+        ctx.fillText('PROUDLY PRESENTED TO', W / 2, 462);
+
+        const nameW = drawScriptRecipient(W / 2, 578, 1300, 120, '#111827');
+
+        ctx.strokeStyle = '#111827';
+        ctx.lineWidth = 2.5;
+        const ruleW = Math.max(400, Math.min(580, nameW / 2 + 80));
+        ctx.beginPath();
+        ctx.moveTo(W / 2 - ruleW, 600);
+        ctx.lineTo(W / 2 + ruleW, 600);
+        ctx.stroke();
+
+        ctx.fillStyle = '#9a6f14';
+        ctx.font = '700 20px Montserrat, Arial, sans-serif';
+        ctx.fillText('STUDENT ID: ' + (student.studentId || 'YAI-STU') + '   •   BRANCH: ' + branch.toUpperCase(), W / 2, 646);
+
+        // Concise All-India Championship Citation
+        ctx.fillStyle = '#1f2937';
+        ctx.font = '700 22px Montserrat, Arial, sans-serif';
+        ctx.fillText(medalText + '  •  ' + discipline.toUpperCase(), W / 2, 706);
+
+        ctx.fillStyle = '#374151';
+        ctx.font = '500 21px Montserrat, Arial, sans-serif';
+        ctx.fillText('Awarded for exemplary skill, discipline, and valour in the All-India National Championship', W / 2, 756);
+        ctx.fillText('"' + tournTitle + '" organized under the Central Authority of Yoddha Academy India.', W / 2, 790);
+
+        // Bottom 3-Column Balance (Date Left • Gold Laurel Seal Center • Authorized Signature Right)
+        const footY = 1140;
+        const leftX = 480;
+        const rightX = W - 480;
+
+        ctx.strokeStyle = '#111827';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(leftX - 200, footY); ctx.lineTo(leftX + 200, footY);
+        ctx.moveTo(rightX - 200, footY); ctx.lineTo(rightX + 200, footY);
+        ctx.stroke();
+
+        ctx.fillStyle = '#111827';
+        ctx.textAlign = 'center';
+        ctx.font = '700 22px Montserrat, Arial, sans-serif';
+        ctx.fillText(dateStr, leftX, footY - 24);
+        ctx.fillStyle = '#4b5563';
+        ctx.font = '700 15px Montserrat, Arial, sans-serif';
+        ctx.fillText('DATE  •  CERT: ' + certNo, leftX, footY + 34);
+
+        drawChampionshipMedalSeal(ctx, W / 2, footY - 26, medalText, 'National');
+
+        drawSignatureImageOrScript(rightX, footY, '#111827');
+        ctx.fillStyle = '#111827';
+        ctx.font = '800 17px Montserrat, Arial, sans-serif';
+        ctx.fillText('YODDHA ACADEMY INDIA AUTHORIZED', rightX, footY + 34);
+        ctx.fillStyle = '#4b5563';
+        ctx.font = '600 14px Montserrat, Arial, sans-serif';
+        ctx.fillText('Founder & Grandmaster • Signature', rightX, footY + 58);
+
+        // Whisper-thin Tricolor National Strip at Footer
+        const triW = 360;
+        ctx.fillStyle = '#f97316';
+        ctx.fillRect(W / 2 - triW / 2, 1384, triW / 3, 5);
+        ctx.fillStyle = '#cbd5e1';
+        ctx.fillRect(W / 2 - triW / 6, 1384, triW / 3, 5);
+        ctx.fillStyle = '#15803d';
+        ctx.fillRect(W / 2 + triW / 6, 1384, triW / 3, 5);
+
+        ctx.fillStyle = '#4b5563';
+        ctx.font = '600 14px Montserrat, Arial, sans-serif';
+        ctx.fillText('Official National Championship Award Document • Verify at https://yoddhaacademyindia.github.io/', W / 2, 1422);
+
+      } else if (tier === 'State') {
+        // =========================================================================
+        // STATE DESIGN (Royal Sapphire Navy & Satin Champagne Gold Sweeping Arcs)
+        // =========================================================================
+        const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+        bgGrad.addColorStop(0, '#f3f7fd');
+        bgGrad.addColorStop(0.5, '#ffffff');
+        bgGrad.addColorStop(1, '#eaf1fb');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, W, H);
+
+        // Soft Diagonal Satin Light Sheen across Center
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.72)';
+        ctx.beginPath();
+        ctx.moveTo(180, 0); ctx.lineTo(440, 0); ctx.lineTo(W, H - 300); ctx.lineTo(W, H - 40); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = 'rgba(219, 234, 254, 0.35)';
+        ctx.beginPath();
+        ctx.moveTo(0, 320); ctx.lineTo(0, 560); ctx.lineTo(W - 440, H); ctx.lineTo(W - 180, H); ctx.closePath(); ctx.fill();
+
+        // Fine Sapphire-Gold Architectural Border
+        ctx.strokeStyle = 'rgba(15, 41, 84, 0.18)';
+        ctx.lineWidth = 2.5;
+        ctx.strokeRect(44, 44, W - 88, H - 88);
+
+        const stateGold = ctx.createLinearGradient(1200, 0, W, 520);
+        stateGold.addColorStop(0, '#b5892e');
+        stateGold.addColorStop(0.5, '#fde68a');
+        stateGold.addColorStop(1, '#d4af37');
+
+        // Top-Right Sweeping Sapphire & Satin Gold Wave Arc
+        ctx.fillStyle = stateGold;
+        ctx.beginPath();
+        ctx.moveTo(W, 0);
+        ctx.lineTo(W - 760, 0);
+        ctx.quadraticCurveTo(W - 310, 130, W, 560);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = '#0f2954';
+        ctx.beginPath();
+        ctx.moveTo(W, 0);
+        ctx.lineTo(W - 695, 0);
+        ctx.quadraticCurveTo(W - 265, 102, W, 490);
+        ctx.closePath();
+        ctx.fill();
+
+        // Bottom-Left Sweeping Sapphire & Satin Gold Wave Arc
+        ctx.fillStyle = stateGold;
+        ctx.beginPath();
+        ctx.moveTo(0, H);
+        ctx.lineTo(760, H);
+        ctx.quadraticCurveTo(310, H - 130, 0, H - 560);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = '#0f2954';
+        ctx.beginPath();
+        ctx.moveTo(0, H);
+        ctx.lineTo(695, H);
+        ctx.quadraticCurveTo(265, H - 102, 0, H - 490);
+        ctx.closePath();
+        ctx.fill();
+
+        // Top-Left Official Crest + Centered Federation Wordmark
+        drawCircularLogoBadge(ctx, logoImg, 210, 165, 56);
+
+        ctx.fillStyle = '#1e40af';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'alphabetic';
+        ctx.font = '700 22px Montserrat, Arial, sans-serif';
+        ctx.fillText('Y O D D H A   A C A D E M Y   I N D I A', W / 2, 160);
+
+        // Regal Cinzel Heading
+        ctx.fillStyle = '#0f2954';
+        ctx.font = '800 88px Cinzel, Georgia, serif';
+        ctx.fillText('CERTIFICATE', W / 2, 290);
+
+        ctx.fillStyle = '#1d4ed8';
+        ctx.font = '600 24px Montserrat, Arial, sans-serif';
+        ctx.fillText('STATE LEVEL CHAMPIONSHIP HONOR CERTIFICATE', W / 2, 336);
+
+        ctx.strokeStyle = '#d4af37';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(W / 2 - 220, 368);
+        ctx.lineTo(W / 2 + 220, 368);
+        ctx.stroke();
+
+        // Recipient Name in Great Vibes Script
+        ctx.fillStyle = '#475569';
+        ctx.font = '600 19px Montserrat, Arial, sans-serif';
+        ctx.fillText('PROUDLY PRESENTED TO', W / 2, 444);
+
+        const nameW = drawScriptRecipient(W / 2, 558, 1280, 118, '#0f172a');
+
+        ctx.strokeStyle = '#0f2954';
+        ctx.lineWidth = 2.5;
+        const ruleHalf = Math.max(380, Math.min(540, nameW / 2 + 75));
+        ctx.beginPath();
+        ctx.moveTo(W / 2 - ruleHalf, 580);
+        ctx.lineTo(W / 2 + ruleHalf, 580);
+        ctx.stroke();
+
+        ctx.fillStyle = '#1e40af';
+        ctx.font = '700 20px Montserrat, Arial, sans-serif';
+        ctx.fillText('STUDENT ID: ' + (student.studentId || 'YAI-STU') + '   •   BRANCH: ' + branch.toUpperCase(), W / 2, 626);
+
+        ctx.fillStyle = '#334155';
+        ctx.font = '500 21px Montserrat, Arial, sans-serif';
+        ctx.fillText('for demonstrating extraordinary martial skill, spirit, and sportsmanship in the Official State Level Championship', W / 2, 686);
+        ctx.fillText('"' + tournTitle + '" under the State Federation & grading council of Yoddha Academy India.', W / 2, 720);
+
+        // Clean Sleek 3-Column Honor Strip
+        const sStripW = 1320;
+        const sStripH = 114;
+        const sStripX = (W - sStripW) / 2;
+        const sStripY = 785;
+        ctx.fillStyle = '#f8fafc';
+        drawCanvasRoundRect(ctx, sStripX, sStripY, sStripW, sStripH, 14, true, true, '#bfdbfe', 2);
+
+        const sCols = [
+          { label: 'STATE TIER & YEAR', val: 'STATE LEVEL (' + dateStr + ')', color: '#0f2954' },
+          { label: 'EVENT / DISCIPLINE', val: discipline.toUpperCase(), color: '#1e40af' },
+          { label: 'MEDAL / HONOUR WON', val: medalText, color: '#b45309' }
+        ];
+        const sColW = sStripW / 3;
+        sCols.forEach((col, i) => {
+          const cx = sStripX + sColW * i + sColW / 2;
+          if (i > 0) {
+            ctx.strokeStyle = '#cbd5e1';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(sStripX + sColW * i, sStripY + 20);
+            ctx.lineTo(sStripX + sColW * i, sStripY + sStripH - 20);
+            ctx.stroke();
+          }
+          ctx.fillStyle = '#64748b';
+          ctx.textAlign = 'center';
+          ctx.font = '700 14px Montserrat, Arial, sans-serif';
+          ctx.fillText(col.label, cx, sStripY + 38);
+
+          ctx.fillStyle = col.color;
+          let fSz = 24;
+          ctx.font = '800 ' + fSz + 'px Montserrat, Arial, sans-serif';
+          while (ctx.measureText(col.val).width > sColW - 30 && fSz > 14) {
+            fSz -= 2;
+            ctx.font = '800 ' + fSz + 'px Montserrat, Arial, sans-serif';
+          }
+          ctx.fillText(col.val, cx, sStripY + 84);
+        });
+
+        // Bottom 3-Column Balance + Center State Seal
+        const footY = 1150;
+        const leftX = 480;
+        const rightX = W - 480;
+
+        ctx.strokeStyle = '#0f2954';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(leftX - 190, footY); ctx.lineTo(leftX + 190, footY);
+        ctx.moveTo(rightX - 190, footY); ctx.lineTo(rightX + 190, footY);
+        ctx.stroke();
+
+        ctx.fillStyle = '#0f2954';
+        ctx.textAlign = 'center';
+        ctx.font = '700 22px Montserrat, Arial, sans-serif';
+        ctx.fillText(dateStr, leftX, footY - 24);
+        ctx.fillStyle = '#64748b';
+        ctx.font = '700 14px Montserrat, Arial, sans-serif';
+        ctx.fillText('DATE  •  CERT: ' + certNo, leftX, footY + 34);
+
+        drawChampionshipMedalSeal(ctx, W / 2, footY - 24, medalText, 'State');
+
+        drawSignatureImageOrScript(rightX, footY, '#0f2954');
+        ctx.fillStyle = '#0f2954';
+        ctx.font = '800 17px Montserrat, Arial, sans-serif';
+        ctx.fillText('YODDHA ACADEMY INDIA AUTHORIZED', rightX, footY + 34);
+        ctx.fillStyle = '#64748b';
+        ctx.font = '600 14px Montserrat, Arial, sans-serif';
+        ctx.fillText('State Directorate & Chief Examiner', rightX, footY + 58);
+
+        ctx.fillStyle = '#64748b';
+        ctx.font = '600 14px Montserrat, Arial, sans-serif';
+        ctx.fillText('Official State Championship Honor Document • Issued by Yoddha Academy India • Verify at https://yoddhaacademyindia.github.io/', W / 2, 1420);
+
+      } else {
+        // =========================================================================
+        // DISTRICT DESIGN (Midnight Navy & Burnished Saffron Copper Chevrons)
+        // =========================================================================
+        const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+        bgGrad.addColorStop(0, '#fdfcf9');
+        bgGrad.addColorStop(0.5, '#ffffff');
+        bgGrad.addColorStop(1, '#faf6ee');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, W, H);
+
+        // Clean inner cream frame border
+        ctx.strokeStyle = '#dfd7c5';
+        ctx.lineWidth = 2.5;
+        ctx.strokeRect(48, 48, W - 96, H - 96);
+
+        // Top-Left Midnight Navy + Saffron Copper Architectural Chevron
+        const copperGrad = ctx.createLinearGradient(0, 0, 480, 480);
+        copperGrad.addColorStop(0, '#b45309');
+        copperGrad.addColorStop(0.5, '#f59e0b');
+        copperGrad.addColorStop(1, '#c2410c');
+
+        ctx.fillStyle = '#1b2432';
+        ctx.beginPath();
+        ctx.moveTo(0, 0); ctx.lineTo(540, 0); ctx.lineTo(0, 540); ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = copperGrad;
+        ctx.beginPath();
+        ctx.moveTo(0, 435); ctx.lineTo(435, 0); ctx.lineTo(505, 0); ctx.lineTo(0, 505); ctx.closePath();
+        ctx.fill();
+
+        // Bottom-Right Midnight Navy + Saffron Copper Architectural Chevron
+        ctx.fillStyle = '#1b2432';
+        ctx.beginPath();
+        ctx.moveTo(W, H); ctx.lineTo(W - 540, H); ctx.lineTo(W, H - 540); ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = copperGrad;
+        ctx.beginPath();
+        ctx.moveTo(W, H - 435); ctx.lineTo(W - 435, H); ctx.lineTo(W - 505, H); ctx.lineTo(W, H - 505); ctx.closePath();
+        ctx.fill();
+
+        // Top-Center Official Crest + Top-Right Metallic Medal Seal
+        drawCircularLogoBadge(ctx, logoImg, W / 2, 132, 50);
+        drawChampionshipMedalSeal(ctx, W - 260, 235, medalText, 'District');
+
+        ctx.fillStyle = '#c2410c';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'alphabetic';
+        ctx.font = '700 22px Montserrat, Arial, sans-serif';
+        ctx.fillText('Y O D D H A   A C A D E M Y   I N D I A', W / 2, 224);
+
+        // Bold Modern Geometric Heading
+        ctx.fillStyle = '#1b2432';
+        ctx.font = '800 88px Montserrat, Arial, sans-serif';
+        ctx.fillText('CERTIFICATE', W / 2, 330);
+
+        ctx.fillStyle = '#c2410c';
+        ctx.font = '600 24px Montserrat, Arial, sans-serif';
+        ctx.fillText('DISTRICT CHAMPIONSHIP CERTIFICATE OF EXCELLENCE', W / 2, 376);
+
+        ctx.strokeStyle = '#ea580c';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(W / 2 - 180, 406);
+        ctx.lineTo(W / 2 + 180, 406);
+        ctx.stroke();
+
+        // Recipient Script Name
+        ctx.fillStyle = '#64748b';
+        ctx.font = '600 19px Montserrat, Arial, sans-serif';
+        ctx.fillText('PROUDLY PRESENTED TO', W / 2, 480);
+
+        const nameW = drawScriptRecipient(W / 2, 594, 1280, 118, '#111827');
+
+        ctx.strokeStyle = '#1b2432';
+        ctx.lineWidth = 2.5;
+        const ruleHalf = Math.max(380, Math.min(540, nameW / 2 + 75));
+        ctx.beginPath();
+        ctx.moveTo(W / 2 - ruleHalf, 616);
+        ctx.lineTo(W / 2 + ruleHalf, 616);
+        ctx.stroke();
+
+        ctx.fillStyle = '#9a3412';
+        ctx.font = '700 20px Montserrat, Arial, sans-serif';
+        ctx.fillText('STUDENT ID: ' + (student.studentId || 'YAI-STU') + '   •   BRANCH: ' + branch.toUpperCase(), W / 2, 662);
+
+        ctx.fillStyle = '#334155';
+        ctx.font = '500 21px Montserrat, Arial, sans-serif';
+        ctx.fillText('for remarkable dedication, martial spirit, and distinguished performance in the District Level Meet', W / 2, 722);
+        ctx.fillText('"' + tournTitle + '" certified by Yoddha Academy India District Council.', W / 2, 756);
+
+        // Minimal Lined Info Strip
+        const dStripW = 1320;
+        const dStripH = 114;
+        const dStripX = (W - dStripW) / 2;
+        const dStripY = 820;
+        ctx.fillStyle = '#fffaf4';
+        drawCanvasRoundRect(ctx, dStripX, dStripY, dStripW, dStripH, 14, true, true, '#fed7aa', 2);
+
+        const dCols = [
+          { label: 'CHAMPIONSHIP TIER', val: 'DISTRICT LEVEL (' + dateStr + ')', color: '#c2410c' },
+          { label: 'EVENT / DISCIPLINE', val: discipline.toUpperCase(), color: '#1b2432' },
+          { label: 'MEDAL / AWARD', val: medalText, color: '#b45309' }
+        ];
+        const dColW = dStripW / 3;
+        dCols.forEach((col, i) => {
+          const cx = dStripX + dColW * i + dColW / 2;
+          if (i > 0) {
+            ctx.strokeStyle = '#fed7aa';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(dStripX + dColW * i, dStripY + 20);
+            ctx.lineTo(dStripX + dColW * i, dStripY + dStripH - 20);
+            ctx.stroke();
+          }
+          ctx.fillStyle = '#64748b';
+          ctx.textAlign = 'center';
+          ctx.font = '700 14px Montserrat, Arial, sans-serif';
+          ctx.fillText(col.label, cx, dStripY + 38);
+
+          ctx.fillStyle = col.color;
+          let fSz = 24;
+          ctx.font = '800 ' + fSz + 'px Montserrat, Arial, sans-serif';
+          while (ctx.measureText(col.val).width > dColW - 30 && fSz > 14) {
+            fSz -= 2;
+            ctx.font = '800 ' + fSz + 'px Montserrat, Arial, sans-serif';
+          }
+          ctx.fillText(col.val, cx, dStripY + 84);
+        });
+
+        // Clean Left & Right Signatures Footer
+        const footY = 1175;
+        const leftX = W / 2 - 360;
+        const rightX = W / 2 + 360;
+
+        ctx.strokeStyle = '#1b2432';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(leftX - 210, footY); ctx.lineTo(leftX + 210, footY);
+        ctx.moveTo(rightX - 210, footY); ctx.lineTo(rightX + 210, footY);
+        ctx.stroke();
+
+        ctx.fillStyle = '#1b2432';
+        ctx.textAlign = 'center';
+        ctx.font = '700 22px Montserrat, Arial, sans-serif';
+        ctx.fillText(dateStr, leftX, footY - 24);
+        ctx.fillStyle = '#64748b';
+        ctx.font = '700 14px Montserrat, Arial, sans-serif';
+        ctx.fillText('CERT NO: ' + certNo + '  •  DATE ISSUED', leftX, footY + 34);
+
+        drawSignatureImageOrScript(rightX, footY, '#1b2432');
+        ctx.fillStyle = '#c2410c';
+        ctx.font = '800 17px Montserrat, Arial, sans-serif';
+        ctx.fillText('YODDHA ACADEMY INDIA AUTHORIZED', rightX, footY + 34);
+        ctx.fillStyle = '#64748b';
+        ctx.font = '600 14px Montserrat, Arial, sans-serif';
+        ctx.fillText('District Directorate • Central Verification', rightX, footY + 58);
+
+        ctx.fillStyle = '#64748b';
+        ctx.font = '600 14px Montserrat, Arial, sans-serif';
+        ctx.fillText('Official District Championship Document • Issued by Yoddha Academy India • Verify at https://yoddhaacademyindia.github.io/', W / 2, 1420);
       }
-
-      ctx.textAlign = 'center';
-      ctx.fillStyle = t.titleMainColor;
-      ctx.font = '900 34px Rajdhani, Arial, sans-serif';
-      ctx.fillText('YODDHA ACADEMY INDIA AUTHORIZED', W / 2, 1182);
-
-      ctx.fillStyle = t.subtitleColor;
-      ctx.font = '800 20px Arial, sans-serif';
-      ctx.fillText('Founder & Grandmaster • Central Directorate of Traditional Martial Arts & Defence', W / 2, 1216);
-
-      ctx.fillStyle = '#64748b';
-      ctx.font = '700 17px Arial, sans-serif';
-      ctx.fillText('Cert No: ' + certNo + '   •   Date/Year: ' + dateStr + '   •   ' + tier + ' Level Verification', W / 2, 1250);
-
-      // 14. Bottom Authenticity Strip
-      ctx.fillStyle = '#64748b';
-      ctx.font = '600 15px Arial, sans-serif';
-      ctx.fillText('Official Championship Award Certificate • Issued by Yoddha Academy India • Verify at https://yoddhaacademyindia.github.io/', W / 2, 1396);
 
       return { canvas, tier, medalText, certNo, tournTitle };
     }
@@ -14210,14 +14632,18 @@ const iconBox = document.getElementById('exam-banner-icon-box');
       if (headerEl) headerEl.textContent = `${tier} Level Championship Certificate`;
       if (tierLabelEl) tierLabelEl.textContent = `Official ${tier} Level Award • Certified & Recorded`;
 
-      getAcademyLogoImage(function (logoImg) {
-        const rendered = renderTournamentCertificateCanvas(s, rec, logoImg);
-        if (previewImg) {
-          previewImg.src = rendered.canvas.toDataURL('image/png');
-        }
-        openModal('modal-tournament-certificate');
-        if (window.lucide) window.lucide.createIcons();
-      });
+      const runPreview = () => {
+        getAcademyLogoImage(function (logoImg) {
+          const rendered = renderTournamentCertificateCanvas(s, rec, logoImg);
+          if (previewImg) {
+            previewImg.src = rendered.canvas.toDataURL('image/png');
+          }
+          openModal('modal-tournament-certificate');
+          if (window.lucide) window.lucide.createIcons();
+        });
+      };
+      if (typeof ensureCertificateFontsLoaded === 'function') ensureCertificateFontsLoaded(runPreview);
+      else runPreview();
     }
 
     function downloadTournamentCertificatePng() {
@@ -14232,26 +14658,30 @@ const iconBox = document.getElementById('exam-banner-icon-box');
         btn.innerHTML = '<i data-lucide="loader-2" class="w-4 h-4 animate-spin text-white"></i><span>Generating Certificate...</span>';
       }
 
-      getAcademyLogoImage(function (logoImg) {
-        const rendered = renderTournamentCertificateCanvas(student, record, logoImg);
-        rendered.canvas.toBlob(function (blob) {
-          if (btn) {
-            btn.disabled = false;
-            btn.innerHTML = '<i data-lucide="download" class="w-4 h-4"></i><span>Download Certificate (PNG Image)</span>';
-            if (window.lucide) window.lucide.createIcons();
-          }
-          if (!blob) {
-            alert('Could not generate championship certificate image.');
-            return;
-          }
-          const a = document.createElement('a');
-          a.href = URL.createObjectURL(blob);
-          a.download = `YAI_${tier}_Medal_Certificate_${student.studentId || 'Warrior'}.png`;
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
-        }, 'image/png');
-      });
+      const runDownload = () => {
+        getAcademyLogoImage(function (logoImg) {
+          const rendered = renderTournamentCertificateCanvas(student, record, logoImg);
+          rendered.canvas.toBlob(function (blob) {
+            if (btn) {
+              btn.disabled = false;
+              btn.innerHTML = '<i data-lucide="download" class="w-4 h-4"></i><span>Download Certificate (PNG Image)</span>';
+              if (window.lucide) window.lucide.createIcons();
+            }
+            if (!blob) {
+              alert('Could not generate championship certificate image.');
+              return;
+            }
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = `YAI_${tier}_Medal_Certificate_${student.studentId || 'Warrior'}.png`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+          }, 'image/png');
+        });
+      };
+      if (typeof ensureCertificateFontsLoaded === 'function') ensureCertificateFontsLoaded(runDownload);
+      else runDownload();
     }
 
     function printTournamentCertificate() {
@@ -14289,7 +14719,7 @@ const iconBox = document.getElementById('exam-banner-icon-box');
       if (idInput) idInput.value = s.studentId;
 
       const nameEl = document.getElementById('levelup-candidate-name');
-      if (nameEl) nameEl.innerText = s.studentName;
+      if (nameEl) nameEl.innerText = typeof formatCertificateScriptName === 'function' ? formatCertificateScriptName(s.studentName) : s.studentName;
 
       const dispIdEl = document.getElementById('levelup-candidate-display-id');
       if (dispIdEl) dispIdEl.innerText = s.studentId;
@@ -15556,7 +15986,7 @@ const iconBox = document.getElementById('exam-banner-icon-box');
       const certIdEl = document.getElementById('tr-cert-id');
       const certDateEl = document.getElementById('tr-cert-date');
 
-      if (certNameEl) certNameEl.innerText = name;
+      if (certNameEl) certNameEl.innerText = typeof formatCertificateScriptName === 'function' ? formatCertificateScriptName(name) : name;
       if (certDesigEl) certDesigEl.innerText = tr.position || 'Certified Chief Trainer & Center Head';
       if (certBranchEl) certBranchEl.innerText = `${(tr.branch || (tr.district + ' Branch')).replace(/Akhada/gi, 'Branch')}, ${tr.district || 'Kolhapur'} (${tr.state || 'Maharashtra'})`;
       if (certIdEl) certIdEl.innerText = tr.id || tr.trainerId || 'YAI-TR-MH-KOP-001';
@@ -15763,7 +16193,7 @@ const iconBox = document.getElementById('exam-banner-icon-box');
       const certNameEl = document.getElementById('tr-cert-name');
       const certDesigEl = document.getElementById('tr-cert-designation');
       const certBranchEl = document.getElementById('tr-cert-branch');
-      if (certNameEl) certNameEl.innerText = name;
+      if (certNameEl) certNameEl.innerText = typeof formatCertificateScriptName === 'function' ? formatCertificateScriptName(name) : name;
       if (certDesigEl) certDesigEl.innerText = position;
       if (certBranchEl) certBranchEl.innerText = `${branch}, ${district} (${state})`;
 
@@ -15795,230 +16225,237 @@ const iconBox = document.getElementById('exam-banner-icon-box');
         btn.innerHTML = '<i data-lucide="loader-2" class="w-4 h-4 animate-spin text-white"></i><span>⏳ Generating High-Res A4 PNG...</span>';
       }
 
-      getAcademyLogoImage(function(logoImg) {
-        const canvas = document.createElement('canvas');
-        canvas.width = 2100;
-        canvas.height = 1485;
-        const ctx = canvas.getContext('2d');
-        const W = canvas.width;
-        const H = canvas.height;
+      ensureCertificateFontsLoaded(function() {
+        getAcademyLogoImage(function(logoImg) {
+          const canvas = document.createElement('canvas');
+          canvas.width = 2100;
+          canvas.height = 1485;
+          const ctx = canvas.getContext('2d');
+          const W = canvas.width;
+          const H = canvas.height;
 
-        const trainerName = tr.fullName || tr.name || 'Certified Trainer';
-        const position = tr.position || 'Certified Chief Trainer & Center Head';
-        const branch = (tr.branch || `${tr.district || 'Kolhapur'} Branch`).replace(/Akhada/gi, 'Branch');
-        const district = tr.district || 'Kolhapur';
-        const state = tr.state || 'Maharashtra';
-        const today = new Date();
-        const dateStr = today.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+          const trainerName = tr.fullName || tr.name || 'Certified Trainer';
+          const scriptTrainerName = formatCertificateScriptName(trainerName);
+          const position = tr.position || 'Certified Chief Trainer & Center Head';
+          const branch = (tr.branch || `${tr.district || 'Kolhapur'} Branch`).replace(/Akhada/gi, 'Branch');
+          const district = tr.district || 'Kolhapur';
+          const state = tr.state || 'Maharashtra';
+          const today = new Date();
+          const dateStr = today.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
 
-        // 1. Background Parchment Texture
-        const bgGrad = ctx.createLinearGradient(0, 0, W, H);
-        bgGrad.addColorStop(0, '#fefdfa');
-        bgGrad.addColorStop(0.5, '#ffffff');
-        bgGrad.addColorStop(1, '#fef9ee');
-        ctx.fillStyle = bgGrad;
-        ctx.fillRect(0, 0, W, H);
+          // 1. Warm Ivory Parchment Background (Ref 1 Exact Palette)
+          const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+          bgGrad.addColorStop(0, '#f9f7f2');
+          bgGrad.addColorStop(0.5, '#f7f5ee');
+          bgGrad.addColorStop(1, '#f2eee4');
+          ctx.fillStyle = bgGrad;
+          ctx.fillRect(0, 0, W, H);
 
-        // 2. Heavy Royal Border Frame (Wide and Balanced)
-        ctx.strokeStyle = '#7c2d12';
-        ctx.lineWidth = 16;
-        ctx.strokeRect(36, 36, W - 72, H - 72);
+          // Fine Architectural Outer Hairline Border
+          ctx.strokeStyle = '#c8c2b4';
+          ctx.lineWidth = 3;
+          ctx.strokeRect(58, 58, W - 116, H - 116);
 
-        ctx.strokeStyle = '#d97706';
-        ctx.lineWidth = 4;
-        ctx.strokeRect(54, 54, W - 108, H - 108);
+          // 2. Emerald Green & Brushed Champagne Gold Geometric Corner Ribbons
+          const goldRibbonGrad = ctx.createLinearGradient(0, 0, W, H);
+          goldRibbonGrad.addColorStop(0, '#b8861d');
+          goldRibbonGrad.addColorStop(0.5, '#f2d982');
+          goldRibbonGrad.addColorStop(1, '#a97b19');
 
-        ctx.strokeStyle = '#f59e0b';
-        ctx.lineWidth = 2;
-        ctx.setLineDash([10, 8]);
-        ctx.strokeRect(66, 66, W - 132, H - 132);
-        ctx.setLineDash([]);
-
-        // Corner Accent Ornaments
-        const cornerSize = 46;
-        const drawCorner = (cx, cy, flipX, flipY) => {
-          ctx.save();
-          ctx.translate(cx, cy);
-          ctx.scale(flipX, flipY);
-          ctx.fillStyle = '#b45309';
+          // Top-Right Emerald + Gold Corner Ribbon
+          ctx.fillStyle = goldRibbonGrad;
           ctx.beginPath();
-          ctx.moveTo(0, 0);
-          ctx.lineTo(cornerSize, 0);
-          ctx.lineTo(0, cornerSize);
+          ctx.moveTo(960, 0);
+          ctx.lineTo(W, 0);
+          ctx.lineTo(W, 980);
+          ctx.lineTo(1920, 825);
+          ctx.lineTo(1920, 175);
+          ctx.lineTo(1115, 175);
           ctx.closePath();
           ctx.fill();
-          ctx.restore();
-        };
-        drawCorner(70, 70, 1, 1);
-        drawCorner(W - 70, 70, -1, 1);
-        drawCorner(70, H - 70, 1, -1);
-        drawCorner(W - 70, H - 70, -1, -1);
 
-        // 3. Subtle Watermark Text in Center
-        ctx.save();
-        ctx.fillStyle = 'rgba(124, 45, 18, 0.035)';
-        ctx.font = '900 240px Rajdhani, Arial, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText('YODDHA', W / 2, H / 2);
-        ctx.restore();
+          ctx.fillStyle = '#0b4f32';
+          ctx.beginPath();
+          ctx.moveTo(960, 0);
+          ctx.lineTo(W, 0);
+          ctx.lineTo(W, 980);
+          ctx.lineTo(1950, 855);
+          ctx.lineTo(1950, 145);
+          ctx.lineTo(1085, 145);
+          ctx.closePath();
+          ctx.fill();
 
-        // 4. Header Badge Pill (Top Header - No top logo, logo belongs at bottom!)
-        ctx.fillStyle = '#ea580c';
-        drawCanvasRoundRect(ctx, W / 2 - 390, 104, 780, 42, 21, true, false);
-        ctx.fillStyle = '#ffffff';
-        ctx.font = '900 15px Rajdhani, Arial, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText('GOVT. REGD. NATIONAL MARTIAL ARTS TRAINING COUNCIL', W / 2, 125);
+          // Bottom-Left Emerald + Gold Corner Ribbon
+          ctx.fillStyle = goldRibbonGrad;
+          ctx.beginPath();
+          ctx.moveTo(0, 505);
+          ctx.lineTo(0, H);
+          ctx.lineTo(1140, H);
+          ctx.lineTo(985, 1310);
+          ctx.lineTo(180, 1310);
+          ctx.lineTo(180, 660);
+          ctx.closePath();
+          ctx.fill();
 
-        // 5. Academy Master Title (Grand & Wide)
-        ctx.fillStyle = '#431407';
-        ctx.font = '900 78px Rajdhani, Arial, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText('YODDHA ACADEMY INDIA', W / 2, 210);
+          ctx.fillStyle = '#0b4f32';
+          ctx.beginPath();
+          ctx.moveTo(0, 505);
+          ctx.lineTo(0, H);
+          ctx.lineTo(1140, H);
+          ctx.lineTo(1015, 1340);
+          ctx.lineTo(150, 1340);
+          ctx.lineTo(150, 630);
+          ctx.closePath();
+          ctx.fill();
 
-        ctx.fillStyle = '#9a3412';
-        ctx.font = '800 21px Arial, sans-serif';
-        ctx.fillText('CENTRAL HEADQUARTERS • DIRECTORATE OF TRADITIONAL MARTIAL ARTS & DEFENCE', W / 2, 252);
+          // 3. Top Centered Official Academy Crest & Minimal Wordmark
+          drawCircularLogoBadge(ctx, logoImg, W / 2, 165, 60);
 
-        // Gold Accent Divider Line (1200px Wide)
-        ctx.strokeStyle = '#d97706';
-        ctx.lineWidth = 3;
-        ctx.beginPath();
-        ctx.moveTo(W / 2 - 600, 280);
-        ctx.lineTo(W / 2 + 600, 280);
-        ctx.stroke();
-
-        ctx.fillStyle = '#b45309';
-        ctx.beginPath();
-        ctx.arc(W / 2, 280, 6.5, 0, Math.PI * 2);
-        ctx.fill();
-
-        // 6. Certificate Title Banner Pill (Spacious 1480px Wide)
-        ctx.fillStyle = '#fff7ed';
-        drawCanvasRoundRect(ctx, W / 2 - 740, 313, 1480, 58, 29, true, true, '#fdba74', 2.5);
-        ctx.fillStyle = '#c2410c';
-        ctx.font = '900 36px Rajdhani, Arial, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText('CERTIFICATE OF OFFICIAL AFFILIATION & TRAINER RECOGNITION', W / 2, 342);
-
-        // 7. Recipient Introduction & Name
-        ctx.fillStyle = '#475569';
-        ctx.font = 'italic 24px Georgia, serif';
-        ctx.fillText('This official credential is proud recognition of authorization granted to', W / 2, 424);
-
-        // Recipient Full Name (Large & Regal)
-        ctx.fillStyle = '#1e293b';
-        ctx.font = '900 78px Rajdhani, Arial, sans-serif';
-        ctx.fillText(trainerName, W / 2, 502);
-
-        // Golden Underline
-        ctx.strokeStyle = '#f59e0b';
-        ctx.lineWidth = 4.5;
-        const textWidth = ctx.measureText(trainerName).width;
-        ctx.beginPath();
-        ctx.moveTo(W / 2 - (textWidth / 2) - 60, 518);
-        ctx.lineTo(W / 2 + (textWidth / 2) + 60, 518);
-        ctx.stroke();
-
-        // Designation & Branch
-        ctx.fillStyle = '#9a3412';
-        ctx.font = '800 28px Rajdhani, Arial, sans-serif';
-        ctx.fillText(`${position} • ${branch}`, W / 2, 566);
-
-        // 8. Legal Empowerment & Authorization Text (Broad Spanning 1680px)
-        ctx.fillStyle = '#334155';
-        ctx.font = '600 22px Arial, sans-serif';
-        ctx.fillText(`This is to officially certify that the above-named Master Instructor is recognized and accredited by Yoddha Academy India`, W / 2, 626);
-        ctx.fillText(`for the official branch training center at ${branch}, ${district} (${state}).`, W / 2, 660);
-        ctx.fillText(`He/She is fully empowered and authorized to impart authentic martial arts training, conduct student enrollments,`, W / 2, 696);
-        ctx.fillText(`and administer official 10-Star Level Examinations under the authority, syllabus, and rules of Yoddha Academy India.`, W / 2, 730);
-
-        // 9. Badges / Metadata Cards (4 Wide Cards Spanning 1680px!)
-        const boxY = 780;
-        const boxW = 400;
-        const boxH = 115;
-        const cardGap = 26;
-
-        const drawBadgeCard = (x, y, label, val, isAccent) => {
-          ctx.fillStyle = isAccent ? '#fffbeb' : '#f8fafc';
-          drawCanvasRoundRect(ctx, x, y, boxW, boxH, 16, true, true, '#cbd5e1', 2);
-          ctx.fillStyle = '#64748b';
-          ctx.font = '800 15px Arial, sans-serif';
+          ctx.fillStyle = '#0b4f32';
+          ctx.font = '800 34px Montserrat, Arial, sans-serif';
           ctx.textAlign = 'center';
           ctx.textBaseline = 'alphabetic';
-          ctx.fillText(label.toUpperCase(), x + boxW / 2, y + 40);
-          ctx.fillStyle = isAccent ? '#047857' : '#0f172a';
-          ctx.font = '900 27px Rajdhani, Arial, sans-serif';
-          ctx.fillText(val, x + boxW / 2, y + 86);
-        };
+          ctx.fillText('YODDHA ACADEMY INDIA', W / 2, 272);
 
-        const startCardX = (W - (boxW * 4 + cardGap * 3)) / 2;
-        drawBadgeCard(startCardX, boxY, 'Accreditation ID', tId, false);
-        drawBadgeCard(startCardX + boxW + cardGap, boxY, 'Affiliation Status', 'Active & Authorized', true);
-        drawBadgeCard(startCardX + (boxW + cardGap) * 2, boxY, 'Date of Issue', dateStr, false);
-        drawBadgeCard(startCardX + (boxW + cardGap) * 3, boxY, 'Territorial Validity', 'All India (National)', false);
+          ctx.fillStyle = '#475569';
+          ctx.font = '500 19px Montserrat, Arial, sans-serif';
+          ctx.fillText('Central Headquarters • Directorate of Traditional Martial Arts & Defence • Govt. Regd.', W / 2, 306);
 
-        // 10. OFFICIAL LOGO & GRAND AUTHORIZATION BOX AT BOTTOM - Grand 1600px Wide Box
-        const authBoxY = 945;
-        const authBoxW = 1600;
-        const authBoxH = 180;
-        const authBoxX = (W - authBoxW) / 2;
+          // 4. Clean Bold Geometric Heading (Ref 1 Exact Hierarchy)
+          ctx.fillStyle = '#0b4f32';
+          ctx.font = '800 92px Montserrat, Arial, sans-serif';
+          ctx.fillText('CERTIFICATE', W / 2, 428);
 
-        ctx.fillStyle = '#fffbeb';
-        drawCanvasRoundRect(ctx, authBoxX, authBoxY, authBoxW, authBoxH, 24, true, true, '#d97706', 3);
+          ctx.fillStyle = '#1e293b';
+          ctx.font = '600 26px Montserrat, Arial, sans-serif';
+          ctx.fillText('OF OFFICIAL AFFILIATION & TRAINER RECOGNITION', W / 2, 474);
 
-        // OFFICIAL LOGO BADGE AT THE BOTTOM
-        const sealX = authBoxX + 130;
-        const sealY = authBoxY + 90;
-        const sealRadius = 65;
-        drawCircularLogoBadge(ctx, logoImg, sealX, sealY, sealRadius);
+          // 5. Recipient Intro & Script Name
+          ctx.fillStyle = '#475569';
+          ctx.font = '600 19px Montserrat, Arial, sans-serif';
+          ctx.fillText('THIS CERTIFICATE IS TO CERTIFY THAT', W / 2, 548);
 
-        // Authorization Text inside wide box (Spacious & Regal)
-        const textX = authBoxX + 230;
-        ctx.textAlign = 'left';
-        ctx.fillStyle = '#451a03';
-        ctx.font = '900 38px Rajdhani, Arial, sans-serif';
-        ctx.fillText('YODDHA ACADEMY INDIA AUTHORIZED', textX, authBoxY + 60);
+          const nameW = drawCertificateScriptName(ctx, scriptTrainerName, W / 2, 658, 1280, 118, '#0f172a');
 
-        ctx.fillStyle = '#9a3412';
-        ctx.font = '800 22px Arial, sans-serif';
-        ctx.fillText('Central Directorate of Traditional Martial Arts & Defence • Govt. Regd.', textX, authBoxY + 102);
+          ctx.strokeStyle = '#0b4f32';
+          ctx.lineWidth = 2.5;
+          const ruleHalf = Math.max(400, Math.min(540, nameW / 2 + 80));
+          ctx.beginPath();
+          ctx.moveTo(W / 2 - ruleHalf, 680);
+          ctx.lineTo(W / 2 + ruleHalf, 680);
+          ctx.stroke();
 
-        ctx.fillStyle = '#64748b';
-        ctx.font = '700 18px Arial, sans-serif';
-        ctx.fillText('Accredited Master Instructor Certification • Valid Across All India (National)', textX, authBoxY + 142);
+          ctx.fillStyle = '#0b4f32';
+          ctx.font = '700 23px Montserrat, Arial, sans-serif';
+          ctx.fillText(`${position} • ${branch}`, W / 2, 728);
 
-        // 11. Bottom Authenticity Strip
-        ctx.fillStyle = '#94a3b8';
-        ctx.font = '600 15px Arial, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText('Certified Accreditation Document • Issued by Central Directorate of Yoddha Academy India • Verify at https://yoddhaacademyindia.github.io/', W / 2, 1405);
+          // 6. Clean Legal Authorization Statement
+          ctx.fillStyle = '#334155';
+          ctx.font = '500 21px Montserrat, Arial, sans-serif';
+          ctx.fillText(`is recognized and officially accredited by Yoddha Academy India for the official branch training center at`, W / 2, 788);
+          ctx.fillText(`${branch}, ${district} (${state}), and is empowered to impart martial arts training and conduct 10-Level Examinations.`, W / 2, 822);
 
-        // Convert to high-resolution PNG blob & trigger direct download
-        canvas.toBlob((blob) => {
-          if (btn) {
-            btn.disabled = false;
-            btn.innerHTML = '<i data-lucide="download" class="w-4 h-4"></i><span>Download A4 Certificate (PNG)</span>';
-            if (window.lucide) window.lucide.createIcons();
-          }
+          // 7. Clean Typographic 4-Column Metadata Strip (Hairline Dividers Only)
+          const stripW = 1440;
+          const stripH = 104;
+          const stripX = (W - stripW) / 2;
+          const stripY = 885;
+          ctx.strokeStyle = '#cbc4b4';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(stripX, stripY); ctx.lineTo(stripX + stripW, stripY);
+          ctx.moveTo(stripX, stripY + stripH); ctx.lineTo(stripX + stripW, stripY + stripH);
+          ctx.stroke();
 
-          if (!blob) {
-            alert('Could not generate certificate image. Please try again.');
-            return;
-          }
+          const metaCols = [
+            { label: 'ACCREDITATION ID', val: tId, color: '#0b4f32' },
+            { label: 'AFFILIATION STATUS', val: 'ACTIVE & AUTHORIZED', color: '#047857' },
+            { label: 'DATE OF ISSUE', val: dateStr.toUpperCase(), color: '#0f172a' },
+            { label: 'TERRITORIAL VALIDITY', val: 'ALL INDIA (NATIONAL)', color: '#0f172a' }
+          ];
+          const mColW = stripW / 4;
+          metaCols.forEach((col, i) => {
+            const cx = stripX + mColW * i + mColW / 2;
+            if (i > 0) {
+              ctx.strokeStyle = '#cbc4b4';
+              ctx.lineWidth = 2;
+              ctx.beginPath();
+              ctx.moveTo(stripX + mColW * i, stripY + 18);
+              ctx.lineTo(stripX + mColW * i, stripY + stripH - 18);
+              ctx.stroke();
+            }
+            ctx.fillStyle = '#64748b';
+            ctx.textAlign = 'center';
+            ctx.font = '700 14px Montserrat, Arial, sans-serif';
+            ctx.fillText(col.label, cx, stripY + 36);
 
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement('a');
-          a.href = url;
-          a.download = `YAI_Affiliation_Cert_${tId}_${trainerName.replace(/\s+/g, '_')}.png`;
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
-          URL.revokeObjectURL(url);
-        }, 'image/png');
+            ctx.fillStyle = col.color;
+            ctx.font = '700 22px Montserrat, Arial, sans-serif';
+            ctx.fillText(col.val, cx, stripY + 76);
+          });
+
+          // 8. Clean Ref 1 Bottom Signature Row + Center Emerald/Gold Seal
+          const footY = 1185;
+          const leftSigX = W / 2 - 420;
+          const rightSigX = W / 2 + 420;
+
+          ctx.strokeStyle = '#0b4f32';
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.moveTo(leftSigX - 200, footY); ctx.lineTo(leftSigX + 200, footY);
+          ctx.moveTo(rightSigX - 200, footY); ctx.lineTo(rightSigX + 200, footY);
+          ctx.stroke();
+
+          ctx.fillStyle = '#0f172a';
+          ctx.textAlign = 'center';
+          ctx.font = '700 22px Montserrat, Arial, sans-serif';
+          ctx.fillText(dateStr, leftSigX, footY - 22);
+          ctx.fillStyle = '#0b4f32';
+          ctx.font = '700 15px Montserrat, Arial, sans-serif';
+          ctx.fillText('DATE & REGISTRATION NO.', leftSigX, footY + 34);
+
+          // Subtle Gold & Emerald Official Academy Emblem in Center
+          drawCircularLogoBadge(ctx, logoImg, W / 2, footY - 12, 54);
+
+          ctx.fillStyle = '#0f172a';
+          ctx.font = '400 46px "Great Vibes", Georgia, cursive';
+          ctx.fillText('Central Directorate', rightSigX, footY - 18);
+          ctx.fillStyle = '#0b4f32';
+          ctx.font = '800 17px Montserrat, Arial, sans-serif';
+          ctx.fillText('YODDHA ACADEMY INDIA AUTHORIZED', rightSigX, footY + 34);
+          ctx.fillStyle = '#64748b';
+          ctx.font = '600 14px Montserrat, Arial, sans-serif';
+          ctx.fillText('National Martial Arts Council • Director', rightSigX, footY + 58);
+
+          // 9. Bottom Authenticity Strip
+          ctx.fillStyle = '#64748b';
+          ctx.font = '600 14px Montserrat, Arial, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('Official Accreditation Certificate • Issued by Central Directorate of Yoddha Academy India • Verify at https://yoddhaacademyindia.github.io/', W / 2, 1415);
+
+          // Convert to high-resolution PNG blob & trigger direct download
+          canvas.toBlob((blob) => {
+            if (btn) {
+              btn.disabled = false;
+              btn.innerHTML = '<i data-lucide="download" class="w-4 h-4"></i><span>Download A4 Certificate (PNG)</span>';
+              if (window.lucide) window.lucide.createIcons();
+            }
+
+            if (!blob) {
+              alert('Could not generate certificate image. Please try again.');
+              return;
+            }
+
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `YAI_Affiliation_Cert_${tId}_${trainerName.replace(/\s+/g, '_')}.png`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+          }, 'image/png');
+        });
       });
     }
 
