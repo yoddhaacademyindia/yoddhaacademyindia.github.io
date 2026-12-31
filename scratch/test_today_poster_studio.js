@@ -196,7 +196,7 @@ vm.runInContext(todayCode, sandbox);
   assert.strictEqual(drawLog.height, 1350);
   assert(drawLog.texts.includes('YODDHA ACADEMY MUMBAI'), 'Missing branch district footer');
   assert(drawLog.imageDraws.filter(d => d.src === 'logo.png').some(l => l.alpha < 0.2), 'Missing logo watermark');
-  assert(drawLog.imageDraws.filter(d => d.src === 'logo.png').some(l => l.alpha === 1 && l.w >= 140), 'Corner official logo should be large (>= 140px)');
+  assert(drawLog.imageDraws.filter(d => d.src === 'logo.png').some(l => l.alpha === 1 && l.w >= 108 && l.w <= 125 && l.cropped), 'Corner official logo should be balanced (108-120px) with tight crest crop');
 
   // Fresh color theme switching check (all 10 themes)
   const all10 = ['freshAqua', 'freshMint', 'freshRainbow', 'freshPeach', 'freshRose', 'freshSky', 'freshGold', 'freshLilac', 'freshPistachio', 'freshCoral'];
