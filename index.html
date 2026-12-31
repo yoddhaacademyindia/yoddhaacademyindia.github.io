@@ -6493,9 +6493,9 @@ function setupAllAcademySheets() {
                 <p class="font-montserrat text-[9px] font-bold uppercase tracking-[0.2em] text-slate-500">DATE OF PROMOTION</p>
               </div>
               <div class="text-center space-y-1">
-                <div id="stu-cert-sig-box" class="h-14 sm:h-16 flex flex-col items-center justify-end pb-1 border-b border-slate-700">
-                  <img id="stu-cert-signature-img" src="" alt="Official Signature" class="hidden max-h-14 max-w-full object-contain">
-                  <span id="stu-cert-sig-placeholder" class="font-great-vibes text-2xl sm:text-3xl text-slate-800">
+                <div id="stu-cert-sig-box" class="h-16 sm:h-20 flex flex-col items-center justify-end pb-0.5 border-b border-slate-700">
+                  <img id="stu-cert-signature-img" src="assets/hq-signature.png" alt="Official Signature" class="max-h-16 sm:max-h-20 w-auto object-contain">
+                  <span id="stu-cert-sig-placeholder" class="hidden font-great-vibes text-2xl sm:text-3xl text-slate-800">
                     Authorized Signatory
                   </span>
                 </div>
@@ -7032,14 +7032,14 @@ function setupAllAcademySheets() {
               <!-- Clean Signature Footer matching Ref 1 -->
               <div class="relative z-10 pt-4 max-w-xl mx-auto grid grid-cols-2 gap-8 items-end">
                 <div class="text-center">
-                  <div class="h-7 border-b border-[#0b4f32] flex items-end justify-center pb-1 font-montserrat text-[11px] font-bold text-slate-800">
+                  <div class="h-14 sm:h-16 border-b border-[#0b4f32] flex items-end justify-center pb-1 font-montserrat text-[11px] font-bold text-slate-800">
                     Registered Branch Seal
                   </div>
                   <p class="font-montserrat text-[9px] font-bold uppercase tracking-[0.2em] text-[#0b4f32] pt-1.5">DATE &amp; ACCREDITATION</p>
                 </div>
                 <div class="text-center">
-                  <div class="h-7 border-b border-[#0b4f32] flex items-end justify-center pb-0.5 font-great-vibes text-2xl text-slate-900">
-                    Central Directorate
+                  <div class="h-14 sm:h-16 border-b border-[#0b4f32] flex items-end justify-center pb-0.5">
+                    <img src="assets/hq-signature.png" alt="Official Signature" class="max-h-14 sm:max-h-16 w-auto object-contain">
                   </div>
                   <p class="font-montserrat text-[9px] font-bold uppercase tracking-[0.14em] text-[#0b4f32] pt-1.5">YODDHA ACADEMY INDIA AUTHORIZED</p>
                 </div>
@@ -13503,6 +13503,31 @@ const iconBox = document.getElementById('exam-banner-icon-box');
       setTimeout(() => finish(null), 800);
     }
 
+    // Helper: Safely retrieve official HQ Transparent PNG Signature for All Certificates
+    function getOfficialSignatureImage(callback) {
+      try {
+        const imgs = Array.from(document.images || []);
+        const loaded = imgs.find(img => img.src && img.src.includes('hq-signature.png') && img.complete && img.naturalWidth > 0);
+        if (loaded) {
+          return callback(loaded);
+        }
+      } catch (e) {}
+
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      let done = false;
+      const finish = (result) => {
+        if (!done) {
+          done = true;
+          callback(result);
+        }
+      };
+      img.onload = () => finish(img);
+      img.onerror = () => finish(null);
+      img.src = 'assets/hq-signature.png';
+      setTimeout(() => finish(null), 900);
+    }
+
     // Helper: Draw Circular Logo Crest Badge with Royal Double Golden Rings
     function drawCircularLogoBadge(ctx, img, cx, cy, radius) {
       ctx.save();
@@ -13621,6 +13646,7 @@ const iconBox = document.getElementById('exam-banner-icon-box');
 
       ensureCertificateFontsLoaded(function() {
         getAcademyLogoImage(function(logoImg) {
+          getOfficialSignatureImage(function(hqSigImg) {
           const canvas = document.createElement('canvas');
           canvas.width = 2100;
           canvas.height = 1485;
@@ -13875,9 +13901,16 @@ const iconBox = document.getElementById('exam-banner-icon-box');
           ctx.fillText('DATE OF PROMOTION & RECORD', leftSigX, footLineY + 34);
 
           const sigImgEl = document.getElementById('stu-cert-signature-img');
-          if (sigImgEl && sigImgEl.src && !sigImgEl.classList.contains('hidden') && sigImgEl.complete) {
+          const sigToDraw = (hqSigImg && (hqSigImg.naturalWidth > 0 || hqSigImg.width > 0))
+            ? hqSigImg
+            : ((sigImgEl && sigImgEl.src && !sigImgEl.classList.contains('hidden') && sigImgEl.complete) ? sigImgEl : null);
+          if (sigToDraw) {
             try {
-              ctx.drawImage(sigImgEl, rightSigX - 135, footLineY - 94, 270, 82);
+              const natW = sigToDraw.naturalWidth || sigToDraw.width || 640;
+              const natH = sigToDraw.naturalHeight || sigToDraw.height || 486;
+              const drawH = 148;
+              const drawW = Math.min(340, Math.round(drawH * (natW / natH)));
+              ctx.drawImage(sigToDraw, rightSigX - drawW / 2, footLineY - drawH + 8, drawW, drawH);
             } catch (e) {
               ctx.fillStyle = '#0f172a';
               ctx.font = '400 48px "Great Vibes", Georgia, cursive';
@@ -13920,6 +13953,7 @@ const iconBox = document.getElementById('exam-banner-icon-box');
             a.click();
             document.body.removeChild(a);
           }, 'image/png');
+          });
         });
       });
     }
@@ -14054,7 +14088,7 @@ const iconBox = document.getElementById('exam-banner-icon-box');
       ctx.restore();
     }
 
-    function renderTournamentCertificateCanvas(student, rec, logoImg) {
+    function renderTournamentCertificateCanvas(student, rec, logoImg, hqSigImg) {
       const tier = detectTournamentScope(rec);
       const canvas = document.createElement('canvas');
       canvas.width = 2100;
@@ -14094,9 +14128,16 @@ const iconBox = document.getElementById('exam-banner-icon-box');
 
       const drawSignatureImageOrScript = (sigX, lineY, inkColor) => {
         const sigImgEl = typeof document !== 'undefined' ? document.getElementById('stu-cert-signature-img') : null;
-        if (sigImgEl && sigImgEl.src && sigImgEl.classList && !sigImgEl.classList.contains('hidden') && sigImgEl.complete) {
+        const sigToDraw = (hqSigImg && (hqSigImg.naturalWidth > 0 || hqSigImg.width > 0))
+          ? hqSigImg
+          : ((sigImgEl && sigImgEl.src && sigImgEl.classList && !sigImgEl.classList.contains('hidden') && sigImgEl.complete) ? sigImgEl : null);
+        if (sigToDraw) {
           try {
-            ctx.drawImage(sigImgEl, sigX - 135, lineY - 94, 270, 82);
+            const natW = sigToDraw.naturalWidth || sigToDraw.width || 640;
+            const natH = sigToDraw.naturalHeight || sigToDraw.height || 486;
+            const drawH = 148;
+            const drawW = Math.min(340, Math.round(drawH * (natW / natH)));
+            ctx.drawImage(sigToDraw, sigX - drawW / 2, lineY - drawH + 8, drawW, drawH);
             return;
           } catch (e) {}
         }
@@ -14634,12 +14675,16 @@ const iconBox = document.getElementById('exam-banner-icon-box');
 
       const runPreview = () => {
         getAcademyLogoImage(function (logoImg) {
-          const rendered = renderTournamentCertificateCanvas(s, rec, logoImg);
-          if (previewImg) {
-            previewImg.src = rendered.canvas.toDataURL('image/png');
-          }
-          openModal('modal-tournament-certificate');
-          if (window.lucide) window.lucide.createIcons();
+          const drawWithSig = (hqSigImg) => {
+            const rendered = renderTournamentCertificateCanvas(s, rec, logoImg, hqSigImg);
+            if (previewImg) {
+              previewImg.src = rendered.canvas.toDataURL('image/png');
+            }
+            openModal('modal-tournament-certificate');
+            if (window.lucide) window.lucide.createIcons();
+          };
+          if (typeof getOfficialSignatureImage === 'function') getOfficialSignatureImage(drawWithSig);
+          else drawWithSig(null);
         });
       };
       if (typeof ensureCertificateFontsLoaded === 'function') ensureCertificateFontsLoaded(runPreview);
@@ -14660,24 +14705,28 @@ const iconBox = document.getElementById('exam-banner-icon-box');
 
       const runDownload = () => {
         getAcademyLogoImage(function (logoImg) {
-          const rendered = renderTournamentCertificateCanvas(student, record, logoImg);
-          rendered.canvas.toBlob(function (blob) {
-            if (btn) {
-              btn.disabled = false;
-              btn.innerHTML = '<i data-lucide="download" class="w-4 h-4"></i><span>Download Certificate (PNG Image)</span>';
-              if (window.lucide) window.lucide.createIcons();
-            }
-            if (!blob) {
-              alert('Could not generate championship certificate image.');
-              return;
-            }
-            const a = document.createElement('a');
-            a.href = URL.createObjectURL(blob);
-            a.download = `YAI_${tier}_Medal_Certificate_${student.studentId || 'Warrior'}.png`;
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-          }, 'image/png');
+          const drawWithSig = (hqSigImg) => {
+            const rendered = renderTournamentCertificateCanvas(student, record, logoImg, hqSigImg);
+            rendered.canvas.toBlob(function (blob) {
+              if (btn) {
+                btn.disabled = false;
+                btn.innerHTML = '<i data-lucide="download" class="w-4 h-4"></i><span>Download Certificate (PNG Image)</span>';
+                if (window.lucide) window.lucide.createIcons();
+              }
+              if (!blob) {
+                alert('Could not generate championship certificate image.');
+                return;
+              }
+              const a = document.createElement('a');
+              a.href = URL.createObjectURL(blob);
+              a.download = `YAI_${tier}_Medal_Certificate_${student.studentId || 'Warrior'}.png`;
+              document.body.appendChild(a);
+              a.click();
+              document.body.removeChild(a);
+            }, 'image/png');
+          };
+          if (typeof getOfficialSignatureImage === 'function') getOfficialSignatureImage(drawWithSig);
+          else drawWithSig(null);
         });
       };
       if (typeof ensureCertificateFontsLoaded === 'function') ensureCertificateFontsLoaded(runDownload);
@@ -16227,6 +16276,7 @@ const iconBox = document.getElementById('exam-banner-icon-box');
 
       ensureCertificateFontsLoaded(function() {
         getAcademyLogoImage(function(logoImg) {
+          getOfficialSignatureImage(function(hqSigImg) {
           const canvas = document.createElement('canvas');
           canvas.width = 2100;
           canvas.height = 1485;
@@ -16417,9 +16467,23 @@ const iconBox = document.getElementById('exam-banner-icon-box');
           // Subtle Gold & Emerald Official Academy Emblem in Center
           drawCircularLogoBadge(ctx, logoImg, W / 2, footY - 12, 54);
 
-          ctx.fillStyle = '#0f172a';
-          ctx.font = '400 46px "Great Vibes", Georgia, cursive';
-          ctx.fillText('Central Directorate', rightSigX, footY - 18);
+          if (hqSigImg && (hqSigImg.naturalWidth > 0 || hqSigImg.width > 0)) {
+            try {
+              const natW = hqSigImg.naturalWidth || hqSigImg.width || 640;
+              const natH = hqSigImg.naturalHeight || hqSigImg.height || 486;
+              const drawH = 148;
+              const drawW = Math.min(340, Math.round(drawH * (natW / natH)));
+              ctx.drawImage(hqSigImg, rightSigX - drawW / 2, footY - drawH + 8, drawW, drawH);
+            } catch (e) {
+              ctx.fillStyle = '#0f172a';
+              ctx.font = '400 46px "Great Vibes", Georgia, cursive';
+              ctx.fillText('Central Directorate', rightSigX, footY - 18);
+            }
+          } else {
+            ctx.fillStyle = '#0f172a';
+            ctx.font = '400 46px "Great Vibes", Georgia, cursive';
+            ctx.fillText('Central Directorate', rightSigX, footY - 18);
+          }
           ctx.fillStyle = '#0b4f32';
           ctx.font = '800 17px Montserrat, Arial, sans-serif';
           ctx.fillText('YODDHA ACADEMY INDIA AUTHORIZED', rightSigX, footY + 34);
@@ -16455,6 +16519,7 @@ const iconBox = document.getElementById('exam-banner-icon-box');
             document.body.removeChild(a);
             URL.revokeObjectURL(url);
           }, 'image/png');
+          });
         });
       });
     }
