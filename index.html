@@ -1280,9 +1280,8 @@
               <span class="truncate">Attendance</span>
             </button>
             <button id="nav-section-today" onclick="navigateToPage('today')" class="py-2.5 px-2 rounded-xl sm:rounded-2xl text-[11px] sm:text-sm font-extrabold transition-all duration-300 flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 bg-gradient-to-br from-amber-50 to-orange-50 text-[#89110f] hover:bg-gradient-to-r hover:from-[#89110f] hover:to-orange-600 hover:text-white border-2 border-amber-300 hover:border-[#89110f] hover:shadow-lg transform active:scale-95 group relative">
-              <i data-lucide="sparkles" class="w-4 h-4 text-orange-600 group-hover:text-amber-300 transition-colors"></i>
-              <span class="truncate">Today</span>
-              <span class="absolute top-1 right-1 px-1.5 py-0.5 rounded-full text-[8px] font-black bg-[#89110f] text-amber-200 tracking-wider">ADS</span>
+              <i data-lucide="image" class="w-4 h-4 text-orange-600 group-hover:text-amber-300 transition-colors"></i>
+              <span class="truncate">Poster</span>
             </button>
             <button id="nav-section-courses" onclick="navigateToPage('courses')" class="py-2.5 px-2 rounded-xl sm:rounded-2xl text-[11px] sm:text-sm font-extrabold transition-all duration-300 flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 bg-slate-50 text-slate-800 hover:bg-gradient-to-r hover:from-orange-500 hover:to-amber-500 hover:text-white border-2 border-orange-100 hover:border-orange-500 hover:shadow-lg transform active:scale-95 group">
               <i data-lucide="book-marked" class="w-4 h-4 text-orange-600 group-hover:text-white transition-colors"></i>
@@ -2088,15 +2087,15 @@
             </button>
             <div>
               <h2 class="text-lg sm:text-xl font-black text-slate-900 flex items-center gap-2">
-                <i data-lucide="sparkles" class="w-5 h-5 text-orange-600"></i>
-                <span>Today — Daily Posters &amp; Branch Promotion Studio</span>
+                <i data-lucide="image" class="w-5 h-5 text-orange-600"></i>
+                <span>Poster — Daily Motivation, Ads &amp; Achievers</span>
               </h2>
               <p class="text-xs text-slate-500 font-medium">All-India Unified HD Designs • Auto-Branded with Your District, Trainer Name, Phone &amp; Address</p>
             </div>
           </div>
           <div class="flex items-center gap-2 flex-wrap">
             <span id="today-date-badge" class="bg-amber-50 text-[#89110f] border border-amber-300 text-xs font-black px-3.5 py-1.5 rounded-full shadow-sm">
-              Today
+              Poster Studio
             </span>
           </div>
         </div>
@@ -22367,7 +22366,7 @@ const iconBox = document.getElementById('exam-banner-icon-box');
     function initTodayPosterStudio() {
       const { dateStr } = getTodayDateIndices();
       const dBadge = document.getElementById('today-date-badge');
-      if (dBadge) dBadge.textContent = `Today: ${dateStr}`;
+      if (dBadge) dBadge.textContent = `Poster • ${dateStr}`;
 
       const user = adminState.currentUser || { role: 'Admin' };
       const isTrainer = String(user.role || '').trim().toLowerCase() === 'trainer';

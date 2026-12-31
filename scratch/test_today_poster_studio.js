@@ -27,7 +27,7 @@ while ((m = scriptRegex.exec(html)) !== null) {
 }
 
 // 2. Verify UI elements & Navigation wiring for BOTH Admin and Trainer
-assert(html.includes('id="nav-section-today"'), 'Missing Today nav button on dashboard');
+assert(html.includes('id="nav-section-today"') && html.includes('<span class="truncate">Poster</span>'), 'Missing Poster nav button on dashboard');
 assert(html.includes('id="page-today"'), 'Missing #page-today section');
 assert(html.includes('1. Daily Motivation'), 'Missing Daily Motivation tab');
 assert(html.includes('2. Admission Open (7-Day Ads)'), 'Missing Admission Open tab');
