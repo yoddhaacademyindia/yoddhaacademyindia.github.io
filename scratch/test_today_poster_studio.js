@@ -28,6 +28,14 @@ while ((m = scriptRegex.exec(html)) !== null) {
 
 // 2. Verify Canva-style UI elements & Navigation wiring for BOTH Admin and Trainer
 assert(html.includes('id="nav-section-today"') && html.includes('<span class="truncate">Poster</span>'), 'Missing Poster nav button on dashboard');
+assert(html.includes('id="yoddha-nav-distinct-borders"'), 'Missing distinct border styles for nav buttons');
+const navBorderIds = ['nav-section-students', 'nav-section-profile', 'nav-section-verify', 'nav-section-trainers', 'nav-section-notices', 'nav-section-attendance', 'nav-section-today', 'nav-section-courses', 'nav-section-growth', 'nav-section-competition'];
+const navColors = navBorderIds.map(id => {
+  const mCol = html.match(new RegExp(`#nav-sections-grid #${id} \\{[^}]*border: 2px solid (#[0-9a-fA-F]{6})`));
+  return mCol ? mCol[1].toLowerCase() : null;
+});
+assert(navColors.every(Boolean), 'Every nav button must define a distinct border color');
+assert(new Set(navColors).size === navBorderIds.length, 'Every nav button border color must be unique');
 assert(html.includes('id="page-today"') && html.includes('<span>Poster Studio</span>'), 'Missing #page-today Poster Studio section');
 assert(html.includes('1. Motivation') && html.includes('2. Admission') && html.includes('3. Congrats'), 'Missing 3 clean tabs');
 assert(html.includes('id="today-poster-photo-input"') && html.includes('id="today-edit-badge"') && html.includes('id="today-edit-headline"') && html.includes('id="today-edit-sub"'), 'Missing Canva Photo & Word controls');
