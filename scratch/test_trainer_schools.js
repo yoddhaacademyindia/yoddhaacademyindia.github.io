@@ -28,7 +28,15 @@ while ((m = scriptRe.exec(html)) !== null) {
 }
 assert(scriptCount >= 1, 'Expected at least one inline script in index.html');
 
-// 2. Verify HTML anchors for Admin Assigned Schools, Read-Only Trainer Profile & Poster Studio Selector
+// 2. Verify HTML anchors & STRICT ID UNIQUENESS for Admin Assigned Schools, Read-Only Trainer Profile & Poster Studio Selector
+assert.strictEqual((html.match(/id="adm-trn-schools-list"/g) || []).length, 1, 'id="adm-trn-schools-list" must appear exactly ONCE (only in #modal-form-trainer)');
+assert.strictEqual((html.match(/id="edit-trn-schools-list"/g) || []).length, 1, 'id="edit-trn-schools-list" must appear exactly ONCE (only in #modal-edit-trainer)');
+assert.strictEqual((html.match(/id="tr-prof-schools-card"/g) || []).length, 1, 'id="tr-prof-schools-card" must appear exactly ONCE');
+assert.strictEqual((html.match(/id="tr-prof-schools-list"/g) || []).length, 1, 'id="tr-prof-schools-list" must appear exactly ONCE');
+const stuModalStart = html.indexOf('id="modal-form-student"');
+const trnModalStart = html.indexOf('id="modal-form-trainer"');
+const stuModalHtml = html.slice(stuModalStart, trnModalStart);
+assert(!stuModalHtml.includes('adm-trn-schools-list') && !stuModalHtml.includes('addTrainerSchoolRow'), 'Student form must NOT contain Trainer Assigned Schools block');
 assert(html.includes('id="adm-trn-schools-list"') && html.includes("addTrainerSchoolRow('adm')"), 'Admin Registration form must include Assigned Schools repeater');
 assert(html.includes('id="edit-trn-schools-list"') && html.includes("addTrainerSchoolRow('edit')"), 'Admin Edit Trainer form must include Assigned Schools repeater');
 assert(html.includes('id="tr-prof-schools-card"') && html.includes('id="tr-prof-schools-list"'), 'Trainer Profile modal must include Read-Only Assigned Schools card');
