@@ -101,13 +101,15 @@ const canvasCtx = {
   restore() { if (alphaStack.length) currentAlpha = alphaStack.pop(); },
   clip() {},
   drawImage(img, ...args) {
+    const x = args.length >= 8 ? args[4] : (args.length >= 2 ? args[0] : 0);
+    const y = args.length >= 8 ? args[5] : (args.length >= 2 ? args[1] : 0);
     const w = args.length >= 8 ? args[6] : (args.length >= 4 ? args[2] : 0);
-    drawLog.imageDraws.push({ src: img && img.src ? img.src : 'unknown', alpha: currentAlpha, w, cropped: args.length >= 8 });
+    drawLog.imageDraws.push({ src: img && img.src ? img.src : 'unknown', alpha: currentAlpha, x, y, w, cropped: args.length >= 8 });
   },
   measureText: (txt) => ({ width: String(txt || '').length * 14 }),
   fillText(txt, x, y) {
     drawLog.texts.push(String(txt));
-    drawLog.fillTextCalls.push({ txt: String(txt), x, y });
+    drawLog.fillTextCalls.push({ txt: String(txt), x, y, font: canvasCtx.font });
   }
 };
 
@@ -209,10 +211,18 @@ vm.runInContext(todayCode, sandbox);
   await sandbox.renderTodayPosterCanvas();
   assert.strictEqual(drawLog.width, 1080);
   assert.strictEqual(drawLog.height, 1350);
-  assert(drawLog.texts.some(t => t.includes('YODDHA HONOUR')), 'Missing YODDHA HONOUR title');
-  assert(drawLog.texts.some(t => t.includes('CONGRATULATIONS!')), 'Missing CONGRATULATIONS heading');
+  assert(drawLog.texts.includes('🏆 YODDHA HONOUR 🏆'), 'YODDHA HONOUR must have trophies on both sides');
+  assert(drawLog.texts.includes('🌸 CONGRATULATIONS! 🌸'), 'CONGRATULATIONS must have flowers on both sides');
   assert(drawLog.texts.includes('100% ATTENDANCE AWARD'), 'Missing 100% Attendance Award pill');
   assert(drawLog.texts.includes('YODDHA ACADEMY MUMBAI'), 'Missing branch district footer');
+
+  // Verify footer line order: Branch -> Address -> Trainer/Mobile (with equal font size smaller than heading)
+  const fHeadCall = drawLog.fillTextCalls.find(c => c.txt === 'YODDHA ACADEMY MUMBAI');
+  const fAddrCall = drawLog.fillTextCalls.find(c => c.txt.includes('Shivaji Park Ground'));
+  const fTrnCall = drawLog.fillTextCalls.find(c => c.txt.includes('Rahul Patil') && c.txt.includes('9822011223'));
+  assert(fHeadCall && fAddrCall && fTrnCall, 'Missing footer heading, address, or trainer line');
+  assert(fHeadCall.y < fAddrCall.y && fAddrCall.y < fTrnCall.y, 'Footer order must be Branch -> Address -> Trainer & Phone');
+  assert(fAddrCall.font.includes('19px') && fTrnCall.font.includes('19px'), 'Address and Trainer/Phone must share matching 19px size smaller than heading');
 
   // Verify indian-languages.js exports all 4 exact Marathi award citations
   const langSrc = fs.readFileSync('indian-languages.js', 'utf8');
@@ -220,8 +230,19 @@ vm.runInContext(todayCode, sandbox);
   assert(langSrc.includes('आपण आपल्या उत्कृष्ट कामगिरीने, मेहनतीने, प्रशिक्षणातील सक्रिय सहभागाने'), 'Missing exact Marathi citation 2');
   assert(langSrc.includes('आपण आपल्या सातत्यपूर्ण मेहनतीने, जिद्दीने आणि नियमित सरावाने'), 'Missing exact Marathi citation 3');
   assert(langSrc.includes('आपल्या उत्कृष्ट शिस्तप्रिय स्वभावामुळे, प्रशिक्षकांप्रती असलेल्या आदरभावनेमुळे'), 'Missing exact Marathi citation 4');
-  assert(drawLog.imageDraws.filter(d => d.src === 'logo.png').some(l => l.alpha < 0.2), 'Missing logo watermark');
-  assert(drawLog.imageDraws.filter(d => d.src === 'logo.png').some(l => l.alpha === 1 && l.w >= 108 && l.w <= 125 && l.cropped), 'Corner official logo should be balanced (108-120px) with tight crest crop');
+  const wmDraws = drawLog.imageDraws.filter(d => d.src === 'logo.png' && d.alpha < 0.2);
+  assert.strictEqual(wmDraws.length, 2, 'Must draw 2 symmetric logo watermarks on left & right of center photo');
+  assert(wmDraws[0].x < 250 && wmDraws[1].x > 700, 'Left & right watermarks must flank the center student photo');
+  assert(drawLog.imageDraws.filter(d => d.src === 'logo.png').some(l => l.alpha === 1 && l.w >= 104 && l.w <= 125 && l.y >= 36 && l.cropped), 'Corner official logo should be lowered cleanly (y>=36) with tight crest crop');
+
+  // Verify all 10 themes are clean white-based geometric pastels and swatch grid has zero dark maroon classes
+  const themesObj = vm.runInContext('TODAY_COLOR_THEMES', sandbox);
+  Object.keys(themesObj).forEach(k => {
+    assert.strictEqual(themesObj[k].bg1, '#ffffff', `Theme ${k} must have bright #ffffff base`);
+    assert.strictEqual(themesObj[k].style, 'geometric', `Theme ${k} must use crisp geometric style`);
+  });
+  const swatchBlock = html.slice(html.indexOf('id="today-color-swatches"'), html.indexOf('id="today-single-poster-controls"'));
+  assert(!swatchBlock.includes('border-orange-') && !swatchBlock.includes('border-amber-'), 'Swatches must not use overridden orange/amber border classes');
 
   // Fresh color theme switching check (all 10 themes)
   const all10 = ['freshAqua', 'freshMint', 'freshRainbow', 'freshPeach', 'freshRose', 'freshSky', 'freshGold', 'freshLilac', 'freshPistachio', 'freshCoral'];

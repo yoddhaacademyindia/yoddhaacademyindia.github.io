@@ -178,6 +178,7 @@ function doGet(e) {
                   signature: String(row[16] || "").trim(),
                   agreementDate: String(row[17] || "").trim(),
                   schools: parseSchoolsArrayField(row[18]),
+                  registeredAt: row[0] ? formatStandardDateString(row[0]) : "",
                   photo: trnPhoto,
                   message: "Trainer authentication successful"
                 };
@@ -244,7 +245,8 @@ function doGet(e) {
             taluka: String(tr[15] || "").trim(),
             signature: String(tr[16] || "").trim(),
             agreementDate: String(tr[17] || "").trim(),
-            schools: parseSchoolsArrayField(tr[18])
+            schools: parseSchoolsArrayField(tr[18]),
+            registeredAt: tr[0] ? formatStandardDateString(tr[0]) : ""
           });
         }
       }
@@ -681,7 +683,7 @@ function doPost(e) {
       }
 
       var rowData = [
-        formatStandardTimestamp(new Date()),
+        "",
         trainerId,
         trainerName,
         data.position || "Branch Instructor",
@@ -704,6 +706,7 @@ function doPost(e) {
 
       var updated = updateRowIfExistsOrMerge(sheet, 2, trainerId, rowData);
       if (!updated) {
+        rowData[0] = data.registeredAt ? formatStandardTimestamp(new Date(data.registeredAt)) : formatStandardTimestamp(new Date());
         if (!rowData[18]) rowData[18] = "[]";
         sheet.appendRow(rowData);
       }
