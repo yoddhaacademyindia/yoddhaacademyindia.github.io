@@ -216,24 +216,24 @@ vm.runInContext(todayCode, sandbox);
   sandbox.setPosterColorTheme('freshCoral');
   await sandbox.renderTodayPosterCanvas();
 
-  // Custom photo drop & Canva text editing on Motivation
-  vm.runInContext("pickPresetPosterPhoto('assets/girls-squad.jpg');", sandbox);
-  sandbox.setPosterPhotoZoom(130);
+  // Daily Motivation draws ONLY logo.png (no hero photo), + centered quote & edited headline
   getEl('today-edit-headline').value = 'MY CUSTOM YODDHA QUOTE';
   getEl('today-edit-sub').value = 'Train hard with full heart';
   drawLog.reset();
   await sandbox.onPosterTextEdited();
   await sandbox.renderTodayPosterCanvas();
   assert(drawLog.texts.includes('MY CUSTOM YODDHA QUOTE'), 'Edited headline did not render on poster');
-  assert(drawLog.imageDraws.some(d => d.src === 'assets/girls-squad.jpg'), 'Selected photo did not render on Motivation poster');
+  assert(drawLog.imageDraws.every(d => d.src === 'logo.png'), 'Motivation poster must NOT render a hero photo (only corner logo + watermark)');
 
   // Reset restores today's automatic text
   sandbox.resetPosterTextToDefault();
   assert.notStrictEqual(getEl('today-edit-headline').value, 'MY CUSTOM YODDHA QUOTE');
 
-  // 3. Weekly Admission Open (3 ads, clean chips + hero photo + square toggle)
+  // 3. Weekly Admission Open (3 ads, clean chips + custom hero photo + square toggle)
   sandbox.setTodayPosterFormat('square');
   sandbox.switchTodayCategory('admission');
+  vm.runInContext("pickPresetPosterPhoto('assets/girls-squad.jpg');", sandbox);
+  sandbox.setPosterPhotoZoom(130);
   const adm = sandbox.getTodayWeeklyAdmissionPosters();
   assert.strictEqual(adm.posters.length, 3);
   for (let slot = 0; slot < 3; slot++) {
@@ -243,6 +243,7 @@ vm.runInContext(todayCode, sandbox);
     assert.strictEqual(drawLog.width, 1080);
     assert.strictEqual(drawLog.height, 1080);
     assert(drawLog.texts.includes('YODDHA ACADEMY MUMBAI'), `Admission ad ${slot} missing branch footer`);
+    assert(drawLog.imageDraws.some(d => d.src === 'assets/girls-squad.jpg'), 'Selected photo should render on Admission poster');
   }
 
   // 4. Multi-Winner (1 to 6) Congratulations poster checks
@@ -276,8 +277,18 @@ vm.runInContext(todayCode, sandbox);
   const c2Right = drawLog.fillTextCalls.find(c => c.txt === 'RIYA SHINDE');
   assert(c2Left && c2Right && c2Left.x === 300 && c2Right.x === 780, '2 winners must render side-by-side');
 
-  // Add up to 6 winners (7th add is capped cleanly at 6)
+  // 3 winners -> 1 top center (x=540) + 2 bottom side-by-side (x=305, x=775)
   sandbox.addCongratsWinner();
+  sandbox.updateCongratsWinnerField(2, 'name', 'SOHAM JOSHI');
+  sandbox.updateCongratsWinnerField(2, 'school', 'Fergusson School');
+  drawLog.reset();
+  await sandbox.renderTodayPosterCanvas();
+  const c3Top = drawLog.fillTextCalls.find(c => c.txt === 'AARAV DESHMUKH');
+  const c3BotL = drawLog.fillTextCalls.find(c => c.txt === 'RIYA SHINDE');
+  const c3BotR = drawLog.fillTextCalls.find(c => c.txt === 'SOHAM JOSHI');
+  assert(c3Top && c3BotL && c3BotR && c3Top.x === 540 && c3BotL.x === 305 && c3BotR.x === 775 && c3Top.y < c3BotL.y, '3 winners must render 1 top center + 2 bottom side-by-side');
+
+  // Add up to 6 winners (7th add is capped cleanly at 6)
   sandbox.addCongratsWinner();
   sandbox.addCongratsWinner();
   sandbox.addCongratsWinner();

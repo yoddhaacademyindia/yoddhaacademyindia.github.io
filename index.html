@@ -35,7 +35,7 @@
   <!-- Google Fonts: Inter, Rajdhani, Cinzel, Montserrat, Great Vibes & Cormorant Garamond -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Great+Vibes&family=Inter:wght@300;400;500;600;700;800;900&family=Montserrat:wght@400;500;600;700;800&family=Rajdhani:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Paaji+2:wght@600;700;800&family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Great+Vibes&family=Hind+Siliguri:wght@600;700&family=Hind+Vadodara:wght@600;700&family=Inter:wght@300;400;500;600;700;800;900&family=Montserrat:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@600;700;800&family=Noto+Sans+Oriya:wght@700;800&family=Noto+Serif+Kannada:wght@700;800&family=Noto+Serif+Malayalam:wght@700;800&family=Noto+Serif+Tamil:wght@700;800&family=Noto+Serif+Telugu:wght@700;800&family=Rajdhani:wght@500;600;700;800&family=Rozha+One&family=Tiro+Devanagari+Marathi:ital@0;1&family=Yatra+One&display=swap" rel="stylesheet">
   <!-- Public 1-Page Animated Website Styles & Animation Libraries (GSAP + ScrollTrigger + Three.js) -->
   <link rel="stylesheet" href="public-website.css?v=2026122703">
   <style>
@@ -47,6 +47,13 @@
     .font-montserrat{font-family:'Montserrat','Inter',sans-serif;}
     .font-great-vibes{font-family:'Great Vibes','Brush Script MT',cursive;}
     .font-garamond{font-family:'Cormorant Garamond',Georgia,serif;}
+    html[data-yoddha-indic="true"] #admin-portal-screen {
+      font-family: 'Tiro Devanagari Marathi', 'Noto Sans Devanagari', 'Hind Vadodara', 'Hind Siliguri', 'Baloo Paaji 2', 'Noto Serif Tamil', 'Noto Serif Telugu', 'Noto Serif Kannada', 'Noto Serif Malayalam', 'Noto Sans Oriya', 'Inter', sans-serif !important;
+      letter-spacing: 0.01em;
+    }
+    html[data-yoddha-indic="true"] #admin-portal-screen :is(h1, h2, h3, h4, .font-rajdhani) {
+      font-family: 'Yatra One', 'Rozha One', 'Tiro Devanagari Marathi', 'Hind Vadodara', 'Hind Siliguri', 'Baloo Paaji 2', 'Noto Serif Tamil', 'Noto Serif Telugu', 'Noto Serif Kannada', 'Noto Serif Malayalam', 'Noto Sans Oriya', 'Rajdhani', sans-serif !important;
+    }
   </style>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
@@ -1173,10 +1180,18 @@
               <span id="auto-logout-timer-display">HQ Admin 🟢</span>
             </div>
 
-            <!-- DIRECT LIVE GOOGLE SHEET BUTTON (ADMIN ONLY) -->
-            <button id="btn-header-google-sheet" onclick="openConnectedGoogleSheet()" class="px-2.5 py-1.5 sm:px-3.5 sm:py-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border-2 border-emerald-300 rounded-xl transition flex items-center gap-1.5 text-xs font-black shadow-xs active:scale-95 cursor-pointer" title="Open Live Connected Google Sheet (YODDHA - Google Sheets)">
+            <!-- LANGUAGE SELECTOR DROPDOWN (ALL 23 INDIAN LANGUAGES) -->
+            <div id="portal-lang-switcher-wrap" class="notranslate flex items-center gap-1 bg-indigo-50 hover:bg-indigo-100 border-2 border-indigo-300 rounded-xl px-2 py-1 sm:px-2.5 sm:py-1.5 shadow-xs flex-shrink-0" title="Select Dashboard &amp; Poster Language (Forms remain English only)">
+              <i data-lucide="languages" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-indigo-700 flex-shrink-0"></i>
+              <select id="portal-language-select" onchange="if(window.setYoddhaLanguage) setYoddhaLanguage(this.value)" class="bg-transparent text-[11px] sm:text-xs font-black text-indigo-900 focus:outline-none cursor-pointer max-w-[96px] sm:max-w-[140px]">
+                <option value="en">English</option>
+              </select>
+            </div>
+
+            <!-- DIRECT LIVE HEADQUARTER BUTTON (ADMIN ONLY) -->
+            <button id="btn-header-google-sheet" onclick="openConnectedGoogleSheet()" class="px-2.5 py-1.5 sm:px-3.5 sm:py-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border-2 border-emerald-300 rounded-xl transition flex items-center gap-1.5 text-xs font-black shadow-xs active:scale-95 cursor-pointer" title="Open Live Connected Headquarter Database">
               <i data-lucide="table-properties" class="w-4 h-4 text-emerald-600"></i>
-              <span class="hidden sm:inline">Google Sheet</span>
+              <span class="hidden sm:inline">Headquarter</span>
             </button>
 
             <!-- MASTER ACADEMY EXCEL DATABASE (CORNER BUTTON) -->
@@ -2261,8 +2276,8 @@
 
             <!-- Single-Poster Controls (Steps 2 & 3 for Motivation & Admission) -->
             <div id="today-single-poster-controls" class="space-y-4">
-            <!-- Step 2: Change / Upload Photo (Works on Motivation & Admission) -->
-            <div class="border-t border-slate-100 pt-3.5 space-y-2.5">
+            <!-- Step 2: Change / Upload Photo (Shown on 2. Admission; hidden on 1. Motivation) -->
+            <div id="today-poster-photo-step" class="hidden border-t border-slate-100 pt-3.5 space-y-2.5">
               <div class="flex items-center justify-between">
                 <span class="text-[11px] font-black uppercase text-slate-500 tracking-wider">2. Poster Photo</span>
                 <button type="button" onclick="clearPosterCustomPhoto()" class="text-[10px] font-bold text-slate-500 hover:text-[#89110f] cursor-pointer">Use Default Photo</button>
@@ -4664,20 +4679,20 @@
           </button>
         </div>
 
-        <!-- Option 2: Open Live Google Sheet directly -->
+        <!-- Option 2: Open Live Headquarter database directly -->
         <div class="bg-emerald-50/50 border-2 border-emerald-200 hover:border-emerald-400 rounded-2xl p-4 transition group flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
           <div class="space-y-0.5">
             <h4 class="text-sm font-black text-slate-900 flex items-center gap-1.5">
               <i data-lucide="external-link" class="w-4 h-4 text-emerald-700"></i>
-              <span>Open Connected Live Google Sheet</span>
+              <span>Open Connected Live Headquarter</span>
             </h4>
             <p class="text-[11px] text-slate-500 font-medium">
-              Opens the live Google Sheets cloud database directly in your browser with real-time rows.
+              Opens the live Headquarter cloud database directly in your browser with real-time rows.
             </p>
           </div>
           <button type="button" onclick="openConnectedGoogleSheet()" class="w-full sm:w-auto px-5 py-2.5 bg-white hover:bg-emerald-100 text-emerald-800 border-2 border-emerald-300 font-black text-xs rounded-xl shadow-2xs flex items-center justify-center gap-1.5 transition active:scale-95 flex-shrink-0 cursor-pointer">
             <i data-lucide="table" class="w-4 h-4 text-emerald-600"></i>
-            <span>Open Google Sheet</span>
+            <span>Open Headquarter</span>
           </button>
         </div>
       </div>
@@ -4787,7 +4802,7 @@
             <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto flex-shrink-0">
               <button onclick="pullLiveCloudRecords(false)" class="flex-1 sm:flex-none px-4 py-2 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 text-white rounded-xl font-black text-xs flex items-center justify-center gap-1.5 shadow-md transition">
                 <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-                <span>Pull Fresh Records from Sheet</span>
+                <span>Pull Fresh Records from Headquarter</span>
               </button>
               <button onclick="testWebhookConnection()" class="flex-1 sm:flex-none px-3.5 py-2 bg-white hover:bg-emerald-50 text-emerald-800 border border-emerald-300 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm transition">
                 <i data-lucide="send" class="w-3.5 h-3.5 text-emerald-600"></i>
@@ -8160,6 +8175,7 @@ function setupAllAcademySheets() {
       safeSaveStorage('yoddha_admin_fee', adminState.feeStructure);
       updateTopMetrics();
       if (typeof updateNoticeUnreadBadge === 'function') updateNoticeUnreadBadge();
+      if (typeof window.applyYoddhaLanguageToDOM === 'function') window.applyYoddhaLanguageToDOM();
     }
 
     // =========================================================================
@@ -8885,6 +8901,7 @@ function setupAllAcademySheets() {
           : 'Create, target, edit & broadcast official directives from Master Admin HQ';
       }
       if (typeof updateNoticeUnreadBadge === 'function') updateNoticeUnreadBadge();
+      if (typeof window.applyYoddhaLanguageToDOM === 'function') window.applyYoddhaLanguageToDOM();
       if (typeof renderAdminNotices === 'function' && adminState.currentPage === 'notices') renderAdminNotices();
 
       // Toggle Cloud Sync button in Header (Master Admin Only)
@@ -9054,10 +9071,10 @@ lucide.createIcons();
       const verifNavBadge = document.getElementById('verif-nav-badge');
       if (verifNavBadge) {
         if (pendingVerifCount > 0) {
-          verifNavBadge.className = "absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded-full text-[9px] font-black bg-rose-500 text-white shadow-sm animate-pulse";
+          verifNavBadge.className = "absolute -top-1.5 right-1 px-1.5 py-0.5 rounded-full text-[8.5px] font-black bg-rose-500 text-white shadow-sm animate-pulse";
           verifNavBadge.innerText = `${pendingVerifCount} New`;
         } else {
-          verifNavBadge.className = "absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-emerald-500";
+          verifNavBadge.className = "absolute -top-1 right-1 w-2 h-2 rounded-full bg-emerald-500";
           verifNavBadge.innerText = "";
         }
       }
@@ -9116,6 +9133,7 @@ lucide.createIcons();
       }
       if (pageKey === 'dashboard') updateTopMetrics();
       if (typeof updateNoticeUnreadBadge === 'function') updateNoticeUnreadBadge();
+      if (typeof window.applyYoddhaLanguageToDOM === 'function') window.applyYoddhaLanguageToDOM();
 
       window.scrollTo({ top: 0, behavior: 'smooth' });
       lucide.createIcons();
@@ -9965,7 +9983,7 @@ lucide.createIcons();
       renderVerificationQueue();
       updateTopMetrics();
 
-      showCloudSyncToast('saving', `🔒 Verifying fee and admission for "${student.studentName}" in Google Sheet...`);
+      showCloudSyncToast('saving', `🔒 Verifying fee and admission for "${student.studentName}" in Headquarter...`);
 
       await syncToCloudServer({
         type: "STUDENT_REGISTRATION_32_POINTS",
@@ -9977,7 +9995,7 @@ lucide.createIcons();
         verifiedAt: student.verifiedAt
       }, false);
 
-      showCloudSyncToast('saved', `✅ Student "${student.studentName}" fee verified and locked as 'PAID' in Google Sheet!`);
+      showCloudSyncToast('saved', `✅ Student "${student.studentName}" fee verified and locked as 'PAID' in Headquarter!`);
     }
 
     // Quick toggle for Student Active Status (Permanently Locked once verified)
@@ -11489,8 +11507,8 @@ lucide.createIcons();
         `Branch: ${s.city || s.district || s.state || 'N/A'}\n` +
         `Trainer: ${s.trainerName || s.trainerId || 'N/A'}\n\n` +
         `• The student card will be permanently removed from both Admin and Trainer dashboards.\n` +
-        `• In Google Sheet, the complete record remains safely preserved and marked as 'DELETED'.\n\n` +
-        `(Remove from portal and mark as DELETED in Google Sheet?)`;
+        `• In Headquarter, the complete record remains safely preserved and marked as 'DELETED'.\n\n` +
+        `(Remove from portal and mark as DELETED in Headquarter?)`;
 
       if (!confirm(confirmMsg)) {
         return;
@@ -11506,10 +11524,10 @@ lucide.createIcons();
       if (typeof updateTopMetrics === 'function') updateTopMetrics();
       if (typeof updateTrainerDashboard === 'function') updateTrainerDashboard();
 
-      showCloudSyncToast('saving', `🗑️ Marking student "${s.studentName}" as DELETED in Google Sheet...`);
+      showCloudSyncToast('saving', `🗑️ Marking student "${s.studentName}" as DELETED in Headquarter...`);
 
-      // 3. Sync to Google Sheet as SOFT DELETE:
-      // Updates Status to 'DELETED' in Sheet instead of deleting row!
+      // 3. Sync to Headquarter as SOFT DELETE:
+      // Updates Status to 'DELETED' instead of deleting row!
       await syncToCloudServer({
         type: "STUDENT_DELETE",
         action: "delete",
@@ -11530,7 +11548,7 @@ lucide.createIcons();
         examStatus: "STUDENT DELETED"
       }, false);
 
-      showCloudSyncToast('saved', `✅ Student "${s.studentName}" removed from portal & marked as DELETED in Google Sheet!`);
+      showCloudSyncToast('saved', `✅ Student "${s.studentName}" removed from portal & marked as DELETED in Headquarter!`);
     }
 
 
@@ -12039,7 +12057,7 @@ lucide.createIcons();
       if (document.getElementById('cr-title')) document.getElementById('cr-title').value = '';
       if (document.getElementById('cr-category')) document.getElementById('cr-category').value = '';
 
-      showCloudSyncToast('saving', `🏅 Saving ${achievement} medal record to Google Sheet...`);
+      showCloudSyncToast('saving', `🏅 Saving ${achievement} medal record to Headquarter...`);
 
       const stuObj = adminState.students.find(s => (s.studentId || '').trim().toUpperCase() === activeRecordStudentId.trim().toUpperCase());
       const studentRealName = stuObj ? (stuObj.studentName || stuObj.name) : 'Student';
@@ -12069,7 +12087,7 @@ lucide.createIcons();
         window.broadcastPortalChange();
       }
 
-      showCloudSyncToast('saved', `✅ Student "${studentRealName}" achievement "${achievement}" saved in Google Sheet!`);
+      showCloudSyncToast('saved', `✅ Student "${studentRealName}" achievement "${achievement}" saved in Headquarter!`);
     }
 
     function deleteStudentCompetitionRecord(idx) {
@@ -12402,7 +12420,7 @@ lucide.createIcons();
       renderAdminStudents();
       closeModal('modal-admin-level-fasttrack');
 
-      showCloudSyncToast('saving', `⭐ Setting level ${targetLevelName} for "${s.studentName}" in Google Sheet...`);
+      showCloudSyncToast('saving', `⭐ Setting level ${targetLevelName} for "${s.studentName}" in Headquarter...`);
 
       await syncToCloudServer({
         type: "STUDENT_REGISTRATION_32_POINTS",
@@ -12521,7 +12539,7 @@ lucide.createIcons();
       renderAdminStudents();
       closeModal('modal-admin-trainer-reassign');
 
-      showCloudSyncToast('saving', `🔄 Reassigning student "${s.studentName}" to new trainer in Google Sheet...`);
+      showCloudSyncToast('saving', `🔄 Reassigning student "${s.studentName}" to new trainer in Headquarter...`);
 
       await syncToCloudServer({
         type: "STUDENT_REGISTRATION_32_POINTS",
@@ -12644,7 +12662,7 @@ lucide.createIcons();
       renderAdminStudents();
       closeModal('modal-edit-student');
 
-      showCloudSyncToast('saving', `📝 Saving profile for "${curStudent.studentName}" to Google Sheet...`);
+      showCloudSyncToast('saving', `📝 Saving profile for "${curStudent.studentName}" to Headquarter...`);
 
       await syncToCloudServer({
         type: "STUDENT_REGISTRATION_32_POINTS",
@@ -12653,7 +12671,7 @@ lucide.createIcons();
         studentId: editingStudentId
       }, false);
 
-      showCloudSyncToast('saved', `✅ Student "${curStudent.studentName}" profile saved in Google Sheet!`);
+      showCloudSyncToast('saved', `✅ Student "${curStudent.studentName}" profile saved in Headquarter!`);
     }
 
     // =========================================================================
@@ -18378,7 +18396,7 @@ const iconBox = document.getElementById('exam-banner-icon-box');
         if (typeof window.broadcastPortalChange === 'function') {
           window.broadcastPortalChange();
         }
-        alert("✅ Competition deleted successfully from academy and Google Sheet!");
+        alert("✅ Competition deleted successfully from academy and Headquarter!");
       }
     }
 
@@ -18936,7 +18954,7 @@ const iconBox = document.getElementById('exam-banner-icon-box');
         `• Branch: ${districtName} Training Center (${stateName})\n` +
         `• Official Email: ${email}\n\n` +
         `📧 Official Appointment Letter & Login Credentials have been dispatched via Email from Yoddha Academy India Official Central Headquarter (support.yoddhaacademyindia@gmail.com).\n\n` +
-        `Data synchronized live with Central Cloud Server & Google Sheet.`
+        `Data synchronized live with Central Cloud Server & Headquarter.`
       );
 
       navigateToPage('trainers');
@@ -19271,7 +19289,7 @@ const iconBox = document.getElementById('exam-banner-icon-box');
       updateTopMetrics();
       closeModal('modal-edit-course');
 
-      showCloudSyncToast('saving', `🗑️ Deleting course "${deletedTitle}" from Google Sheet...`);
+      showCloudSyncToast('saving', `🗑️ Deleting course "${deletedTitle}" from Headquarter...`);
 
       // 2. Sync Deletion to Google Sheet immediately
       await syncToCloudServer({
@@ -20653,17 +20671,17 @@ const iconBox = document.getElementById('exam-banner-icon-box');
 
       if (state === 'saving') {
         toast.className = baseClasses + ' bg-slate-900/95 text-amber-300 border-amber-400/70 scale-100 opacity-100 shadow-amber-500/20';
-        toast.innerHTML = `<span class="animate-spin inline-block text-base">⏳</span><span>${customMsg || 'Saving to Google Sheet...'}</span>`;
+        toast.innerHTML = `<span class="animate-spin inline-block text-base">⏳</span><span>${customMsg || 'Saving to Headquarter...'}</span>`;
       } else if (state === 'saved') {
         toast.className = baseClasses + ' bg-emerald-950/95 text-emerald-300 border-emerald-400/80 scale-100 opacity-100 shadow-emerald-500/20';
-        toast.innerHTML = `<span class="text-base">✅</span><span>${customMsg || 'Saved successfully in Google Sheet!'}</span>`;
+        toast.innerHTML = `<span class="text-base">✅</span><span>${customMsg || 'Saved successfully in Headquarter!'}</span>`;
         window._cloudToastTimeout = setTimeout(() => {
           toast.style.opacity = '0';
           toast.style.transform = 'translate(-50%, -12px) scale(0.95)';
         }, 3200);
       } else if (state === 'error') {
         toast.className = baseClasses + ' bg-rose-950/95 text-rose-300 border-rose-400/80 scale-100 opacity-100 shadow-rose-500/20';
-        toast.innerHTML = `<span class="text-base">⚠️</span><span>${customMsg || 'Google Sheet sync is offline (Saved locally)'}</span>`;
+        toast.innerHTML = `<span class="text-base">⚠️</span><span>${customMsg || 'Headquarter sync is offline (Saved locally)'}</span>`;
         window._cloudToastTimeout = setTimeout(() => {
           toast.style.opacity = '0';
           toast.style.transform = 'translate(-50%, -12px) scale(0.95)';
@@ -21165,7 +21183,7 @@ const iconBox = document.getElementById('exam-banner-icon-box');
           if (typeof updatePortalNotifUI === 'function') updatePortalNotifUI();
 
           if (!silent) {
-            alert(`✅ Central Cloud Server Synced!\n\nFresh data successfully fetched from Google Sheet:\n• Trainers updated: ${updatedTrainers}\n• Students updated: ${updatedStudents}`);
+            alert(`✅ Central Cloud Server Synced!\n\nFresh data successfully fetched from Headquarter:\n• Trainers updated: ${updatedTrainers}\n• Students updated: ${updatedStudents}`);
           }
           return true;
         }
@@ -21418,7 +21436,7 @@ const iconBox = document.getElementById('exam-banner-icon-box');
         });
 
         if (statusEl) statusEl.innerHTML = '<span class="text-emerald-700 font-bold">✅ A-to-Z Academy Data Synchronized to Central Cloud Server Successfully!</span>';
-        alert(`🎉 A-TO-Z CENTRAL CLOUD SYNC SUCCESSFUL!\n========================================\n✔ ${syncedTrainers} Trainers Synced\n✔ ${syncedStudents} Students Synced (with Exam Scores & Levels)\n✔ ${syncedCourses} Video Courses Synced\n✔ ${syncedComps} Competitions Synced\n✔ ${syncedMedals} Student Medals & Sports Records Synced\n✔ 10-Level Fee Structure & UPI ID Synced\n✔ Master Exam Live Camera Switch Synced\n\nAll records in Google Sheet are 100% updated and verified!`);
+        alert(`🎉 A-TO-Z CENTRAL CLOUD SYNC SUCCESSFUL!\n========================================\n✔ ${syncedTrainers} Trainers Synced\n✔ ${syncedStudents} Students Synced (with Exam Scores & Levels)\n✔ ${syncedCourses} Video Courses Synced\n✔ ${syncedComps} Competitions Synced\n✔ ${syncedMedals} Student Medals & Sports Records Synced\n✔ 10-Level Fee Structure & UPI ID Synced\n✔ Master Exam Live Camera Switch Synced\n\nAll records in Headquarter are 100% updated and verified!`);
       } catch (err) {
         if (statusEl) statusEl.innerHTML = '<span class="text-red-600 font-bold">❌ Error syncing data. Please verify your Web App URL.</span>';
       }
@@ -21700,16 +21718,21 @@ const iconBox = document.getElementById('exam-banner-icon-box');
       return `${todayStudioState.category}:${getActivePosterSlot()}`;
     }
 
+    function trYoddhaPoster(txt) {
+      return (typeof window.translateYoddhaText === 'function') ? window.translateYoddhaText(txt) : txt;
+    }
+
     function getActivePosterEffectiveData() {
       const def = getActivePosterDefault();
       const key = getActivePosterKey();
       const edited = todayStudioState.edits[key] || {};
       return {
         ...def,
-        badge: edited.badge !== undefined ? edited.badge : def.badge,
-        headline: edited.headline !== undefined ? edited.headline : def.headline,
-        sub: edited.sub !== undefined ? edited.sub : def.sub,
-        theme: todayStudioState.colorTheme || def.theme || 'maroon',
+        badge: edited.badge !== undefined ? edited.badge : trYoddhaPoster(def.badge),
+        headline: edited.headline !== undefined ? edited.headline : trYoddhaPoster(def.headline),
+        sub: edited.sub !== undefined ? edited.sub : trYoddhaPoster(def.sub),
+        chips: Array.isArray(def.chips) ? def.chips.map(ch => trYoddhaPoster(ch)) : def.chips,
+        theme: todayStudioState.colorTheme || def.theme || 'freshAqua',
         photo: todayStudioState.customPhotoData || def.photo
       };
     }
@@ -22019,9 +22042,21 @@ const iconBox = document.getElementById('exam-banner-icon-box');
       const pal = TODAY_COLOR_THEMES[data.theme] || TODAY_COLOR_THEMES.freshAqua;
       const zoom = todayStudioState.photoZoom || 1;
 
+      const INDIC_DISPLAY_STACK = "'Yatra One', 'Rozha One', 'Tiro Devanagari Marathi', 'Hind Vadodara', 'Hind Siliguri', 'Baloo Paaji 2', 'Noto Serif Tamil', 'Noto Serif Telugu', 'Noto Serif Kannada', 'Noto Serif Malayalam', 'Noto Sans Oriya', 'Cinzel', Georgia, serif";
+      const INDIC_BODY_STACK = "'Tiro Devanagari Marathi', 'Noto Sans Devanagari', 'Hind Vadodara', 'Hind Siliguri', 'Baloo Paaji 2', 'Noto Serif Tamil', 'Noto Serif Telugu', 'Noto Serif Kannada', 'Noto Serif Malayalam', 'Noto Sans Oriya', 'Montserrat', 'Inter', sans-serif";
+      const activeLang = (typeof window.getYoddhaActiveLanguage === 'function') ? window.getYoddhaActiveLanguage() : 'en';
+      const isIndicLang = (activeLang && activeLang !== 'en');
+
+      if (typeof document !== 'undefined' && document.fonts && document.fonts.ready) {
+        try {
+          await Promise.race([document.fonts.ready, new Promise(res => setTimeout(res, 220))]);
+        } catch (e) {}
+      }
+
+      const cat = todayStudioState.category;
       const [logoImg, heroImg] = await Promise.all([
         todayLoadImage('logo.png'),
-        todayLoadImage(data.photo)
+        cat === 'admission' ? todayLoadImage(data.photo) : Promise.resolve(null)
       ]);
       if (seq !== todayStudioState.renderSeq) return canvas;
 
@@ -22030,7 +22065,6 @@ const iconBox = document.getElementById('exam-banner-icon-box');
 
       const footerH = 172;
       const safeBottom = H - footerH;
-      const cat = todayStudioState.category;
 
       if (cat === 'congrats') {
         // MULTI-WINNER (1 TO 6 CIRCLES) CONGRATULATIONS GRID LAYOUT
@@ -22042,8 +22076,8 @@ const iconBox = document.getElementById('exam-banner-icon-box');
 
         const rawHead = document.getElementById('today-congrats-main-headline')?.value;
         const rawComp = document.getElementById('today-congrats-competition')?.value;
-        const mainHeading = (rawHead !== undefined ? String(rawHead).trim() : '') || 'HEARTIEST CONGRATULATIONS!';
-        const compTitle = (rawComp !== undefined ? String(rawComp).trim() : '') || 'Maharashtra State Lathi-Kathi Championship 2026';
+        const mainHeading = trYoddhaPoster((rawHead !== undefined ? String(rawHead).trim() : '') || 'HEARTIEST CONGRATULATIONS!');
+        const compTitle = trYoddhaPoster((rawComp !== undefined ? String(rawComp).trim() : '') || 'Maharashtra State Lathi-Kathi Championship 2026');
         const winners = (todayStudioState.congratsWinners && todayStudioState.congratsWinners.length)
           ? todayStudioState.congratsWinners.slice(0, 6)
           : [{ name: 'AARAV DESHMUKH', school: 'New English School', rank: '1ST RANK', photo: 'assets/stu-boy-3.jpg' }];
@@ -22058,16 +22092,17 @@ const iconBox = document.getElementById('exam-banner-icon-box');
         // Top Competition Congrats Title & Event Subtitle (neatly below corner logo)
         ctx.fillStyle = pal.headTxt;
         const topHeadY = isSquare ? 176 : 216;
-        ctx.font = `900 ${isSquare ? 40 : 48}px Cinzel, Georgia, serif`;
+        ctx.font = `900 ${isSquare ? 40 : 48}px ${isIndicLang ? INDIC_DISPLAY_STACK : "Cinzel, 'Nirmala UI', 'Noto Sans', Georgia, serif"}`;
         ctx.fillText(todayWrapLines(ctx, mainHeading.toUpperCase(), W - 120, 1)[0] || mainHeading.toUpperCase(), W / 2, topHeadY);
 
         ctx.fillStyle = pal.accentTxt;
-        ctx.font = `800 ${isSquare ? 21 : 25}px Montserrat, sans-serif`;
+        ctx.font = `800 ${isSquare ? 21 : 25}px ${isIndicLang ? INDIC_BODY_STACK : "Montserrat, 'Nirmala UI', 'Noto Sans', sans-serif"}`;
         const compLines = todayWrapLines(ctx, compTitle, W - 140, 2);
         const compStartY = topHeadY + (isSquare ? 42 : 52);
         compLines.forEach((ln, idx) => ctx.fillText(ln, W / 2, compStartY + idx * 28));
 
-        // Responsive 1-to-6 Circle Grid Calculation
+        // Responsive 1-to-6 Circle Grid Calculation:
+        // 1 = center; 2 = side-by-side; 3 = 1 top center + 2 bottom side-by-side; 4 = 2+2; 5 = 3+2; 6 = 3+3
         const N = winners.length;
         const gridTop = compStartY + compLines.length * 28 + (isSquare ? 16 : 24);
         const gridBottom = safeBottom - 16;
@@ -22087,11 +22122,17 @@ const iconBox = document.getElementById('exam-banner-icon-box');
             cx, cy, r, maxW: 410, nameSz: isSquare ? 30 : 34, schSz: isSquare ? 20 : 22, rnkSz: 20, rnkH: 42
           }));
         } else if (N === 3) {
-          const r = isSquare ? 102 : 120;
-          const cy = gridTop + Math.min(gridH * 0.38, r + 52);
-          slots = [195, 540, 885].map(cx => ({
-            cx, cy, r, maxW: 300, nameSz: isSquare ? 24 : 27, schSz: isSquare ? 17 : 19, rnkSz: 16, rnkH: 36
-          }));
+          // 1 Top Center + 2 Bottom Side-by-Side
+          const rowH = gridH / 2;
+          const r = isSquare ? 90 : 116;
+          const cy0 = gridTop + r + (isSquare ? 8 : 14);
+          const cy1 = gridTop + rowH + r + (isSquare ? 8 : 14);
+          const sizes = { nameSz: isSquare ? 25 : 29, schSz: isSquare ? 17 : 20, rnkSz: 16, rnkH: isSquare ? 34 : 38 };
+          slots = [
+            { cx: W / 2, cy: cy0, r, maxW: 440, ...sizes },
+            { cx: 305, cy: cy1, r, maxW: 410, ...sizes },
+            { cx: 775, cy: cy1, r, maxW: 410, ...sizes }
+          ];
         } else {
           // 4 (2x2), 5 (3+2), or 6 (3x2)
           const rowH = gridH / 2;
@@ -22146,11 +22187,11 @@ const iconBox = document.getElementById('exam-banner-icon-box');
           ctx.restore();
 
           // Optional Rank Ribbon at bottom rim of circle
-          const rankTxt = String(w.rank || '').trim().toUpperCase();
-          let nextY = s.cy + s.r + (N >= 4 ? 24 : 34);
+          const rankTxt = trYoddhaPoster(String(w.rank || '').trim().toUpperCase());
+          let nextY = s.cy + s.r + (N >= 3 ? 24 : 34);
           if (rankTxt) {
             const ribY = s.cy + s.r - Math.round(s.rnkH * 0.45);
-            ctx.font = `900 ${s.rnkSz}px Montserrat, sans-serif`;
+            ctx.font = `900 ${s.rnkSz}px ${isIndicLang ? INDIC_BODY_STACK : "Montserrat, 'Nirmala UI', 'Noto Sans', sans-serif"}`;
             const ribW = Math.min(s.maxW - 10, Math.max(s.r * 1.35, ctx.measureText(rankTxt).width + 44));
             todayDrawRoundedRect(ctx, s.cx - ribW / 2, ribY, ribW, s.rnkH, s.rnkH / 2);
             ctx.fillStyle = pal.pillBg;
@@ -22160,14 +22201,14 @@ const iconBox = document.getElementById('exam-banner-icon-box');
             ctx.stroke();
             ctx.fillStyle = '#ffffff';
             ctx.fillText(todayWrapLines(ctx, rankTxt, ribW - 22, 1)[0] || rankTxt, s.cx, ribY + s.rnkH / 2 + 1);
-            nextY = ribY + s.rnkH + (N >= 4 ? 20 : 28);
+            nextY = ribY + s.rnkH + (N >= 3 ? 20 : 28);
           }
 
           // Student Name under photo
           const stuName = String(w.name || `Winner ${idx + 1}`).trim().toUpperCase();
           ctx.fillStyle = pal.headTxt;
           ctx.font = `900 ${s.nameSz}px Cinzel, Montserrat, sans-serif`;
-          const nLines = todayWrapLines(ctx, stuName, s.maxW, N >= 4 ? 1 : 2);
+          const nLines = todayWrapLines(ctx, stuName, s.maxW, N >= 3 ? 1 : 2);
           nLines.forEach((ln, li) => ctx.fillText(ln, s.cx, nextY + li * (s.nameSz + 4)));
 
           // School Name under Student Name
@@ -22175,15 +22216,79 @@ const iconBox = document.getElementById('exam-banner-icon-box');
           if (schName) {
             ctx.fillStyle = pal.bodyTxt;
             ctx.font = `700 ${s.schSz}px Inter, sans-serif`;
-            const schStart = nextY + nLines.length * (s.nameSz + 4) + (N >= 4 ? 4 : 8);
+            const schStart = nextY + nLines.length * (s.nameSz + 4) + (N >= 3 ? 4 : 8);
             const sLines = todayWrapLines(ctx, schName, s.maxW, 2);
             sLines.forEach((ln, li) => ctx.fillText(ln, s.cx, schStart + li * (s.schSz + 4)));
           }
         });
         ctx.restore();
 
+      } else if (cat === 'motivation') {
+        // CLEAN CENTERED MOTIVATION POSTER (NO PHOTO UPLOAD — LOGO AT CORNER, MOTIVATION IN CENTER, BRANCH STRIP AT BOTTOM)
+        ctx.strokeStyle = 'rgba(137, 17, 15, 0.18)';
+        ctx.lineWidth = 3;
+        ctx.strokeRect(28, 26, W - 56, safeBottom - 46);
+
+        drawTodayUnifiedBrandingLayer(ctx, W, H, logoImg, footerInfo, pal.accent, 0.10, isSquare);
+
+        ctx.save();
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+
+        const midTop = isSquare ? 215 : 265;
+
+        // Top Tag Pill
+        const tagTxt = String(data.badge || 'YODDHA ACADEMY INDIA').toUpperCase();
+        ctx.font = `800 20px ${isIndicLang ? INDIC_BODY_STACK : "Montserrat, 'Nirmala UI', 'Noto Sans', sans-serif"}`;
+        const tagW = Math.min(W - 140, Math.max(300, ctx.measureText(tagTxt).width + 80));
+        todayDrawRoundedRect(ctx, (W - tagW) / 2, midTop, tagW, 48, 24);
+        ctx.fillStyle = pal.pillBg;
+        ctx.fill();
+        ctx.strokeStyle = '#fbbf24';
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+        ctx.fillStyle = pal.pillTxt;
+        ctx.fillText(todayWrapLines(ctx, tagTxt, tagW - 30, 1)[0] || tagTxt, W / 2, midTop + 25);
+
+        // Centered Artistic Hero Headline
+        const hSize = isSquare ? 60 : 72;
+        ctx.font = `900 ${hSize}px ${isIndicLang ? INDIC_DISPLAY_STACK : "Cinzel, Montserrat, 'Nirmala UI', 'Noto Sans', sans-serif"}`;
+        const hLines = todayWrapLines(ctx, (data.headline || '').toUpperCase(), W - 130, 3);
+        const hStartY = midTop + (isSquare ? 115 : 145);
+        hLines.forEach((ln, idx) => {
+          ctx.fillStyle = idx === hLines.length - 1 ? pal.accentTxt : pal.headTxt;
+          ctx.fillText(ln, W / 2, hStartY + idx * (hSize + 14));
+        });
+
+        // Accent Divider
+        const divY = hStartY + hLines.length * (hSize + 14) + (isSquare ? 16 : 26);
+        todayDrawRoundedRect(ctx, W / 2 - 90, divY, 180, 6, 3);
+        ctx.fillStyle = pal.accent;
+        ctx.fill();
+
+        // Translucent Frosted Quote Box Centered Cleanly
+        const qBoxY = divY + (isSquare ? 34 : 48);
+        const qBoxH = Math.min(isSquare ? 260 : 340, safeBottom - qBoxY - 45);
+        todayDrawRoundedRect(ctx, 84, qBoxY, W - 168, qBoxH, 30);
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.72)';
+        ctx.fill();
+        ctx.strokeStyle = pal.accent;
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+
+        const subSize = isSquare ? 29 : 34;
+        ctx.fillStyle = pal.bodyTxt;
+        ctx.font = `700 ${subSize}px ${isIndicLang ? INDIC_BODY_STACK : "Montserrat, Inter, 'Nirmala UI', 'Noto Sans', sans-serif"}`;
+        const subLines = todayWrapLines(ctx, data.sub || '', W - 240, 4);
+        const totalSubH = subLines.length * (subSize + 14);
+        const qStartY = qBoxY + (qBoxH - totalSubH) / 2 + 12;
+        subLines.forEach((ln, idx) => {
+          ctx.fillText(ln, W / 2, qStartY + idx * (subSize + 14));
+        });
+        ctx.restore();
+
       } else {
-        // FRESH BRIGHT CANVA GALLERY PHOTO CARD + AIRY TYPOGRAPHY TEMPLATE
+        // 2. ADMISSION OPEN — FRESH BRIGHT CANVA GALLERY PHOTO CARD + AIRY TYPOGRAPHY TEMPLATE
         drawTodayUnifiedBrandingLayer(ctx, W, H, logoImg, footerInfo, pal.accent, 0.08, isSquare);
 
         const padX = 76;
@@ -22215,7 +22320,7 @@ const iconBox = document.getElementById('exam-banner-icon-box');
 
         // Tag / Badge Pill (Editable)
         const tagTxt = String(data.badge || 'YODDHA ACADEMY INDIA').toUpperCase();
-        ctx.font = '800 19px Montserrat, sans-serif';
+        ctx.font = `800 19px ${isIndicLang ? INDIC_BODY_STACK : "Montserrat, 'Nirmala UI', 'Noto Sans', sans-serif"}`;
         const tagW = Math.min(W - 140, Math.max(280, ctx.measureText(tagTxt).width + 76));
         todayDrawRoundedRect(ctx, (W - tagW) / 2, textAnchorTop, tagW, 44, 22);
         ctx.fillStyle = pal.pillBg;
@@ -22228,7 +22333,7 @@ const iconBox = document.getElementById('exam-banner-icon-box');
 
         // Main Bold Canva Headline (Editable)
         const hSize = isSquare ? 44 : 54;
-        ctx.font = `900 ${hSize}px Cinzel, Montserrat, sans-serif`;
+        ctx.font = `900 ${hSize}px ${isIndicLang ? INDIC_DISPLAY_STACK : "Cinzel, Montserrat, 'Nirmala UI', 'Noto Sans', sans-serif"}`;
         const hLines = todayWrapLines(ctx, (data.headline || '').toUpperCase(), W - 120, 2);
         const hStartY = textAnchorTop + (isSquare ? 82 : 98);
         hLines.forEach((ln, idx) => {
@@ -22240,7 +22345,7 @@ const iconBox = document.getElementById('exam-banner-icon-box');
         const subY = hStartY + hLines.length * (hSize + 8) + (isSquare ? 12 : 18);
         const subSize = isSquare ? 22 : 25;
         ctx.fillStyle = pal.bodyTxt;
-        ctx.font = `600 ${subSize}px Montserrat, Inter, sans-serif`;
+        ctx.font = `600 ${subSize}px ${isIndicLang ? INDIC_BODY_STACK : "Montserrat, Inter, 'Nirmala UI', 'Noto Sans', sans-serif"}`;
         const subLines = todayWrapLines(ctx, data.sub || '', W - 130, 3);
         subLines.forEach((ln, idx) => {
           ctx.fillText(ln, W / 2, subY + idx * (subSize + 9));
@@ -22261,7 +22366,7 @@ const iconBox = document.getElementById('exam-banner-icon-box');
             ctx.stroke();
 
             ctx.fillStyle = pal.chipTxt;
-            ctx.font = '800 18px Montserrat, sans-serif';
+            ctx.font = `800 18px ${isIndicLang ? INDIC_BODY_STACK : "Montserrat, 'Nirmala UI', 'Noto Sans', sans-serif"}`;
             ctx.fillText(todayWrapLines(ctx, ch, chipW - 22, 1)[0] || ch, cx + chipW / 2, chipsY + 26);
           });
         }
@@ -22332,6 +22437,7 @@ const iconBox = document.getElementById('exam-banner-icon-box');
       });
 
       const singleWrap = document.getElementById('today-single-poster-controls');
+      const photoStep = document.getElementById('today-poster-photo-step');
       const multiWrap = document.getElementById('today-congrats-multi-controls');
       if (category === 'congrats') {
         if (singleWrap) singleWrap.classList.add('hidden');
@@ -22339,6 +22445,10 @@ const iconBox = document.getElementById('exam-banner-icon-box');
         if (typeof renderCongratsWinnersControls === 'function') renderCongratsWinnersControls();
       } else {
         if (singleWrap) singleWrap.classList.remove('hidden');
+        if (photoStep) {
+          if (category === 'motivation') photoStep.classList.add('hidden');
+          else photoStep.classList.remove('hidden');
+        }
         if (multiWrap) multiWrap.classList.add('hidden');
       }
 
@@ -22702,6 +22812,7 @@ const iconBox = document.getElementById('exam-banner-icon-box');
   </div>
 
   <script src="public-website.js?v=2026123102"></script>
+  <script src="indian-languages.js?v=20270101"></script>
   <div id="yoddha-realtime-notif-container" class="fixed bottom-4 left-3 right-3 sm:left-auto sm:right-5 sm:w-96 z-50 space-y-2.5 pointer-events-none"></div>
   <script>
     // =========================================================================
