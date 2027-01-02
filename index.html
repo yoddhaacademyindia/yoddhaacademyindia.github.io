@@ -2229,11 +2229,11 @@
 
         <!-- 3 Simple Category Tabs -->
         <div class="grid grid-cols-3 gap-2 sm:gap-3">
-          <button type="button" id="today-tab-motivation" onclick="switchTodayCategory('motivation')" class="p-3 rounded-2xl border-2 border-[#89110f] bg-gradient-to-r from-[#89110f] to-orange-700 text-white shadow-md flex items-center justify-center sm:justify-start gap-2.5 text-left transition active:scale-95 cursor-pointer">
-            <i data-lucide="flame" class="w-4 h-4 sm:w-5 sm:h-5 flex-shrink-0"></i>
+          <button type="button" id="today-tab-motivation" onclick="switchTodayCategory('honour')" class="p-3 rounded-2xl border-2 border-[#89110f] bg-gradient-to-r from-[#89110f] to-orange-700 text-white shadow-md flex items-center justify-center sm:justify-start gap-2.5 text-left transition active:scale-95 cursor-pointer">
+            <i data-lucide="award" class="w-4 h-4 sm:w-5 sm:h-5 flex-shrink-0"></i>
             <div>
-              <div class="text-xs sm:text-sm font-black">1. Motivation</div>
-              <div class="hidden sm:block text-[10px] opacity-90">3 Daily Posters</div>
+              <div class="text-xs sm:text-sm font-black">1. Yoddha Honour</div>
+              <div class="hidden sm:block text-[10px] opacity-90">4 Award Posters</div>
             </div>
           </button>
 
@@ -2292,13 +2292,21 @@
               </div>
             </div>
 
-            <!-- Single-Poster Controls (Steps 2 & 3 for Motivation & Admission) -->
+            <!-- Single-Poster Controls (Steps 2 & 3 for Yoddha Honour & Admission) -->
             <div id="today-single-poster-controls" class="space-y-4">
-            <!-- Step 2: Change / Upload Photo (Shown on 2. Admission; hidden on 1. Motivation) -->
-            <div id="today-poster-photo-step" class="hidden border-t border-slate-100 pt-3.5 space-y-2.5">
+            <!-- Step 2: Change / Upload Photo (Shown on both 1. Yoddha Honour & 2. Admission) -->
+            <div id="today-poster-photo-step" class="border-t border-slate-100 pt-3.5 space-y-2.5">
               <div class="flex items-center justify-between">
-                <span class="text-[11px] font-black uppercase text-slate-500 tracking-wider">2. Poster Photo</span>
+                <span class="text-[11px] font-black uppercase text-slate-500 tracking-wider">2. Poster Photo (Center)</span>
                 <button type="button" onclick="clearPosterCustomPhoto()" class="text-[10px] font-bold text-slate-500 hover:text-[#89110f] cursor-pointer">Use Default Photo</button>
+              </div>
+
+              <!-- Quick Pick Registered Student (Visible on Yoddha Honour) -->
+              <div id="today-honour-student-pick-wrap" class="space-y-1">
+                <label for="today-honour-student-select" class="block text-[10px] font-bold text-slate-600">Quick Pick Student (Auto-fills Name &amp; Photo)</label>
+                <select id="today-honour-student-select" onchange="pickHonourStudent(this.value)" class="w-full px-3 py-2 rounded-xl border border-amber-300 bg-amber-50/40 text-xs font-bold text-slate-800 focus:border-[#89110f] focus:outline-none cursor-pointer">
+                  <option value="">-- Optional: Select Branch Student --</option>
+                </select>
               </div>
 
               <!-- Upload Your Photo + Preset Gallery Thumbnails -->
@@ -21734,9 +21742,9 @@ const iconBox = document.getElementById('exam-banner-icon-box');
 
     // ==================== TODAY POSTER STUDIO (CANVA-STYLE CLEAN TEMPLATES + PHOTO & WORD EDITOR) ====================
     const todayStudioState = {
-      category: 'motivation', // 'motivation' | 'admission' | 'congrats'
+      category: 'honour',     // 'honour' | 'admission' | 'congrats'
       format: 'portrait',     // 'portrait' (1080x1350) | 'square' (1080x1080)
-      motivationSlot: 0,      // 0..2 (3 daily motivation posters)
+      honourSlot: 0,          // 0..3 (4 Yoddha Honour Award posters)
       admissionSlot: 0,       // 0..2 (3 weekly 7-day admission ads)
       congratsSlot: 0,        // 0..2 (3 clean winner frame layouts)
       colorTheme: '',         // '' (use template default) | fresh themes
@@ -21835,22 +21843,43 @@ const iconBox = document.getElementById('exam-banner-icon-box');
       }
     };
 
-    const TODAY_MOTIVATION_BANK = [
-      { badge: 'WARRIOR DISCIPLINE', headline: 'DISCIPLINE BUILDS\nCHAMPIONS', sub: 'Hold your Lathi with pride. One focused hour daily shapes a fearless future.', photo: 'assets/boys-squad.jpg', theme: 'freshAqua' },
-      { badge: 'INNER FOCUS', headline: 'EYES ON GOAL,\nFEAR ON NOTHING', sub: 'A calm mind moves faster than brute strength. Train your reflexes and mind.', photo: 'assets/stu-boy-3.jpg', theme: 'freshMint' },
-      { badge: 'RISING GENERATION', headline: 'STRONG ROOTS,\nFEARLESS YOUTH', sub: 'Screens fade, trends pass — confidence and Indian martial pride stay forever.', photo: 'assets/girls-squad.jpg', theme: 'freshRainbow' },
-      { badge: 'DAILY CONSISTENCY', headline: 'SMALL STEPS DAILY\nWIN STATE CROWNS', sub: 'Every champion started with Day 1 practice. Respect every session today.', photo: 'assets/about-heritage.jpg', theme: 'freshPeach' },
-      { badge: 'COURAGE & HONOR', headline: 'CONFIDENCE STARTS\nON THE GROUND', sub: 'True self-defense is standing tall with calm posture, clarity, and courage.', photo: 'assets/student-1.jpg', theme: 'freshAqua' },
-      { badge: 'NO EXCUSES', headline: 'HARD WORK BEATS\nEXCUSES DAILY', sub: 'Champions show up, listen to their coach, and grow stronger every week.', photo: 'assets/boys-squad.jpg', theme: 'freshMint' },
-      { badge: 'INDIAN HERITAGE', headline: 'CARRY HERITAGE\nWITH PRIDE', sub: 'When youth master Lathi-Kathi, centuries of Indian valor live through them.', photo: 'assets/about-heritage.jpg', theme: 'freshRainbow' },
-      { badge: 'UNBREAKABLE MIND', headline: 'FALL SEVEN TIMES,\nRISE STRONGER', sub: 'Mistakes during practice sharpen perfection. Adjust your grip and shine.', photo: 'assets/stu-boy-3.jpg', theme: 'freshPeach' },
-      { badge: 'SCREEN-FREE POWER', headline: 'TRADE SCREENS FOR\nREAL ACTION', sub: 'Open ground, sharp coordination, and active friendships that last a lifetime.', photo: 'assets/girls-squad.jpg', theme: 'freshAqua' },
-      { badge: 'TEAM UNITY', headline: 'TRAIN TOGETHER,\nGROW TOGETHER', sub: 'Courage multiplies when every student of the branch trains like one family.', photo: 'assets/boys-squad.jpg', theme: 'freshMint' },
-      { badge: 'CLEAN TECHNIQUE', headline: 'SPEED FLOWS FROM\nPURE BASICS', sub: 'Steady footwork and clean wrist control create effortless speed and grace.', photo: 'assets/student-1.jpg', theme: 'freshRainbow' },
-      { badge: 'PARENT PRIDE', headline: 'WATCH DISCIPLINE\nBOOST STUDIES', sub: 'Active warriors stay calmer under exam pressure and focus sharper in class.', photo: 'assets/girls-squad.jpg', theme: 'freshPeach' },
-      { badge: 'STAY READY', headline: 'PREPARE QUIETLY,\nSHINE LOUDLY', sub: 'The podium rewards hours practiced long before the competition begins.', photo: 'assets/about-heritage.jpg', theme: 'freshAqua' },
-      { badge: 'SELF-RELIANCE', headline: 'FORGE COURAGE\nFROM WITHIN', sub: 'Confidence is built through sweat, posture, and conquering self-doubt.', photo: 'assets/stu-boy-3.jpg', theme: 'freshMint' },
-      { badge: 'NEXT MILESTONE', headline: 'YOUR NEXT LEVEL\nBEGINS TODAY', sub: 'Level 1 or National podium — honor every step of your Yoddha journey.', photo: 'assets/boys-squad.jpg', theme: 'freshRainbow' }
+    const TODAY_HONOUR_AWARDS = [
+      {
+        shortLabel: '100% Attendance',
+        awardTitle: 'Yoddha Honour — 100% Attendance Award',
+        badge: '100% ATTENDANCE AWARD',
+        headline: 'AARAV DESHMUKH',
+        sub: 'Honoured for 100% regular attendance, punctuality & dedicated daily Lathi-Kathi training.',
+        photo: 'assets/stu-boy-3.jpg',
+        theme: 'freshGold'
+      },
+      {
+        shortLabel: 'Student of Month',
+        awardTitle: 'Yoddha Honour — Student of the Month Award',
+        badge: 'STUDENT OF THE MONTH AWARD',
+        headline: 'ANANYA SHARMA',
+        sub: 'Recognised for all-round excellence, technique, focus & warrior leadership this month.',
+        photo: 'assets/girls-squad.jpg',
+        theme: 'freshAqua'
+      },
+      {
+        shortLabel: 'Most Improved',
+        awardTitle: 'Yoddha Honour — Most Improved Student Award',
+        badge: 'MOST IMPROVED STUDENT AWARD',
+        headline: 'ROHIT PATIL',
+        sub: 'Applauded for remarkable progress, consistent effort & determination on the training ground.',
+        photo: 'assets/student-1.jpg',
+        theme: 'freshMint'
+      },
+      {
+        shortLabel: 'Discipline Award',
+        awardTitle: 'Yoddha Honour — Discipline Warrior Award',
+        badge: 'DISCIPLINE WARRIOR AWARD',
+        headline: 'PRANAV KULKARNI',
+        sub: 'Awarded for exemplary discipline, respect, uniform pride & true Yoddha martial spirit.',
+        photo: 'assets/boys-squad.jpg',
+        theme: 'freshPeach'
+      }
     ];
 
     const TODAY_ADMISSION_WEEKS = [
@@ -21924,13 +21953,8 @@ const iconBox = document.getElementById('exam-banner-icon-box');
       return { dayIndex, weekIndex, dateStr };
     }
 
-    function getTodayDailyMotivationPosters() {
-      const { dayIndex } = getTodayDateIndices();
-      const n = TODAY_MOTIVATION_BANK.length;
-      return [0, 1, 2].map(slot => {
-        const idx = ((dayIndex * 3 + slot) % n + n) % n;
-        return { slot, ...TODAY_MOTIVATION_BANK[idx] };
-      });
+    function getTodayYoddhaHonourPosters() {
+      return TODAY_HONOUR_AWARDS.map((p, slot) => ({ slot, ...p }));
     }
 
     function getTodayWeeklyAdmissionPosters() {
@@ -21940,15 +21964,15 @@ const iconBox = document.getElementById('exam-banner-icon-box');
     }
 
     function getActivePosterSlot() {
-      if (todayStudioState.category === 'motivation') return todayStudioState.motivationSlot || 0;
+      if (todayStudioState.category === 'honour') return todayStudioState.honourSlot || 0;
       if (todayStudioState.category === 'admission') return todayStudioState.admissionSlot || 0;
       return todayStudioState.congratsSlot || 0;
     }
 
     function getActivePosterDefault() {
       const slot = getActivePosterSlot();
-      if (todayStudioState.category === 'motivation') {
-        const list = getTodayDailyMotivationPosters();
+      if (todayStudioState.category === 'honour') {
+        const list = getTodayYoddhaHonourPosters();
         return list[slot] || list[0];
       }
       if (todayStudioState.category === 'admission') {
@@ -22381,7 +22405,7 @@ const iconBox = document.getElementById('exam-banner-icon-box');
       const cat = todayStudioState.category;
       const [logoImg, heroImg] = await Promise.all([
         todayLoadImage('logo.png'),
-        cat === 'admission' ? todayLoadImage(data.photo) : Promise.resolve(null)
+        (cat === 'admission' || cat === 'honour') ? todayLoadImage(data.photo) : Promise.resolve(null)
       ]);
       if (seq !== todayStudioState.renderSeq) return canvas;
 
@@ -22548,67 +22572,96 @@ const iconBox = document.getElementById('exam-banner-icon-box');
         });
         ctx.restore();
 
-      } else if (cat === 'motivation') {
-        // CLEAN CENTERED MOTIVATION POSTER (NO PHOTO UPLOAD — LOGO AT CORNER, MOTIVATION IN CENTER, BRANCH STRIP AT BOTTOM)
-        ctx.strokeStyle = 'rgba(137, 17, 15, 0.18)';
-        ctx.lineWidth = 3;
-        ctx.strokeRect(28, 26, W - 56, safeBottom - 46);
+      } else if (cat === 'honour') {
+        // 1. YODDHA HONOUR — AWARD TITLE ON TOP, CENTERED STUDENT/AWARD PHOTO IN MIDDLE, STUDENT NAME & CITATION BELOW
+        ctx.strokeStyle = 'rgba(137, 17, 15, 0.22)';
+        ctx.lineWidth = 4;
+        ctx.strokeRect(26, 24, W - 52, safeBottom - 44);
 
-        drawTodayUnifiedBrandingLayer(ctx, W, H, logoImg, footerInfo, pal.accent, 0.10, isSquare);
+        drawTodayUnifiedBrandingLayer(ctx, W, H, logoImg, footerInfo, pal.accent, 0.08, isSquare);
 
         ctx.save();
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
 
-        const midTop = isSquare ? 215 : 265;
+        // Main YODDHA HONOUR Header
+        const honourTopY = isSquare ? 174 : 210;
+        ctx.fillStyle = pal.headTxt;
+        ctx.font = `900 ${isSquare ? 48 : 56}px ${isIndicLang ? INDIC_DISPLAY_STACK : "Cinzel, Montserrat, 'Nirmala UI', 'Noto Sans', serif"}`;
+        ctx.fillText('YODDHA HONOUR', W / 2, honourTopY);
 
-        // Top Tag Pill
-        const tagTxt = String(data.badge || 'YODDHA ACADEMY INDIA').toUpperCase();
-        ctx.font = `800 20px ${isIndicLang ? INDIC_BODY_STACK : "Montserrat, 'Nirmala UI', 'Noto Sans', sans-serif"}`;
-        const tagW = Math.min(W - 140, Math.max(300, ctx.measureText(tagTxt).width + 80));
-        todayDrawRoundedRect(ctx, (W - tagW) / 2, midTop, tagW, 48, 24);
+        // Award Category Pill (100% Attendance / Student of the Month / Most Improved / Discipline Warrior)
+        const awardPillY = honourTopY + (isSquare ? 46 : 56);
+        const awardTagTxt = String(data.badge || '100% ATTENDANCE AWARD').toUpperCase();
+        ctx.font = `800 ${isSquare ? 19 : 21}px ${isIndicLang ? INDIC_BODY_STACK : "Montserrat, 'Nirmala UI', 'Noto Sans', sans-serif"}`;
+        const awardPillW = Math.min(W - 120, Math.max(360, ctx.measureText(awardTagTxt).width + 80));
+        todayDrawRoundedRect(ctx, (W - awardPillW) / 2, awardPillY, awardPillW, 46, 23);
         ctx.fillStyle = pal.pillBg;
         ctx.fill();
         ctx.strokeStyle = '#fbbf24';
         ctx.lineWidth = 2.5;
         ctx.stroke();
         ctx.fillStyle = pal.pillTxt;
-        ctx.fillText(todayWrapLines(ctx, tagTxt, tagW - 30, 1)[0] || tagTxt, W / 2, midTop + 25);
+        ctx.fillText(todayWrapLines(ctx, awardTagTxt, awardPillW - 30, 1)[0] || awardTagTxt, W / 2, awardPillY + 24);
 
-        // Centered Artistic Hero Headline
-        const hSize = isSquare ? 60 : 72;
-        ctx.font = `900 ${hSize}px ${isIndicLang ? INDIC_DISPLAY_STACK : "Cinzel, Montserrat, 'Nirmala UI', 'Noto Sans', sans-serif"}`;
-        const hLines = todayWrapLines(ctx, (data.headline || '').toUpperCase(), W - 130, 3);
-        const hStartY = midTop + (isSquare ? 115 : 145);
-        hLines.forEach((ln, idx) => {
-          ctx.fillStyle = idx === hLines.length - 1 ? pal.accentTxt : pal.headTxt;
-          ctx.fillText(ln, W / 2, hStartY + idx * (hSize + 14));
+        // CENTER PHOTO FRAME (1 Centered Photo Upload)
+        const photoR = isSquare ? 155 : 204;
+        const photoCy = awardPillY + 46 + (isSquare ? 28 : 44) + photoR;
+        const photoCx = W / 2;
+
+        // Crisp Halo + Gold & Maroon Rings
+        ctx.beginPath();
+        ctx.arc(photoCx, photoCy, photoR + 14, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.96)';
+        ctx.fill();
+        ctx.strokeStyle = '#fbbf24';
+        ctx.lineWidth = 4;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(photoCx, photoCy, photoR + 6, 0, Math.PI * 2);
+        ctx.fillStyle = '#89110f';
+        ctx.fill();
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(photoCx, photoCy, photoR - 1, 0, Math.PI * 2);
+        ctx.clip();
+        if (heroImg) {
+          todayDrawCoverImage(ctx, heroImg, photoCx - photoR, photoCy - photoR, photoR * 2, photoR * 2, zoom);
+        } else {
+          ctx.fillStyle = '#f1f5f9';
+          ctx.fillRect(photoCx - photoR, photoCy - photoR, photoR * 2, photoR * 2);
+          ctx.fillStyle = '#64748b';
+          ctx.font = '800 26px Montserrat, sans-serif';
+          ctx.fillText('UPLOAD PHOTO', photoCx, photoCy);
+        }
+        ctx.restore();
+
+        // Student Name below Center Photo
+        const nameY = photoCy + photoR + (isSquare ? 50 : 66);
+        const nameSize = isSquare ? 42 : 52;
+        ctx.fillStyle = pal.headTxt;
+        ctx.font = `900 ${nameSize}px ${isIndicLang ? INDIC_DISPLAY_STACK : "Cinzel, Montserrat, 'Nirmala UI', 'Noto Sans', serif"}`;
+        const nameLines = todayWrapLines(ctx, (data.headline || 'STUDENT NAME').toUpperCase(), W - 120, 2);
+        nameLines.forEach((ln, idx) => {
+          ctx.fillText(ln, W / 2, nameY + idx * (nameSize + 8));
         });
 
         // Accent Divider
-        const divY = hStartY + hLines.length * (hSize + 14) + (isSquare ? 16 : 26);
-        todayDrawRoundedRect(ctx, W / 2 - 90, divY, 180, 6, 3);
+        const divY = nameY + nameLines.length * (nameSize + 8) + (isSquare ? 8 : 14);
+        todayDrawRoundedRect(ctx, W / 2 - 80, divY, 160, 5, 2.5);
         ctx.fillStyle = pal.accent;
         ctx.fill();
 
-        // Translucent Frosted Quote Box Centered Cleanly
-        const qBoxY = divY + (isSquare ? 34 : 48);
-        const qBoxH = Math.min(isSquare ? 260 : 340, safeBottom - qBoxY - 45);
-        todayDrawRoundedRect(ctx, 84, qBoxY, W - 168, qBoxH, 30);
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.72)';
-        ctx.fill();
-        ctx.strokeStyle = pal.accent;
-        ctx.lineWidth = 2.5;
-        ctx.stroke();
-
-        const subSize = isSquare ? 29 : 34;
+        // Award Citation / School Description cleanly above Footer Strip
+        const citeY = divY + (isSquare ? 34 : 44);
+        const citeSize = isSquare ? 22 : 26;
         ctx.fillStyle = pal.bodyTxt;
-        ctx.font = `700 ${subSize}px ${isIndicLang ? INDIC_BODY_STACK : "Montserrat, Inter, 'Nirmala UI', 'Noto Sans', sans-serif"}`;
-        const subLines = todayWrapLines(ctx, data.sub || '', W - 240, 4);
-        const totalSubH = subLines.length * (subSize + 14);
-        const qStartY = qBoxY + (qBoxH - totalSubH) / 2 + 12;
-        subLines.forEach((ln, idx) => {
-          ctx.fillText(ln, W / 2, qStartY + idx * (subSize + 14));
+        ctx.font = `600 ${citeSize}px ${isIndicLang ? INDIC_BODY_STACK : "Montserrat, Inter, 'Nirmala UI', 'Noto Sans', sans-serif"}`;
+        const citeLines = todayWrapLines(ctx, data.sub || '', W - 140, 3);
+        citeLines.forEach((ln, idx) => {
+          ctx.fillText(ln, W / 2, citeY + idx * (citeSize + 10));
         });
         ctx.restore();
 
@@ -22718,11 +22771,12 @@ const iconBox = document.getElementById('exam-banner-icon-box');
       if (!wrap) return;
       const cat = todayStudioState.category;
       const activeSlot = getActivePosterSlot();
-      const labels = cat === 'motivation'
-        ? ['Design 1', 'Design 2', 'Design 3']
+      const labels = cat === 'honour'
+        ? TODAY_HONOUR_AWARDS.map(a => a.shortLabel)
         : cat === 'admission'
           ? ['Ad 1', 'Ad 2', 'Ad 3']
           : ['Gold Frame', 'Maroon Honor', 'Royal Blue'];
+      wrap.className = cat === 'honour' ? 'grid grid-cols-2 gap-2' : 'grid grid-cols-3 gap-2';
       wrap.innerHTML = labels.map((lbl, idx) => {
         const active = (activeSlot === idx);
         return `
@@ -22735,7 +22789,7 @@ const iconBox = document.getElementById('exam-banner-icon-box');
 
     function selectPosterSlot(slot) {
       const s = Number(slot) || 0;
-      if (todayStudioState.category === 'motivation') todayStudioState.motivationSlot = s;
+      if (todayStudioState.category === 'honour') todayStudioState.honourSlot = s;
       else if (todayStudioState.category === 'admission') todayStudioState.admissionSlot = s;
       else todayStudioState.congratsSlot = s;
       renderTemplatePills();
@@ -22743,10 +22797,49 @@ const iconBox = document.getElementById('exam-banner-icon-box');
       renderTodayPosterCanvas();
     }
 
+    function populateHonourStudentSelect() {
+      const sel = document.getElementById('today-honour-student-select');
+      if (!sel) return;
+      const opts = ['<option value="">-- Optional: Select Branch Student --</option>'];
+      (todayStudioState.visibleStudents || []).forEach(s => {
+        const sid = s.studentId || s.id || '';
+        const sname = s.studentName || s.fullName || s.name || sid;
+        if (sid || sname) {
+          opts.push(`<option value="${escapeHtmlAttr(sid)}">${escapeHtmlAttr(sname)}</option>`);
+        }
+      });
+      sel.innerHTML = opts.join('');
+    }
+
+    function pickHonourStudent(stuId) {
+      if (!stuId) return;
+      const sId = String(stuId).toUpperCase();
+      const stu = (adminState.students || []).find(s =>
+        String(s.studentId || s.id || '').toUpperCase() === sId
+      );
+      if (!stu) return;
+      const key = getActivePosterKey();
+      const def = getActivePosterDefault();
+      const existingEdit = todayStudioState.edits[key] || {};
+      const stuName = stu.studentName || stu.fullName || stu.name || def.headline;
+      const schoolTxt = stu.schoolName || stu.school || '';
+      todayStudioState.edits[key] = {
+        badge: existingEdit.badge !== undefined ? existingEdit.badge : def.badge,
+        headline: stuName,
+        sub: schoolTxt ? `${def.sub} (${schoolTxt})` : (existingEdit.sub !== undefined ? existingEdit.sub : def.sub)
+      };
+      if (stu.photo && stu.photo.length > 20) {
+        todayStudioState.customPhotoData = stu.photo;
+      }
+      syncEditorInputsFromActivePoster();
+      renderTodayPosterCanvas();
+    }
+
     function switchTodayCategory(category) {
-      todayStudioState.category = category;
+      const cat = (category === 'motivation') ? 'honour' : category;
+      todayStudioState.category = cat;
       const tabs = {
-        motivation: document.getElementById('today-tab-motivation'),
+        honour: document.getElementById('today-tab-motivation'),
         admission: document.getElementById('today-tab-admission'),
         congrats: document.getElementById('today-tab-congrats')
       };
@@ -22754,7 +22847,7 @@ const iconBox = document.getElementById('exam-banner-icon-box');
       Object.keys(tabs).forEach(k => {
         const el = tabs[k];
         if (!el) return;
-        if (k === category) {
+        if (k === cat) {
           el.className = 'p-3 rounded-2xl border-2 border-[#89110f] bg-gradient-to-r from-[#89110f] to-orange-700 text-white shadow-md flex items-center justify-center sm:justify-start gap-2.5 text-left transition active:scale-95 cursor-pointer';
         } else {
           el.className = 'p-3 rounded-2xl border-2 border-orange-200 bg-white hover:border-orange-400 text-slate-800 shadow-sm flex items-center justify-center sm:justify-start gap-2.5 text-left transition active:scale-95 cursor-pointer';
@@ -22763,17 +22856,23 @@ const iconBox = document.getElementById('exam-banner-icon-box');
 
       const singleWrap = document.getElementById('today-single-poster-controls');
       const photoStep = document.getElementById('today-poster-photo-step');
+      const pickWrap = document.getElementById('today-honour-student-pick-wrap');
+      const hLbl = document.getElementById('today-edit-headline-label');
+      const sLbl = document.getElementById('today-edit-sub-label');
       const multiWrap = document.getElementById('today-congrats-multi-controls');
-      if (category === 'congrats') {
+      if (cat === 'congrats') {
         if (singleWrap) singleWrap.classList.add('hidden');
         if (multiWrap) multiWrap.classList.remove('hidden');
         if (typeof renderCongratsWinnersControls === 'function') renderCongratsWinnersControls();
       } else {
         if (singleWrap) singleWrap.classList.remove('hidden');
-        if (photoStep) {
-          if (category === 'motivation') photoStep.classList.add('hidden');
-          else photoStep.classList.remove('hidden');
+        if (photoStep) photoStep.classList.remove('hidden');
+        if (pickWrap) {
+          if (cat === 'honour') pickWrap.classList.remove('hidden');
+          else pickWrap.classList.add('hidden');
         }
+        if (hLbl) hLbl.textContent = (cat === 'honour') ? 'Student Full Name' : 'Main Bold Headline';
+        if (sLbl) sLbl.textContent = (cat === 'honour') ? 'Award Citation / School Name' : 'Quote / Benefits / Short Message';
         if (multiWrap) multiWrap.classList.add('hidden');
       }
 
@@ -22990,12 +23089,13 @@ const iconBox = document.getElementById('exam-banner-icon-box');
       });
 
       populateTodayPosterAddressOptions();
-      switchTodayCategory(todayStudioState.category || 'motivation');
+      populateHonourStudentSelect();
+      switchTodayCategory(todayStudioState.category || 'honour');
     }
 
     function getTodayDownloadFilename() {
       const cat = todayStudioState.category;
-      if (cat === 'motivation') return `Yoddha_Poster_Motivation_${todayStudioState.motivationSlot + 1}.png`;
+      if (cat === 'honour') return `Yoddha_Poster_Honour_${todayStudioState.honourSlot + 1}.png`;
       if (cat === 'admission') return `Yoddha_Poster_Admission_${todayStudioState.admissionSlot + 1}.png`;
       const winners = todayStudioState.congratsWinners || [];
       if (winners.length > 1) return `Yoddha_Poster_Congrats_${winners.length}Winners.png`;

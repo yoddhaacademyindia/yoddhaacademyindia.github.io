@@ -37,7 +37,7 @@ const navColors = navBorderIds.map(id => {
 assert(navColors.every(Boolean), 'Every nav button must define a distinct border color');
 assert(new Set(navColors).size === navBorderIds.length, 'Every nav button border color must be unique');
 assert(html.includes('id="page-today"') && html.includes('<span>Poster Studio</span>'), 'Missing #page-today Poster Studio section');
-assert(html.includes('1. Motivation') && html.includes('2. Admission') && html.includes('3. Congrats'), 'Missing 3 clean tabs');
+assert(html.includes('1. Yoddha Honour') && html.includes('4 Award Posters') && html.includes('2. Admission') && html.includes('3. Congrats'), 'Missing 3 clean tabs (1. Yoddha Honour, 2. Admission, 3. Congrats)');
 assert(html.includes('id="today-poster-photo-input"') && html.includes('id="today-edit-badge"') && html.includes('id="today-edit-headline"') && html.includes('id="today-edit-sub"'), 'Missing Canva Photo & Word controls');
 assert(html.includes('id="today-congrats-multi-controls"') && html.includes('id="today-congrats-main-headline"') && html.includes('id="today-congrats-competition"') && html.includes('id="btn-add-congrats-winner"'), 'Missing 1-to-6 Congrats multi-winner controls');
 assert(html.includes('id="btn-today-share-poster"') && html.includes('onclick="shareTodayPoster()"'), 'Missing Share button below poster');
@@ -196,16 +196,21 @@ vm.runInContext(todayCode, sandbox);
   assert.strictEqual(footer.contactNumber, '9822011223');
   assert.strictEqual(footer.fullAddress, 'Shivaji Park Ground, Dadar West, Mumbai - 400028');
 
-  // 2. Daily Motivation 3 distinct posters + Canva word & photo edit
-  const mot = sandbox.getTodayDailyMotivationPosters();
-  assert.strictEqual(mot.length, 3);
-  assert.notStrictEqual(mot[0].headline, mot[1].headline);
+  // 2. Yoddha Honour (4 distinct award posters + center photo upload + word edits)
+  const honours = sandbox.getTodayYoddhaHonourPosters();
+  assert.strictEqual(honours.length, 4);
+  assert(honours[0].awardTitle.includes('100% Attendance Award'));
+  assert(honours[1].awardTitle.includes('Student of the Month Award'));
+  assert(honours[2].awardTitle.includes('Most Improved Student Award'));
+  assert(honours[3].awardTitle.includes('Discipline Warrior Award'));
 
   sandbox.initTodayPosterStudio();
   drawLog.reset();
   await sandbox.renderTodayPosterCanvas();
   assert.strictEqual(drawLog.width, 1080);
   assert.strictEqual(drawLog.height, 1350);
+  assert(drawLog.texts.includes('YODDHA HONOUR'), 'Missing YODDHA HONOUR title');
+  assert(drawLog.texts.includes('100% ATTENDANCE AWARD'), 'Missing 100% Attendance Award pill');
   assert(drawLog.texts.includes('YODDHA ACADEMY MUMBAI'), 'Missing branch district footer');
   assert(drawLog.imageDraws.filter(d => d.src === 'logo.png').some(l => l.alpha < 0.2), 'Missing logo watermark');
   assert(drawLog.imageDraws.filter(d => d.src === 'logo.png').some(l => l.alpha === 1 && l.w >= 108 && l.w <= 125 && l.cropped), 'Corner official logo should be balanced (108-120px) with tight crest crop');
@@ -216,18 +221,27 @@ vm.runInContext(todayCode, sandbox);
   sandbox.setPosterColorTheme('freshCoral');
   await sandbox.renderTodayPosterCanvas();
 
-  // Daily Motivation draws ONLY logo.png (no hero photo), + centered quote & edited headline
-  getEl('today-edit-headline').value = 'MY CUSTOM YODDHA QUOTE';
-  getEl('today-edit-sub').value = 'Train hard with full heart';
+  // Yoddha Honour supports uploading/picking 1 centered student photo + editing student name
+  vm.runInContext("todayStudioState.customPhotoData = 'data:image/png;base64,HONOUR_STU_PHOTO';", sandbox);
+  getEl('today-edit-headline').value = 'VIRAJ DESHMUKH';
+  getEl('today-edit-sub').value = 'Honoured for 100% punctuality in Morning Batch';
   drawLog.reset();
   await sandbox.onPosterTextEdited();
   await sandbox.renderTodayPosterCanvas();
-  assert(drawLog.texts.includes('MY CUSTOM YODDHA QUOTE'), 'Edited headline did not render on poster');
-  assert(drawLog.imageDraws.every(d => d.src === 'logo.png'), 'Motivation poster must NOT render a hero photo (only corner logo + watermark)');
+  assert(drawLog.texts.includes('VIRAJ DESHMUKH'), 'Edited student name did not render on Yoddha Honour poster');
+  assert(drawLog.imageDraws.some(d => d.src === 'data:image/png;base64,HONOUR_STU_PHOTO'), 'Yoddha Honour poster must render centered uploaded photo');
 
-  // Reset restores today's automatic text
+  // Reset restores default award student text & verify all 4 award slots render cleanly
   sandbox.resetPosterTextToDefault();
-  assert.notStrictEqual(getEl('today-edit-headline').value, 'MY CUSTOM YODDHA QUOTE');
+  assert.notStrictEqual(getEl('today-edit-headline').value, 'VIRAJ DESHMUKH');
+  for (let slot = 0; slot < 4; slot++) {
+    drawLog.reset();
+    sandbox.selectPosterSlot(slot);
+    await sandbox.renderTodayPosterCanvas();
+    assert(drawLog.texts.includes(honours[slot].badge), `Award badge missing for slot ${slot}`);
+  }
+  sandbox.selectPosterSlot(0);
+  sandbox.clearPosterCustomPhoto();
 
   // 3. Weekly Admission Open (3 ads, clean chips + custom hero photo + square toggle)
   sandbox.setTodayPosterFormat('square');
