@@ -177,6 +177,7 @@ function doGet(e) {
                   taluka: String(row[15] || "").trim(),
                   signature: String(row[16] || "").trim(),
                   agreementDate: String(row[17] || "").trim(),
+                  schools: parseSchoolsArrayField(row[18]),
                   photo: trnPhoto,
                   message: "Trainer authentication successful"
                 };
@@ -242,7 +243,8 @@ function doGet(e) {
             aadharPhoto: String(tr[14] || "").trim(),
             taluka: String(tr[15] || "").trim(),
             signature: String(tr[16] || "").trim(),
-            agreementDate: String(tr[17] || "").trim()
+            agreementDate: String(tr[17] || "").trim(),
+            schools: parseSchoolsArrayField(tr[18])
           });
         }
       }
@@ -644,15 +646,16 @@ function doPost(e) {
         "Timestamp", "Trainer ID", "Full Name", "Position", "Status",
         "Calling Mobile", "WhatsApp Mobile", "Official Email", "State",
         "District", "Branch", "Full Address", "Login PIN / Password",
-        "Trainer Photo", "Aadhaar Photo", "Taluka", "Trainer Signature", "Agreement Signed Date"
+        "Trainer Photo", "Aadhaar Photo", "Taluka", "Trainer Signature", "Agreement Signed Date", "Assigned Schools"
       ]);
       try {
-        if (sheet.getMaxColumns() < 18) {
-          sheet.insertColumnsAfter(sheet.getMaxColumns(), 18 - sheet.getMaxColumns());
+        if (sheet.getMaxColumns() < 19) {
+          sheet.insertColumnsAfter(sheet.getMaxColumns(), 19 - sheet.getMaxColumns());
         }
         if (!String(sheet.getRange(1, 16).getValue() || "").trim()) sheet.getRange(1, 16).setValue("Taluka");
         if (!String(sheet.getRange(1, 17).getValue() || "").trim()) sheet.getRange(1, 17).setValue("Trainer Signature");
         if (!String(sheet.getRange(1, 18).getValue() || "").trim()) sheet.getRange(1, 18).setValue("Agreement Signed Date");
+        if (!String(sheet.getRange(1, 19).getValue() || "").trim()) sheet.getRange(1, 19).setValue("Assigned Schools");
       } catch(hdrErr) {}
 
       var trainerId = data.trainerId || data.id || "";
@@ -667,6 +670,15 @@ function doPost(e) {
       var trnSignature = String(data.signature || "").trim();
       if (trnSignature.length > 45000) trnSignature = trnSignature.substring(0, 45000);
       var trnAgreementDate = String(data.agreementDate || (trnSignature ? formatStandardDateString(new Date()) : "")).trim();
+      var trnSchoolsVal = "";
+      if (data.schools !== undefined) {
+        if (Array.isArray(data.schools)) {
+          trnSchoolsVal = JSON.stringify(data.schools);
+        } else {
+          var rawSchStr = String(data.schools || "").trim();
+          trnSchoolsVal = rawSchStr || "[]";
+        }
+      }
 
       var rowData = [
         formatStandardTimestamp(new Date()),
@@ -686,11 +698,15 @@ function doPost(e) {
         trnAadhar,
         trnTaluka,
         trnSignature,
-        trnAgreementDate
+        trnAgreementDate,
+        trnSchoolsVal
       ];
 
       var updated = updateRowIfExistsOrMerge(sheet, 2, trainerId, rowData);
-      if (!updated) sheet.appendRow(rowData);
+      if (!updated) {
+        if (!rowData[18]) rowData[18] = "[]";
+        sheet.appendRow(rowData);
+      }
 
       // Send 100% FREE Welcome & Credentials Email to Trainer via MailApp
       var emailSent = false;
@@ -1745,6 +1761,18 @@ function sendStudentAdmissionEmail(toEmail, studentName, studentId, level, train
  * Searches column (1-based index) for matchVal. If found, updates that entire row,
  * intelligently merging non-empty new values without overwriting existing data.
  */
+function parseSchoolsArrayField(val) {
+  if (Array.isArray(val)) return val;
+  var s = String(val || "").trim();
+  if (!s || s === "undefined" || s === "null") return [];
+  try {
+    var parsed = JSON.parse(s);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (e) {
+    return [];
+  }
+}
+
 function updateRowIfExistsOrMerge(sheet, colIndex, matchVal, newRowData) {
   if (!matchVal) return false;
   var data = sheet.getDataRange().getValues();
@@ -1811,7 +1839,7 @@ function setupAllAcademySheets() {
     "Timestamp", "Trainer ID", "Full Name", "Position", "Status",
     "Calling Mobile", "WhatsApp Mobile", "Official Email", "State",
     "District", "Branch", "Full Address", "Login PIN / Password",
-    "Trainer Photo", "Aadhaar Photo", "Taluka", "Trainer Signature", "Agreement Signed Date"
+    "Trainer Photo", "Aadhaar Photo", "Taluka", "Trainer Signature", "Agreement Signed Date", "Assigned Schools"
   ]);
 
   // 2. Students

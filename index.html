@@ -2374,14 +2374,29 @@
               </div>
             </div>
 
+            <!-- Poster Footer Address Selector (Main Branch or Assigned School) -->
+            <div id="today-footer-address-box" class="border-t border-slate-100 pt-3 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <label for="today-footer-address-select" class="text-[11px] font-black uppercase text-slate-600 tracking-wider flex items-center gap-1.5">
+                  <i data-lucide="map-pin" class="w-3.5 h-3.5 text-[#89110f]"></i>
+                  <span>Poster Branch / School Address</span>
+                </label>
+                <span id="today-footer-school-count-pill" class="hidden text-[10px] font-black bg-amber-100 text-[#89110f] px-2 py-0.5 rounded-full">Main Branch</span>
+              </div>
+              <select id="today-footer-address-select" onchange="setTodayPosterAddressSelection(this.value)" class="w-full px-3 py-2 rounded-xl border-2 border-amber-200 bg-amber-50/40 focus:border-[#89110f] focus:outline-none text-xs font-bold text-slate-800 cursor-pointer">
+                <option value="main">Main Branch Address</option>
+              </select>
+              <p id="today-footer-address-hint" class="hidden text-[10px] font-semibold text-slate-500">Select Main Branch or assigned School address to display below District on poster.</p>
+            </div>
+
             <!-- Auto Branch Footer Mini Indicator -->
-            <div class="bg-slate-50 border border-slate-200 rounded-2xl px-3 py-2 text-[11px] flex items-center justify-between gap-2">
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl px-3 py-2 text-[11px] space-y-0.5">
               <div class="truncate">
                 <span class="font-black text-[#89110f]" id="today-footer-preview-title">YODDHA ACADEMY INDIA</span>
                 <span class="text-slate-500"> • </span>
                 <span class="font-semibold text-slate-700" id="today-footer-preview-trainer">Trainer • Phone</span>
               </div>
-              <span id="today-footer-preview-address" class="hidden"></span>
+              <div id="today-footer-preview-address" class="text-[10px] font-medium text-slate-600 truncate">Official Address</div>
             </div>
           </div>
 
@@ -2837,6 +2852,27 @@
           </div>
         </div>
 
+        <!-- SECTION 4: ASSIGNED TEACHING SCHOOLS (OPTIONAL - ADMIN ONLY) -->
+        <div class="bg-amber-50/40 border border-amber-200/70 p-4 sm:p-5 rounded-2xl space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-amber-200 pb-2">
+            <div>
+              <h4 class="text-xs font-black uppercase tracking-wider text-amber-900 flex items-center gap-1.5">
+                <i data-lucide="school" class="w-4 h-4 text-amber-600"></i>
+                <span>4. Add Teaching Schools (Optional)</span>
+              </h4>
+              <p class="text-[10px] text-slate-500 font-medium mt-0.5">Besides the Main Branch address above, add nearby schools where this Trainer also teaches. Only Admin can add, edit, or delete schools.</p>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300 text-[10px] font-black uppercase w-fit">Admin Only</span>
+          </div>
+          <div id="adm-trn-schools-list" class="space-y-2.5">
+            <!-- Dynamic School Name & Full Address rows -->
+          </div>
+          <button type="button" onclick="addTrainerSchoolRow('adm')" class="w-full py-2.5 px-3 rounded-xl border-2 border-dashed border-amber-400 bg-white hover:bg-amber-50 text-amber-900 font-black text-xs flex items-center justify-center gap-1.5 transition active:scale-95 cursor-pointer">
+            <i data-lucide="plus-circle" class="w-4 h-4"></i>
+            <span>+ Add School</span>
+          </button>
+        </div>
+
         <!-- Form Footer Actions -->
         <div class="pt-3 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3">
           <p class="text-[11px] text-slate-500 font-semibold flex items-center gap-1">
@@ -3062,6 +3098,27 @@
           </div>
         </div>
 
+        <!-- SECTION 4: ASSIGNED TEACHING SCHOOLS (OPTIONAL - ADMIN ONLY) -->
+        <div class="bg-amber-50/40 border border-amber-200/70 p-4 sm:p-5 rounded-2xl space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-amber-200 pb-2">
+            <div>
+              <h4 class="text-xs font-black uppercase tracking-wider text-amber-900 flex items-center gap-1.5">
+                <i data-lucide="school" class="w-4 h-4 text-amber-600"></i>
+                <span>4. Add Teaching Schools (Optional)</span>
+              </h4>
+              <p class="text-[10px] text-slate-500 font-medium mt-0.5">Besides the Main Branch address above, add nearby schools where this Trainer also teaches. Only Admin can add, edit, or delete schools.</p>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300 text-[10px] font-black uppercase w-fit">Admin Only</span>
+          </div>
+          <div id="adm-trn-schools-list" class="space-y-2.5">
+            <!-- Dynamic School Name & Full Address rows -->
+          </div>
+          <button type="button" onclick="addTrainerSchoolRow('adm')" class="w-full py-2.5 px-3 rounded-xl border-2 border-dashed border-amber-400 bg-white hover:bg-amber-50 text-amber-900 font-black text-xs flex items-center justify-center gap-1.5 transition active:scale-95 cursor-pointer">
+            <i data-lucide="plus-circle" class="w-4 h-4"></i>
+            <span>+ Add School</span>
+          </button>
+        </div>
+
         <!-- Form Footer Actions -->
         <div class="pt-3 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3">
           <p class="text-[11px] text-slate-500 font-semibold flex items-center gap-1">
@@ -3227,6 +3284,27 @@
           </div>
         </div>
 
+        <!-- ASSIGNED TEACHING SCHOOLS (ADMIN ONLY: ADD / EDIT / DELETE) -->
+        <div class="bg-orange-50/40 border border-orange-200/70 p-4 sm:p-5 rounded-2xl space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-orange-200 pb-2">
+            <div>
+              <h4 class="text-xs font-black uppercase tracking-wider text-orange-900 flex items-center gap-1.5">
+                <i data-lucide="school" class="w-4 h-4 text-orange-600"></i>
+                <span>Assigned Teaching Schools (Admin Only)</span>
+              </h4>
+              <p class="text-[10px] text-slate-500 font-medium mt-0.5">Add, edit, or delete nearby schools assigned to this Trainer. Visible in Trainer Profile &amp; Poster Studio.</p>
+            </div>
+            <span id="edit-trn-schools-count-badge" class="px-2.5 py-0.5 rounded-full bg-orange-100 text-orange-900 border border-orange-300 text-[10px] font-black uppercase w-fit">0 Schools</span>
+          </div>
+          <div id="edit-trn-schools-list" class="space-y-2.5">
+            <!-- Dynamic School Name & Full Address rows -->
+          </div>
+          <button type="button" onclick="addTrainerSchoolRow('edit')" class="w-full py-2.5 px-3 rounded-xl border-2 border-dashed border-orange-400 bg-white hover:bg-orange-50 text-orange-900 font-black text-xs flex items-center justify-center gap-1.5 transition active:scale-95 cursor-pointer">
+            <i data-lucide="plus-circle" class="w-4 h-4"></i>
+            <span>+ Add School</span>
+          </button>
+        </div>
+
         <!-- SECTION 3: TRAINER PROFILE PHOTO & AGREEMENT SIGNATURE UPDATE -->
         <div class="bg-orange-50/40 border border-orange-200/70 p-4 sm:p-5 rounded-2xl space-y-4">
           <h4 class="text-xs font-black uppercase tracking-wider text-orange-900 flex items-center gap-1.5 border-b border-orange-200 pb-2">
@@ -3261,6 +3339,27 @@
               </div>
             </div>
           </div>
+        </div>
+
+        <!-- SECTION 4: ASSIGNED TEACHING SCHOOLS (OPTIONAL - ADMIN ONLY) -->
+        <div class="bg-amber-50/40 border border-amber-200/70 p-4 sm:p-5 rounded-2xl space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-amber-200 pb-2">
+            <div>
+              <h4 class="text-xs font-black uppercase tracking-wider text-amber-900 flex items-center gap-1.5">
+                <i data-lucide="school" class="w-4 h-4 text-amber-600"></i>
+                <span>4. Add Teaching Schools (Optional)</span>
+              </h4>
+              <p class="text-[10px] text-slate-500 font-medium mt-0.5">Besides the Main Branch address above, add nearby schools where this Trainer also teaches. Only Admin can add, edit, or delete schools.</p>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300 text-[10px] font-black uppercase w-fit">Admin Only</span>
+          </div>
+          <div id="adm-trn-schools-list" class="space-y-2.5">
+            <!-- Dynamic School Name & Full Address rows -->
+          </div>
+          <button type="button" onclick="addTrainerSchoolRow('adm')" class="w-full py-2.5 px-3 rounded-xl border-2 border-dashed border-amber-400 bg-white hover:bg-amber-50 text-amber-900 font-black text-xs flex items-center justify-center gap-1.5 transition active:scale-95 cursor-pointer">
+            <i data-lucide="plus-circle" class="w-4 h-4"></i>
+            <span>+ Add School</span>
+          </button>
         </div>
 
         <!-- Form Footer Actions -->
@@ -7160,6 +7259,23 @@ function setupAllAcademySheets() {
             </div>
           </form>
 
+          <!-- READ-ONLY ASSIGNED SCHOOLS LIST (Admin Managed • View Only for Trainer) -->
+          <div id="tr-prof-schools-card" class="mt-5 bg-white border border-amber-200 rounded-2xl p-4 sm:p-5 space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-amber-100 pb-2">
+              <div>
+                <h5 class="text-xs sm:text-sm font-black text-slate-900 flex items-center gap-1.5">
+                  <i data-lucide="school" class="w-4 h-4 text-[#89110f]"></i>
+                  <span>Assigned Schools</span>
+                </h5>
+                <p class="text-[11px] text-slate-500 font-medium">Teaching schools assigned to your branch. Only Central Admin can add, edit, or delete schools.</p>
+              </div>
+              <span id="tr-prof-schools-badge" class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-200 text-[10px] font-black uppercase w-fit">View Only</span>
+            </div>
+            <div id="tr-prof-schools-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <!-- Populated strictly read-only via JS -->
+            </div>
+          </div>
+
         </div>
 
         <!-- SECTION 2: OFFICIAL A4 AFFILIATION CERTIFICATE (MANYATA PRAMANPATRA) -->
@@ -8597,7 +8713,8 @@ function setupAllAcademySheets() {
               branch: (trn.branch || (loc.districtName + ' Branch')).replace(/Akhada/gi, 'Branch'),
               position: trn.position || 'Trainer',
               signature: trn.signature || null,
-              agreementDate: trn.agreementDate || ''
+              agreementDate: trn.agreementDate || '',
+              schools: normalizeTrainerSchools(trn.schools)
             };
 
             const trnIdx = adminState.trainers.findIndex(t => (t.trainerId || t.id || '').toUpperCase() === (adminState.currentUser.id || '').toUpperCase());
@@ -8770,7 +8887,8 @@ function setupAllAcademySheets() {
           district: loc.districtName,
           districtCode: loc.distCode,
           branch: (trn.branch || `${loc.districtName} Branch`).replace(/Akhada/gi, 'Branch'),
-          position: 'Trainer'
+          position: 'Trainer',
+          schools: normalizeTrainerSchools(trn.schools)
         };
       } else {
         adminState.currentUser = {
@@ -9209,6 +9327,9 @@ lucide.createIcons();
           handleCompetitionLevelChange(document.getElementById('adm-comp-level')?.value || 'District Level');
         } else if (formType === 'trainer') {
           prepareNewTrainerId();
+          if (typeof renderTrainerSchoolsEditorRows === 'function') {
+            renderTrainerSchoolsEditorRows('adm', [{ schoolName: '', schoolAddress: '' }]);
+          }
         } else if (formType === 'fee') {
           populateFeeModalInputs();
         }
@@ -15908,7 +16029,8 @@ const iconBox = document.getElementById('exam-banner-icon-box');
           branch: trn.branch || '',
           address: trn.address || '',
           password: trn.password || trn.pin || 'Yoddha',
-          photo: trn.photo || null
+          photo: trn.photo || null,
+          schools: normalizeTrainerSchools(trn.schools)
         }, false);
       }
 
@@ -15944,7 +16066,8 @@ const iconBox = document.getElementById('exam-banner-icon-box');
         branch: trn.branch || '',
         address: trn.address || '',
         password: trn.password || trn.pin || '',
-        photo: trn.photo || null
+        photo: trn.photo || null,
+        schools: normalizeTrainerSchools(trn.schools)
       });
     }
 
@@ -16014,7 +16137,8 @@ const iconBox = document.getElementById('exam-banner-icon-box');
             address: t.address,
             password: t.password || t.pin,
             pin: t.password || t.pin,
-            photo: compressed
+            photo: compressed,
+            schools: normalizeTrainerSchools(t.schools)
           });
           alert(`✅ Photo uploaded successfully for Trainer ${t.fullName || t.name} and synchronized with Cloud Server!`);
         } catch(err) {
@@ -16023,6 +16147,124 @@ const iconBox = document.getElementById('exam-banner-icon-box');
         }
       };
       input.click();
+    }
+
+    function normalizeTrainerSchools(raw) {
+      let arr = raw;
+      if (typeof raw === 'string') {
+        const trimmed = raw.trim();
+        if (!trimmed) return [];
+        try {
+          arr = JSON.parse(trimmed);
+        } catch (e) {
+          return [];
+        }
+      }
+      if (!Array.isArray(arr)) return [];
+      const cleaned = [];
+      for (const item of arr) {
+        if (!item || typeof item !== 'object') continue;
+        const schoolName = String(item.schoolName || item.name || '').trim();
+        const schoolAddress = String(item.schoolAddress || item.address || '').trim();
+        if (!schoolName && !schoolAddress) continue;
+        cleaned.push({ schoolName, schoolAddress });
+      }
+      return cleaned;
+    }
+
+    function readTrainerSchoolsRows(prefix, keepEmpty = false) {
+      const wrap = document.getElementById(`${prefix}-trn-schools-list`);
+      if (!wrap) return [];
+      const rows = wrap.querySelectorAll('.trn-school-row');
+      const result = [];
+      rows.forEach(row => {
+        const schoolName = String(row.querySelector('.trn-school-name-input')?.value || '').trim();
+        const schoolAddress = String(row.querySelector('.trn-school-address-input')?.value || '').trim();
+        if (keepEmpty || schoolName || schoolAddress) {
+          result.push({ schoolName, schoolAddress });
+        }
+      });
+      return result;
+    }
+
+    function renderTrainerSchoolsEditorRows(prefix, schoolsList) {
+      const wrap = document.getElementById(`${prefix}-trn-schools-list`);
+      const list = Array.isArray(schoolsList) ? schoolsList : [];
+      if (prefix === 'edit') {
+        const badge = document.getElementById('edit-trn-schools-count-badge');
+        if (badge) {
+          const filledCount = list.filter(s => (s.schoolName || s.schoolAddress)).length || list.length;
+          badge.textContent = `${filledCount} ${filledCount === 1 ? 'School' : 'Schools'}`;
+        }
+      }
+      if (!wrap) return;
+      if (!list.length) {
+        wrap.innerHTML = `<p class="text-[11px] font-semibold text-slate-500 bg-white border border-dashed border-slate-300 rounded-xl px-3 py-2.5 text-center">No extra teaching schools assigned yet. Click <strong>+ Add School</strong> below to assign a school.</p>`;
+        return;
+      }
+      const esc = (v) => String(v || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      wrap.innerHTML = list.map((s, idx) => `
+        <div class="trn-school-row bg-white border border-orange-200 rounded-xl p-3 space-y-2 shadow-xs">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[10px] font-black uppercase tracking-wider text-orange-800">School ${idx + 1}</span>
+            <button type="button" onclick="removeTrainerSchoolRow('${prefix}', ${idx})" class="px-2 py-0.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-[10px] font-black flex items-center gap-1 cursor-pointer transition">
+              <i data-lucide="trash-2" class="w-3 h-3"></i>
+              <span>Delete</span>
+            </button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[10px] font-bold text-slate-600 mb-1">School Name</label>
+              <input type="text" value="${esc(s.schoolName)}" placeholder="e.g. St. Xavier High School" class="trn-school-name-input w-full bg-slate-50/60 border border-slate-300 rounded-xl px-3 py-1.5 text-xs font-bold text-slate-900 focus:outline-none focus:border-orange-500">
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold text-slate-600 mb-1">Full School Address</label>
+              <input type="text" value="${esc(s.schoolAddress)}" placeholder="Complete Address, Landmark, City, Pincode" class="trn-school-address-input w-full bg-slate-50/60 border border-slate-300 rounded-xl px-3 py-1.5 text-xs font-semibold text-slate-900 focus:outline-none focus:border-orange-500">
+            </div>
+          </div>
+        </div>
+      `).join('');
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function addTrainerSchoolRow(prefix) {
+      const cur = readTrainerSchoolsRows(prefix, true);
+      cur.push({ schoolName: '', schoolAddress: '' });
+      renderTrainerSchoolsEditorRows(prefix, cur);
+      const wrap = document.getElementById(`${prefix}-trn-schools-list`);
+      const inputs = wrap ? wrap.querySelectorAll('.trn-school-name-input') : [];
+      if (inputs.length) inputs[inputs.length - 1].focus();
+    }
+
+    function removeTrainerSchoolRow(prefix, idx) {
+      const cur = readTrainerSchoolsRows(prefix, true);
+      cur.splice(Number(idx), 1);
+      renderTrainerSchoolsEditorRows(prefix, cur);
+    }
+
+    function renderTrainerProfileSchoolsReadOnly(rawSchools) {
+      const wrap = document.getElementById('tr-prof-schools-list');
+      const badge = document.getElementById('tr-prof-schools-badge');
+      const list = normalizeTrainerSchools(rawSchools);
+      if (badge) {
+        badge.textContent = `${list.length} ${list.length === 1 ? 'School' : 'Schools'} • View Only`;
+      }
+      if (!wrap) return;
+      if (!list.length) {
+        wrap.innerHTML = `<div class="sm:col-span-2 bg-slate-50 border border-dashed border-slate-300 rounded-xl px-3.5 py-3 text-xs font-semibold text-slate-500 text-center">No extra teaching schools assigned yet. Only Main Branch is registered. (Schools can be added by Central Admin.)</div>`;
+        return;
+      }
+      const esc = (v) => String(v || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      wrap.innerHTML = list.map((s, idx) => `
+        <div class="p-3 rounded-xl bg-amber-50/40 border border-amber-200 space-y-1">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[10px] font-black uppercase tracking-wider text-[#89110f]">School ${idx + 1}</span>
+            <span class="text-[9px] font-bold px-2 py-0.5 rounded-full bg-white text-slate-600 border border-slate-200">Assigned</span>
+          </div>
+          <p class="text-xs sm:text-sm font-black text-slate-900 break-words">${esc(s.schoolName || 'Assigned School')}</p>
+          <p class="text-[11px] font-semibold text-slate-600 break-words leading-snug">${esc(s.schoolAddress || '')}</p>
+        </div>
+      `).join('');
     }
 
     function openEditTrainerModal(id) {
@@ -16040,6 +16282,7 @@ const iconBox = document.getElementById('exam-banner-icon-box');
       document.getElementById('edit-trn-address').value = trn.address || '';
       const editTalukaEl = document.getElementById('edit-trn-taluka');
       if (editTalukaEl) editTalukaEl.value = trn.taluka || '';
+      renderTrainerSchoolsEditorRows('edit', normalizeTrainerSchools(trn.schools));
 
       // Populate trainer signature preview in edit modal
       uploadedTrainerEditSigData = trn.signature || null;
@@ -16142,6 +16385,7 @@ const iconBox = document.getElementById('exam-banner-icon-box');
       const districtName = distObj ? distObj.name : distCode;
       const address = document.getElementById('edit-trn-address').value.trim();
       const taluka = (document.getElementById('edit-trn-taluka')?.value || '').trim();
+      const schools = readTrainerSchoolsRows('edit');
 
       // Read or retain trainer photo
       let photo = uploadedTrainerEditPhotoData || adminState.trainers[trnIndex].photo || null;
@@ -16186,6 +16430,7 @@ const iconBox = document.getElementById('exam-banner-icon-box');
         districtCode: distCode,
         taluka: taluka || districtName,
         address,
+        schools,
         photo: photo || null,
         signature: signature || null,
         agreementDate: agreementDate || '',
@@ -16218,6 +16463,7 @@ const iconBox = document.getElementById('exam-banner-icon-box');
         taluka: updatedTrainer.taluka,
         branch: `${districtName} Training Center`,
         address: address,
+        schools: schools,
         password: password,
         pin: password,
         photo: photo || null,
@@ -16310,6 +16556,11 @@ const iconBox = document.getElementById('exam-banner-icon-box');
       // 4. Populate Official Yoddha Academy India Trainer Agreement (Below Certificate)
       if (typeof renderTrainerAgreementSection === 'function') {
         renderTrainerAgreementSection(tr);
+      }
+
+      // 4B. Populate Strictly Read-Only Assigned Schools Card (Managed by Admin)
+      if (typeof renderTrainerProfileSchoolsReadOnly === 'function') {
+        renderTrainerProfileSchoolsReadOnly(tr.schools);
       }
 
       if (typeof refreshTrainerAffiliationCertPreview === 'function') {
@@ -16433,7 +16684,8 @@ const iconBox = document.getElementById('exam-banner-icon-box');
         experience,
         password,
         pin: password,
-        photo: photo
+        photo: photo,
+        schools: normalizeTrainerSchools(trIdx >= 0 ? adminState.trainers[trIdx].schools : user.schools)
       };
 
       if (trIdx >= 0) {
@@ -16459,7 +16711,8 @@ const iconBox = document.getElementById('exam-banner-icon-box');
         experience,
         password,
         pin: password,
-        photo: photo
+        photo: photo,
+        schools: updatedTrainer.schools
       };
 
       // Save to localStorage
@@ -16487,7 +16740,8 @@ const iconBox = document.getElementById('exam-banner-icon-box');
           photo: photo,
           taluka: updatedTrainer.taluka || district || '',
           signature: updatedTrainer.signature || '',
-          agreementDate: updatedTrainer.agreementDate || ''
+          agreementDate: updatedTrainer.agreementDate || '',
+          schools: updatedTrainer.schools || []
         });
       }
 
@@ -17093,7 +17347,8 @@ const iconBox = document.getElementById('exam-banner-icon-box');
           photo: updated.photo || null,
           taluka: talukaVal,
           signature: sigData,
-          agreementDate: todayStr
+          agreementDate: todayStr,
+          schools: normalizeTrainerSchools(updated.schools)
         });
       }
 
@@ -18868,6 +19123,7 @@ const iconBox = document.getElementById('exam-banner-icon-box');
       const districtName = distObj ? distObj.name : distCode;
       const taluka = (document.getElementById('adm-trn-taluka')?.value || '').trim() || districtName;
       const address = document.getElementById('adm-trn-address').value.trim();
+      const schools = readTrainerSchoolsRows('adm');
 
       const status = document.getElementById('adm-trn-status').value;
       const position = document.getElementById('adm-trn-position').value;
@@ -18911,6 +19167,7 @@ const iconBox = document.getElementById('exam-banner-icon-box');
         taluka,
         branch: `${districtName} Branch`,
         address,
+        schools,
         status,
         position: position || 'Trainer',
         password,
@@ -18942,6 +19199,7 @@ const iconBox = document.getElementById('exam-banner-icon-box');
       populateDropdowns();
       renderAdminTrainers();
       if (e?.target?.reset) e.target.reset();
+      if (typeof renderTrainerSchoolsEditorRows === 'function') renderTrainerSchoolsEditorRows('adm', [{ schoolName: '', schoolAddress: '' }]);
       closeFormModal('trainer');
 
       // Dispatch official confirmation via Email (Pure Official Email Delivery)
@@ -20806,6 +21064,7 @@ const iconBox = document.getElementById('exam-banner-icon-box');
                 address: trn.address || existing.address || '',
                 taluka: trn.taluka || existing.taluka || '',
                 agreementDate: trn.agreementDate || existing.agreementDate || '',
+                schools: normalizeTrainerSchools(trn.schools !== undefined ? trn.schools : existing.schools),
                 photo: (trn.photo && trn.photo.length > 20) ? trn.photo : (existing.photo || null),
                 signature: (trn.signature && trn.signature.length > 20) ? trn.signature : (existing.signature || null),
                 aadharPhoto: (trn.aadharPhoto && trn.aadharPhoto.length > 20) ? trn.aadharPhoto : (existing.aadharPhoto || null)
@@ -20849,7 +21108,8 @@ const iconBox = document.getElementById('exam-banner-icon-box');
                     photo: freshTrn.photo || null,
                     taluka: freshTrn.taluka || freshTrn.district || '',
                     signature: freshTrn.signature,
-                    agreementDate: freshTrn.agreementDate || new Date().toISOString().slice(0, 10)
+                    agreementDate: freshTrn.agreementDate || new Date().toISOString().slice(0, 10),
+                    schools: normalizeTrainerSchools(freshTrn.schools)
                   }, false);
                 }
               }
@@ -20863,6 +21123,7 @@ const iconBox = document.getElementById('exam-banner-icon-box');
                 adminState.currentUser.position = freshTrn.position || adminState.currentUser.position;
                 adminState.currentUser.taluka = freshTrn.taluka || adminState.currentUser.taluka;
                 adminState.currentUser.agreementDate = freshTrn.agreementDate || adminState.currentUser.agreementDate;
+                adminState.currentUser.schools = normalizeTrainerSchools(freshTrn.schools);
                 if (freshTrn.photo && freshTrn.photo.length > 20) {
                   adminState.currentUser.photo = freshTrn.photo;
                 }
@@ -20877,6 +21138,12 @@ const iconBox = document.getElementById('exam-banner-icon-box');
             adminState.trainers = cloudTrainerList;
             localStorage.setItem('yoddha_admin_trainers', JSON.stringify(adminState.trainers));
             localStorage.setItem('yoddha_admin_trainers_v5', JSON.stringify(adminState.trainers));
+
+            const todayPageEl = document.getElementById('page-today');
+            if (todayPageEl && !todayPageEl.classList.contains('hidden') && typeof populateTodayPosterAddressOptions === 'function') {
+              populateTodayPosterAddressOptions();
+              if (typeof renderTodayPosterCanvas === 'function') renderTodayPosterCanvas();
+            }
 
             // AUTO-TERMINATE SESSION IF ACTIVE TRAINER WAS REMOVED FROM GOOGLE SHEET
             if (adminState.currentUser && adminState.currentUser.role === 'Trainer') {
@@ -21499,6 +21766,7 @@ const iconBox = document.getElementById('exam-banner-icon-box');
       colorTheme: '',         // '' (use template default) | fresh themes
       customPhotoData: '',    // Active uploaded or quick-picked photo (Motivation/Admission)
       photoZoom: 1,           // 1.0 .. 1.6
+      selectedAddressKey: 'main', // 'main' | 'school:<idx>'
       edits: {},              // Per-template custom word overrides { badge, headline, sub }
       congratsWinners: [
         { name: 'AARAV DESHMUKH', school: 'New English School, Mumbai', rank: 'STATE 1ST RANK', photo: 'assets/stu-boy-3.jpg' }
@@ -21747,26 +22015,96 @@ const iconBox = document.getElementById('exam-banner-icon-box');
       if (sEl) sEl.value = data.sub || '';
     }
 
-    function resolveTodayBranchFooterInfo() {
+    function getCurrentTodayPosterTrainer() {
       const rawUser = adminState.currentUser || {};
       const isTrainer = String(rawUser.role || '').trim().toLowerCase() === 'trainer';
+      if (!isTrainer) return null;
 
-      let trn = null;
-      if (isTrainer) {
-        const tId = String(rawUser.trainerId || rawUser.id || '').trim().toUpperCase();
-        const found = (adminState.trainers || []).find(t =>
-          String(t.trainerId || t.id || '').trim().toUpperCase() === tId
-        );
-        trn = found ? {
-          ...found,
+      const normSch = (r) => (typeof normalizeTrainerSchools === 'function')
+        ? normalizeTrainerSchools(r)
+        : (Array.isArray(r) ? r.filter(s => s && (s.schoolName || s.schoolAddress)) : []);
+      const tId = String(rawUser.trainerId || rawUser.id || '').trim().toUpperCase();
+      const found = (adminState.trainers || []).find(t =>
+        String(t.trainerId || t.id || '').trim().toUpperCase() === tId
+      );
+      if (!found) {
+        return {
           ...rawUser,
-          fullName: rawUser.fullName || rawUser.name || found.fullName || found.name || 'Certified Trainer',
-          district: rawUser.district || found.district || 'India',
-          state: rawUser.state || found.state || '',
-          mobile: rawUser.mobile || rawUser.phone || found.mobile || found.phone || found.whatsapp || '',
-          address: rawUser.address || found.address || ''
-        } : rawUser;
+          schools: normSch(rawUser.schools)
+        };
       }
+      const foundSchools = normSch(found.schools);
+      const userSchools = normSch(rawUser.schools);
+      return {
+        ...found,
+        ...rawUser,
+        fullName: rawUser.fullName || rawUser.name || found.fullName || found.name || 'Certified Trainer',
+        district: rawUser.district || found.district || 'India',
+        state: rawUser.state || found.state || '',
+        mobile: rawUser.mobile || rawUser.phone || found.mobile || found.phone || found.whatsapp || '',
+        address: rawUser.address || found.address || '',
+        schools: foundSchools.length ? foundSchools : userSchools
+      };
+    }
+
+    function populateTodayPosterAddressOptions() {
+      const selectEl = document.getElementById('today-footer-address-select');
+      const pillEl = document.getElementById('today-footer-school-count-pill');
+      const hintEl = document.getElementById('today-footer-address-hint');
+      const trn = getCurrentTodayPosterTrainer();
+
+      if (!trn) {
+        todayStudioState.selectedAddressKey = 'main';
+        if (selectEl) {
+          selectEl.innerHTML = '<option value="main">Main HQ: Connaught Place, Block B, New Delhi - 110001, India</option>';
+          selectEl.value = 'main';
+          selectEl.disabled = true;
+        }
+        if (pillEl) pillEl.classList.add('hidden');
+        if (hintEl) hintEl.classList.add('hidden');
+        return;
+      }
+
+      const rawAddr = String(trn.address || '').trim();
+      const fallbackAddr = [trn.taluka, trn.district ? `${trn.district} Training Center` : '', trn.state].filter(Boolean).join(', ');
+      const mainAddress = rawAddr || fallbackAddr || 'Official Yoddha Academy Training Center';
+      const schools = Array.isArray(trn.schools) ? trn.schools : [];
+
+      if (selectEl) {
+        const opts = [
+          `<option value="main">Main Branch: ${escapeHtmlAttr(mainAddress)}</option>`
+        ];
+        schools.forEach((sch, idx) => {
+          const label = [sch.schoolName, sch.schoolAddress].filter(Boolean).join(' - ');
+          opts.push(`<option value="school:${idx}">School ${idx + 1}: ${escapeHtmlAttr(label)}</option>`);
+        });
+        selectEl.innerHTML = opts.join('');
+        const curKey = String(todayStudioState.selectedAddressKey || 'main');
+        const hasMatch = curKey === 'main' || (curKey.startsWith('school:') && Boolean(schools[parseInt(curKey.split(':')[1], 10)]));
+        todayStudioState.selectedAddressKey = hasMatch ? curKey : 'main';
+        selectEl.value = todayStudioState.selectedAddressKey;
+        selectEl.disabled = schools.length === 0;
+      }
+
+      if (pillEl) {
+        pillEl.classList.remove('hidden');
+        pillEl.textContent = schools.length > 0
+          ? `Main + ${schools.length} ${schools.length === 1 ? 'School' : 'Schools'}`
+          : 'Main Branch';
+      }
+      if (hintEl) {
+        if (schools.length > 0) hintEl.classList.remove('hidden');
+        else hintEl.classList.add('hidden');
+      }
+    }
+
+    function setTodayPosterAddressSelection(val) {
+      todayStudioState.selectedAddressKey = String(val || 'main');
+      renderTodayPosterCanvas();
+    }
+
+    function resolveTodayBranchFooterInfo() {
+      const trn = getCurrentTodayPosterTrainer();
 
       if (!trn) {
         return {
@@ -21784,7 +22122,18 @@ const iconBox = document.getElementById('exam-banner-icon-box');
       const contactNumber = String(trn.mobile || trn.phone || trn.whatsapp || 'Contact Branch').trim();
       const rawAddr = String(trn.address || '').trim();
       const fallbackAddr = [trn.taluka, trn.district ? `${trn.district} Training Center` : '', trn.state].filter(Boolean).join(', ');
-      const fullAddress = rawAddr || fallbackAddr || 'Official Yoddha Academy Training Center';
+      const mainAddress = rawAddr || fallbackAddr || 'Official Yoddha Academy Training Center';
+      const schools = Array.isArray(trn.schools) ? trn.schools : [];
+
+      let fullAddress = mainAddress;
+      const selKey = String(todayStudioState.selectedAddressKey || 'main');
+      if (selKey.startsWith('school:')) {
+        const idx = parseInt(selKey.split(':')[1], 10);
+        const picked = Number.isInteger(idx) ? schools[idx] : null;
+        if (picked) {
+          fullAddress = [picked.schoolName, picked.schoolAddress].filter(Boolean).join(', ') || mainAddress;
+        }
+      }
 
       return {
         isHQ: false,
@@ -22664,6 +23013,7 @@ const iconBox = document.getElementById('exam-banner-icon-box');
         return String(s.trainerId || '').toUpperCase() === tId;
       });
 
+      populateTodayPosterAddressOptions();
       switchTodayCategory(todayStudioState.category || 'motivation');
     }
 
