@@ -2364,7 +2364,7 @@
 
               <div>
                 <label for="today-edit-sub" id="today-edit-sub-label" class="block text-[10px] font-black uppercase text-slate-500 mb-1">Quote / Benefits / Short Message</label>
-                <textarea id="today-edit-sub" rows="2" oninput="onPosterTextEdited()" placeholder="Short quote or benefits line" class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:border-[#89110f] focus:outline-none text-xs font-semibold text-slate-900 resize-none"></textarea>
+                <textarea id="today-edit-sub" rows="4" oninput="onPosterTextEdited()" placeholder="Short quote, award message or benefits line" class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:border-[#89110f] focus:outline-none text-xs font-semibold text-slate-900 resize-y"></textarea>
               </div>
             </div>
             </div>
@@ -21848,7 +21848,7 @@ const iconBox = document.getElementById('exam-banner-icon-box');
         shortLabel: '100% Attendance',
         awardTitle: 'Yoddha Honour — 100% Attendance Award',
         badge: '100% ATTENDANCE AWARD',
-        headline: 'AARAV DESHMUKH',
+        headline: 'STUDENT NAME',
         sub: 'Honoured for 100% regular attendance, punctuality & dedicated daily Lathi-Kathi training.',
         photo: 'assets/stu-boy-3.jpg',
         theme: 'freshGold'
@@ -21857,7 +21857,7 @@ const iconBox = document.getElementById('exam-banner-icon-box');
         shortLabel: 'Student of Month',
         awardTitle: 'Yoddha Honour — Student of the Month Award',
         badge: 'STUDENT OF THE MONTH AWARD',
-        headline: 'ANANYA SHARMA',
+        headline: 'STUDENT NAME',
         sub: 'Recognised for all-round excellence, technique, focus & warrior leadership this month.',
         photo: 'assets/girls-squad.jpg',
         theme: 'freshAqua'
@@ -21866,7 +21866,7 @@ const iconBox = document.getElementById('exam-banner-icon-box');
         shortLabel: 'Most Improved',
         awardTitle: 'Yoddha Honour — Most Improved Student Award',
         badge: 'MOST IMPROVED STUDENT AWARD',
-        headline: 'ROHIT PATIL',
+        headline: 'STUDENT NAME',
         sub: 'Applauded for remarkable progress, consistent effort & determination on the training ground.',
         photo: 'assets/student-1.jpg',
         theme: 'freshMint'
@@ -21875,7 +21875,7 @@ const iconBox = document.getElementById('exam-banner-icon-box');
         shortLabel: 'Discipline Award',
         awardTitle: 'Yoddha Honour — Discipline Warrior Award',
         badge: 'DISCIPLINE WARRIOR AWARD',
-        headline: 'PRANAV KULKARNI',
+        headline: 'STUDENT NAME',
         sub: 'Awarded for exemplary discipline, respect, uniform pride & true Yoddha martial spirit.',
         photo: 'assets/boys-squad.jpg',
         theme: 'freshPeach'
@@ -21954,7 +21954,14 @@ const iconBox = document.getElementById('exam-banner-icon-box');
     }
 
     function getTodayYoddhaHonourPosters() {
-      return TODAY_HONOUR_AWARDS.map((p, slot) => ({ slot, ...p }));
+      const mrList = (typeof window !== 'undefined' && Array.isArray(window.YODDHA_HONOUR_CITATIONS))
+        ? window.YODDHA_HONOUR_CITATIONS
+        : [];
+      return TODAY_HONOUR_AWARDS.map((p, slot) => ({
+        slot,
+        ...p,
+        sub: mrList[slot] || p.sub
+      }));
     }
 
     function getTodayWeeklyAdmissionPosters() {
@@ -22573,7 +22580,7 @@ const iconBox = document.getElementById('exam-banner-icon-box');
         ctx.restore();
 
       } else if (cat === 'honour') {
-        // 1. YODDHA HONOUR — AWARD TITLE ON TOP, CENTERED STUDENT/AWARD PHOTO IN MIDDLE, STUDENT NAME & CITATION BELOW
+        // 1. YODDHA HONOUR — YODDHA HONOUR + AWARD PILL + CONGRATULATIONS + CENTER PHOTO + STUDENT NAME + MARATHI CITATION CARD
         ctx.strokeStyle = 'rgba(137, 17, 15, 0.22)';
         ctx.lineWidth = 4;
         ctx.strokeRect(26, 24, W - 52, safeBottom - 44);
@@ -22585,41 +22592,48 @@ const iconBox = document.getElementById('exam-banner-icon-box');
         ctx.textBaseline = 'middle';
 
         // Main YODDHA HONOUR Header
-        const honourTopY = isSquare ? 174 : 210;
+        const honourTopY = isSquare ? 166 : 190;
         ctx.fillStyle = pal.headTxt;
-        ctx.font = `900 ${isSquare ? 48 : 56}px ${isIndicLang ? INDIC_DISPLAY_STACK : "Cinzel, Montserrat, 'Nirmala UI', 'Noto Sans', serif"}`;
-        ctx.fillText('YODDHA HONOUR', W / 2, honourTopY);
+        ctx.font = `900 ${isSquare ? 36 : 44}px ${isIndicLang ? INDIC_DISPLAY_STACK : "Cinzel, Montserrat, 'Nirmala UI', 'Noto Sans', serif"}`;
+        ctx.fillText('🏆 YODDHA HONOUR', W / 2, honourTopY);
 
-        // Award Category Pill (100% Attendance / Student of the Month / Most Improved / Discipline Warrior)
-        const awardPillY = honourTopY + (isSquare ? 46 : 56);
+        // Award Category Pill
+        const awardPillH = isSquare ? 36 : 42;
+        const awardPillY = honourTopY + (isSquare ? 30 : 38);
         const awardTagTxt = String(data.badge || '100% ATTENDANCE AWARD').toUpperCase();
-        ctx.font = `800 ${isSquare ? 19 : 21}px ${isIndicLang ? INDIC_BODY_STACK : "Montserrat, 'Nirmala UI', 'Noto Sans', sans-serif"}`;
-        const awardPillW = Math.min(W - 120, Math.max(360, ctx.measureText(awardTagTxt).width + 80));
-        todayDrawRoundedRect(ctx, (W - awardPillW) / 2, awardPillY, awardPillW, 46, 23);
+        ctx.font = `800 ${isSquare ? 17 : 19}px ${isIndicLang ? INDIC_BODY_STACK : "Montserrat, 'Nirmala UI', 'Noto Sans', sans-serif"}`;
+        const awardPillW = Math.min(W - 120, Math.max(360, ctx.measureText(awardTagTxt).width + 72));
+        todayDrawRoundedRect(ctx, (W - awardPillW) / 2, awardPillY, awardPillW, awardPillH, awardPillH / 2);
         ctx.fillStyle = pal.pillBg;
         ctx.fill();
         ctx.strokeStyle = '#fbbf24';
         ctx.lineWidth = 2.5;
         ctx.stroke();
         ctx.fillStyle = pal.pillTxt;
-        ctx.fillText(todayWrapLines(ctx, awardTagTxt, awardPillW - 30, 1)[0] || awardTagTxt, W / 2, awardPillY + 24);
+        ctx.fillText(todayWrapLines(ctx, awardTagTxt, awardPillW - 28, 1)[0] || awardTagTxt, W / 2, awardPillY + awardPillH / 2 + 1);
+
+        // CONGRATULATIONS! Subtitle
+        const congratsY = awardPillY + awardPillH + (isSquare ? 22 : 28);
+        ctx.fillStyle = pal.accentTxt;
+        ctx.font = `900 ${isSquare ? 21 : 25}px ${isIndicLang ? INDIC_BODY_STACK : "Montserrat, 'Nirmala UI', 'Noto Sans', sans-serif"}`;
+        ctx.fillText('🌟 CONGRATULATIONS!', W / 2, congratsY);
 
         // CENTER PHOTO FRAME (1 Centered Photo Upload)
-        const photoR = isSquare ? 155 : 204;
-        const photoCy = awardPillY + 46 + (isSquare ? 28 : 44) + photoR;
+        const photoR = isSquare ? 98 : 140;
+        const photoCy = congratsY + (isSquare ? 22 : 28) + photoR;
         const photoCx = W / 2;
 
         // Crisp Halo + Gold & Maroon Rings
         ctx.beginPath();
-        ctx.arc(photoCx, photoCy, photoR + 14, 0, Math.PI * 2);
+        ctx.arc(photoCx, photoCy, photoR + 12, 0, Math.PI * 2);
         ctx.fillStyle = 'rgba(255, 255, 255, 0.96)';
         ctx.fill();
         ctx.strokeStyle = '#fbbf24';
-        ctx.lineWidth = 4;
+        ctx.lineWidth = 3.5;
         ctx.stroke();
 
         ctx.beginPath();
-        ctx.arc(photoCx, photoCy, photoR + 6, 0, Math.PI * 2);
+        ctx.arc(photoCx, photoCy, photoR + 5, 0, Math.PI * 2);
         ctx.fillStyle = '#89110f';
         ctx.fill();
 
@@ -22633,35 +22647,60 @@ const iconBox = document.getElementById('exam-banner-icon-box');
           ctx.fillStyle = '#f1f5f9';
           ctx.fillRect(photoCx - photoR, photoCy - photoR, photoR * 2, photoR * 2);
           ctx.fillStyle = '#64748b';
-          ctx.font = '800 26px Montserrat, sans-serif';
+          ctx.font = '800 24px Montserrat, sans-serif';
           ctx.fillText('UPLOAD PHOTO', photoCx, photoCy);
         }
         ctx.restore();
 
         // Student Name below Center Photo
-        const nameY = photoCy + photoR + (isSquare ? 50 : 66);
-        const nameSize = isSquare ? 42 : 52;
+        const nameY = photoCy + photoR + (isSquare ? 34 : 42);
+        const nameSize = isSquare ? 32 : 40;
         ctx.fillStyle = pal.headTxt;
         ctx.font = `900 ${nameSize}px ${isIndicLang ? INDIC_DISPLAY_STACK : "Cinzel, Montserrat, 'Nirmala UI', 'Noto Sans', serif"}`;
         const nameLines = todayWrapLines(ctx, (data.headline || 'STUDENT NAME').toUpperCase(), W - 120, 2);
         nameLines.forEach((ln, idx) => {
-          ctx.fillText(ln, W / 2, nameY + idx * (nameSize + 8));
+          ctx.fillText(ln, W / 2, nameY + idx * (nameSize + 6));
         });
 
         // Accent Divider
-        const divY = nameY + nameLines.length * (nameSize + 8) + (isSquare ? 8 : 14);
-        todayDrawRoundedRect(ctx, W / 2 - 80, divY, 160, 5, 2.5);
+        const divY = nameY + nameLines.length * (nameSize + 6) + (isSquare ? 2 : 6);
+        todayDrawRoundedRect(ctx, W / 2 - 75, divY, 150, 4, 2);
         ctx.fillStyle = pal.accent;
         ctx.fill();
 
-        // Award Citation / School Description cleanly above Footer Strip
-        const citeY = divY + (isSquare ? 34 : 44);
-        const citeSize = isSquare ? 22 : 26;
+        // Full Marathi/English Award Citation Card (Dynamic font fit so ZERO text is truncated!)
+        const citeBoxX = 62;
+        const citeBoxW = W - 124;
+        const citeBoxTop = divY + (isSquare ? 14 : 20);
+        const citeBoxH = Math.max(120, safeBottom - citeBoxTop - (isSquare ? 14 : 18));
+
+        todayDrawRoundedRect(ctx, citeBoxX, citeBoxTop, citeBoxW, citeBoxH, 24);
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.86)';
+        ctx.fill();
+        ctx.strokeStyle = pal.accent;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        const hasDevanagariSub = /[\u0900-\u097F]/.test(data.sub || '');
+        const citeFontFamily = (isIndicLang || hasDevanagariSub)
+          ? INDIC_BODY_STACK
+          : "Montserrat, Inter, 'Nirmala UI', 'Noto Sans', sans-serif";
+        let citeSize = isSquare ? 18 : 22;
+        let citeLineGap = isSquare ? 6 : 8;
+        let citeLines = [];
+        while (citeSize >= 13) {
+          citeLineGap = citeSize <= 16 ? 5 : (isSquare ? 6 : 8);
+          ctx.font = `600 ${citeSize}px ${citeFontFamily}`;
+          citeLines = todayWrapLines(ctx, data.sub || '', citeBoxW - 56, 14);
+          if (citeLines.length * (citeSize + citeLineGap) <= citeBoxH - 26) break;
+          citeSize -= 1;
+        }
         ctx.fillStyle = pal.bodyTxt;
-        ctx.font = `600 ${citeSize}px ${isIndicLang ? INDIC_BODY_STACK : "Montserrat, Inter, 'Nirmala UI', 'Noto Sans', sans-serif"}`;
-        const citeLines = todayWrapLines(ctx, data.sub || '', W - 140, 3);
+        const lineStep = citeSize + citeLineGap;
+        const totalCiteH = citeLines.length * lineStep;
+        const citeStartY = citeBoxTop + (citeBoxH - totalCiteH) / 2 + citeSize * 0.55;
         citeLines.forEach((ln, idx) => {
-          ctx.fillText(ln, W / 2, citeY + idx * (citeSize + 10));
+          ctx.fillText(ln, W / 2, citeStartY + idx * lineStep);
         });
         ctx.restore();
 
@@ -23238,7 +23277,7 @@ const iconBox = document.getElementById('exam-banner-icon-box');
   </div>
 
   <script src="public-website.js?v=2026123102"></script>
-  <script src="indian-languages.js?v=20270101"></script>
+  <script src="indian-languages.js?v=20270102"></script>
   <div id="yoddha-realtime-notif-container" class="fixed bottom-4 left-3 right-3 sm:left-auto sm:right-5 sm:w-96 z-50 space-y-2.5 pointer-events-none"></div>
   <script>
     // =========================================================================

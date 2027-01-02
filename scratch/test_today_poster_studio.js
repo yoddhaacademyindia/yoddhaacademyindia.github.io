@@ -209,9 +209,17 @@ vm.runInContext(todayCode, sandbox);
   await sandbox.renderTodayPosterCanvas();
   assert.strictEqual(drawLog.width, 1080);
   assert.strictEqual(drawLog.height, 1350);
-  assert(drawLog.texts.includes('YODDHA HONOUR'), 'Missing YODDHA HONOUR title');
+  assert(drawLog.texts.some(t => t.includes('YODDHA HONOUR')), 'Missing YODDHA HONOUR title');
+  assert(drawLog.texts.some(t => t.includes('CONGRATULATIONS!')), 'Missing CONGRATULATIONS heading');
   assert(drawLog.texts.includes('100% ATTENDANCE AWARD'), 'Missing 100% Attendance Award pill');
   assert(drawLog.texts.includes('YODDHA ACADEMY MUMBAI'), 'Missing branch district footer');
+
+  // Verify indian-languages.js exports all 4 exact Marathi award citations
+  const langSrc = fs.readFileSync('indian-languages.js', 'utf8');
+  assert(langSrc.includes('आपण Yoddha Academy मधील संपूर्ण प्रशिक्षण कालावधीत 100% उपस्थिती नोंदवून'), 'Missing exact Marathi citation 1');
+  assert(langSrc.includes('आपण आपल्या उत्कृष्ट कामगिरीने, मेहनतीने, प्रशिक्षणातील सक्रिय सहभागाने'), 'Missing exact Marathi citation 2');
+  assert(langSrc.includes('आपण आपल्या सातत्यपूर्ण मेहनतीने, जिद्दीने आणि नियमित सरावाने'), 'Missing exact Marathi citation 3');
+  assert(langSrc.includes('आपल्या उत्कृष्ट शिस्तप्रिय स्वभावामुळे, प्रशिक्षकांप्रती असलेल्या आदरभावनेमुळे'), 'Missing exact Marathi citation 4');
   assert(drawLog.imageDraws.filter(d => d.src === 'logo.png').some(l => l.alpha < 0.2), 'Missing logo watermark');
   assert(drawLog.imageDraws.filter(d => d.src === 'logo.png').some(l => l.alpha === 1 && l.w >= 108 && l.w <= 125 && l.cropped), 'Corner official logo should be balanced (108-120px) with tight crest crop');
 
